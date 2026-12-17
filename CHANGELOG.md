@@ -1,7 +1,7 @@
 # Changelog
 
-## 2026-12-17 — main container 1440px
-- Основний контейнер (шапка й контент) обмежено шириною 1440px і вирівняно по центру.
+## 2026-12-17 — full-width layout restored
+- Обмеження 1440px скасовано, макет знову на всю ширину.
 
 ## 2026-12-17 — UI guidelines, spacing values
 - Усі правила інтерфейсу Builder зібрано в `docs/ui-guidelines.md`; посилання з RULES.md і скіла wanda-x.
