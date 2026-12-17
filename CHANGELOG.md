@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 — asset library select
+- У сайдбарі є селект «Asset library». Поки доступна Static — Icons, а Dynamic — Icons 2.0 та Images — Library позначені «скоро». Вибір іконок у пісочниці бере іконки з обраної бібліотеки.
+
 ## 2026-12-17 — full-width layout restored
 - Обмеження 1440px скасовано, макет знову на всю ширину.
 

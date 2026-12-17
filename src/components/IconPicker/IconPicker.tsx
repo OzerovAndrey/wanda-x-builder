@@ -1,17 +1,19 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { t } from '../../lib/i18n';
-import { ICON_CATEGORIES, Icon, iconBySlug } from '../../icons';
+import { Icon, iconBySlug } from '../../icons';
+import { useLibrary } from '../../libraries';
 import './IconPicker.css';
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, '');
 
-/** Searchable picker over the Figma icon library. Value is an icon slug or ''. */
+/** Searchable picker over the icon library selected in the sidebar. Value is an icon slug or ''. */
 export function IconPicker({ value, onChange, label, allowNone = true }: { value: string; onChange: (slug: string) => void; label: string; allowNone?: boolean }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const root = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const id = useId();
+  const lib = useLibrary();
 
   useEffect(() => {
     if (!open) return;
@@ -23,9 +25,9 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
 
   const groups = useMemo(() => {
     const n = norm(q);
-    if (!n) return ICON_CATEGORIES;
-    return ICON_CATEGORIES.map((c) => ({ ...c, icons: c.icons.filter((i) => norm(i.slug).includes(n) || norm(c.category).includes(n)) })).filter((c) => c.icons.length);
-  }, [q]);
+    if (!n) return lib.categories;
+    return lib.categories.map((c) => ({ ...c, icons: c.icons.filter((i) => norm(i.slug).includes(n) || norm(c.category).includes(n)) })).filter((c) => c.icons.length);
+  }, [q, lib]);
 
   const pick = (slug: string) => {
     onChange(slug);

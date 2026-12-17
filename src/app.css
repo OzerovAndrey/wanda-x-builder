@@ -85,6 +85,9 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__nav a:not(.shell__logo) { display: block; color: var(--ui-ink-2); text-decoration: none; padding: 9px 12px; border-radius: 999px; font-weight: 500; transition: background 0.15s, color 0.15s; }
 .shell__nav a:not(.shell__logo):hover { background: var(--ui-field); color: var(--ui-ink); }
 .shell__nav a.is-active { background: var(--ui-primary-soft); color: var(--ui-strong); font-weight: 700; }
+.shell__lib { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ui-line); font-size: 14px; color: var(--ui-ink-2); }
+.shell__lib select { appearance: none; -webkit-appearance: none; width: 100%; font: inherit; font-size: 14px; color: var(--ui-ink); padding: 8px 40px 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); cursor: pointer; background: var(--ui-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b6f85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 16px center / 12px; }
+.shell__lib select:focus { outline: none; border-color: #c9c6ff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
 .shell__soon { margin: 16px 0 0; padding: 16px; font-size: 14px; color: var(--ui-ink-2); background: var(--ui-mint); border-radius: var(--ui-radius); }
 .shell__main { min-width: 0; }
 .shell__bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 16px 16px 48px; background: var(--ui-bar); backdrop-filter: blur(12px); }
