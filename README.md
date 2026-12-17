@@ -6,7 +6,19 @@
 >
 > Бренди: MB (Mr.Bet), SC (SpinCity), BB (Bruce Bet), XON (Xon).
 >
-> Поки в репозиторії тільки документація (база знань).
+> Тестовий сайт: https://ozerovandrey.github.io/wanda-x-builder/
+>
+> Перший прототип: Foundations (кольори, типографіка, радіуси/тіні) і компонент **Button**.
+
+## Запуск локально
+
+```bash
+npm install
+npm run dev      # генерує токени і запускає Vite
+npm run build    # збірка в dist/
+```
+
+Код: `src/components/` (компоненти), `src/pages/` (сторінки Builder), `scripts/build-tokens.mjs` (токени → CSS), `tokens/` (знімок з GitLab, див. [tokens/SOURCE.md](tokens/SOURCE.md)). Деплой на GitHub Pages робить `.github/workflows/deploy.yml` після кожного merge в `main`.
 
 ## Що це за продукт
 

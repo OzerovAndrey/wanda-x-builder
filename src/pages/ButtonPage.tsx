@@ -1,0 +1,269 @@
+import { useState } from 'react';
+import { Button, type ButtonSize, type ButtonVariant } from '../components/Button/Button';
+import { ICONS, Plus, type IconName } from '../components/icons';
+import { BRANDS, tokensOf } from '../lib/tokens';
+import { Canvas, Section, TokenTable } from './parts';
+
+const VARIANTS: { id: ButtonVariant; use: string }[] = [
+  { id: 'accent', use: 'Головна дія (CTA). Одна на блок.' },
+  { id: 'primary', use: 'Вторинна важлива дія.' },
+  { id: 'secondary', use: 'Нейтральна дія.' },
+  { id: 'text', use: 'Третинна дія без фону.' },
+  { id: 'link', use: 'Дія-посилання, акцентний колір.' },
+  { id: 'static', use: 'На зображеннях і банерах (білий фон).' },
+];
+const SIZES: ButtonSize[] = ['sm', 'md', 'lg'];
+const STATES = ['default', 'hover', 'active', 'disabled'] as const;
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+interface Cfg {
+  variant: ButtonVariant;
+  size: ButtonSize;
+  label: string;
+  iconOnly: boolean;
+  startIcon: IconName | '';
+  endIcon: IconName | '';
+  arrow: boolean;
+  badge: number;
+  disabled: boolean;
+}
+
+function code(c: Cfg) {
+  const p: string[] = [];
+  if (c.variant !== 'accent') p.push(`variant="${c.variant}"`);
+  if (c.size !== 'md') p.push(`size="${c.size}"`);
+  if (c.iconOnly) p.push('iconOnly', `aria-label="${c.label}"`);
+  if (!c.iconOnly && c.startIcon) p.push(`startIcon={<${cap(c.startIcon)} />}`);
+  if (!c.iconOnly && c.endIcon) p.push(`endIcon={<${cap(c.endIcon)} />}`);
+  if (c.arrow && !c.iconOnly) p.push('arrow');
+  if (c.badge) p.push(`badge={${c.badge}}`);
+  if (c.disabled) p.push('disabled');
+  const inner = c.iconOnly ? `<${cap(c.startIcon || 'plus')} />` : c.label;
+  return `<Button${p.length ? ' ' + p.join(' ') : ''}>${inner}</Button>`;
+}
+
+export function ButtonPage() {
+  const [c, setC] = useState<Cfg>({ variant: 'accent', size: 'md', label: 'Deposit', iconOnly: false, startIcon: '', endIcon: '', arrow: false, badge: 0, disabled: false });
+  const set = <K extends keyof Cfg>(k: K, v: Cfg[K]) => setC((o) => ({ ...o, [k]: v }));
+  const Icon = (n: IconName | '') => (n ? (() => { const I = ICONS[n]; return <I />; })() : undefined);
+
+  return (
+    <>
+      <div className="crumbs">Компоненти · Atom</div>
+      <h1>Button</h1>
+      <p className="lead">
+        Основна кнопка дії і найчастіший компонент ДС (377 інстансів лише на Home). Figma: сторінка <code>Button</code>, node{' '}
+        <code>27590:27154</code>, 144 варіанти.
+      </p>
+
+      <Section title="Пісочниця">
+        <div className="play">
+          <Canvas className="play__stage">
+            <Button
+              variant={c.variant}
+              size={c.size}
+              iconOnly={c.iconOnly}
+              aria-label={c.iconOnly ? c.label : undefined}
+              startIcon={Icon(c.startIcon)}
+              endIcon={Icon(c.endIcon)}
+              arrow={c.arrow}
+              badge={c.badge}
+              disabled={c.disabled}
+            >
+              {c.iconOnly ? Icon(c.startIcon || 'plus') : c.label}
+            </Button>
+          </Canvas>
+          <form className="play__controls" onSubmit={(e) => e.preventDefault()}>
+            <label>
+              Variant
+              <select value={c.variant} onChange={(e) => set('variant', e.target.value as ButtonVariant)}>
+                {VARIANTS.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {cap(v.id)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Size
+              <select value={c.size} onChange={(e) => set('size', e.target.value as ButtonSize)}>
+                {SIZES.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Label
+              <input value={c.label} onChange={(e) => set('label', e.target.value)} />
+            </label>
+            <label>
+              ⬅️ Icon
+              <select value={c.startIcon} onChange={(e) => set('startIcon', e.target.value as IconName | '')}>
+                <option value="">—</option>
+                {Object.keys(ICONS).map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Icon ➡️
+              <select value={c.endIcon} onChange={(e) => set('endIcon', e.target.value as IconName | '')}>
+                <option value="">—</option>
+                {Object.keys(ICONS).map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Badge
+              <input type="number" min={0} max={999} value={c.badge} onChange={(e) => set('badge', Number(e.target.value) || 0)} />
+            </label>
+            <label className="chk">
+              <input type="checkbox" checked={c.iconOnly} onChange={(e) => set('iconOnly', e.target.checked)} /> Only Icon
+            </label>
+            <label className="chk">
+              <input type="checkbox" checked={c.arrow} onChange={(e) => set('arrow', e.target.checked)} /> Arrow
+            </label>
+            <label className="chk">
+              <input type="checkbox" checked={c.disabled} onChange={(e) => set('disabled', e.target.checked)} /> Disabled
+            </label>
+          </form>
+        </div>
+        <pre className="code">{code(c)}</pre>
+      </Section>
+
+      <Section title="Варіанти × стани" hint="Hover і Active тут показані примусово. У живій кнопці це звичайні CSS-стани: наведіть або натисніть.">
+        <Canvas className="matrix-wrap">
+          <table className="matrix">
+            <thead>
+              <tr>
+                <th />
+                {STATES.map((s) => (
+                  <th key={s}>{cap(s)}</th>
+                ))}
+                <th>Only Icon</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VARIANTS.map((v) => (
+                <tr key={v.id}>
+                  <th>{cap(v.id)}</th>
+                  {STATES.map((s) => (
+                    <td key={s}>
+                      <Button variant={v.id} data-state={s === 'disabled' ? undefined : s} disabled={s === 'disabled'} tabIndex={-1}>
+                        Label
+                      </Button>
+                    </td>
+                  ))}
+                  <td>
+                    <Button variant={v.id} iconOnly aria-label="Add" tabIndex={-1}>
+                      <Plus />
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Canvas>
+      </Section>
+
+      <Section title="Розміри">
+        <Canvas className="canvas--pad row">
+          {SIZES.map((s) => (
+            <Button key={s} size={s} startIcon={<Plus />}>
+              Size {s}
+            </Button>
+          ))}
+          {SIZES.map((s) => (
+            <Button key={'i' + s} size={s} iconOnly aria-label="Add">
+              <Plus />
+            </Button>
+          ))}
+        </Canvas>
+      </Section>
+
+      <Section title="Усі бренди поруч" hint="Той самий код, різні токени. Кожна клітинка має свої data-brand і data-theme.">
+        <div className="brands">
+          {BRANDS.map((b) =>
+            (['default', 'inverse'] as const).map((t) => (
+              <Canvas key={b.id + t} className="canvas--pad brand-card" data-brand={b.id} data-theme={t}>
+                <div className="brand-card__title">
+                  {b.code} · {b.name} · <span>{t}</span>
+                </div>
+                <div className="row">
+                  {VARIANTS.map((v) => (
+                    <Button key={v.id} variant={v.id} size="sm">
+                      {cap(v.id)}
+                    </Button>
+                  ))}
+                </div>
+              </Canvas>
+            )),
+          )}
+        </div>
+      </Section>
+
+      <Section title="Властивості (Figma → код)">
+        <table className="ttable">
+          <thead>
+            <tr>
+              <th>Figma</th>
+              <th>Пропс</th>
+              <th>Значення</th>
+              <th>За замовч.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Variant</td><td><code>variant</code></td><td>accent · primary · secondary · text · link · static</td><td>accent</td></tr>
+            <tr><td>Size</td><td><code>size</code></td><td>sm · md · lg</td><td>md</td></tr>
+            <tr><td>State</td><td>CSS</td><td>:hover · :active · <code>disabled</code></td><td>—</td></tr>
+            <tr><td>Only Icon</td><td><code>iconOnly</code></td><td>boolean, іконка в children + aria-label</td><td>false</td></tr>
+            <tr><td>⬅️ Icon + ↳ 💠</td><td><code>startIcon</code></td><td>ReactNode</td><td>—</td></tr>
+            <tr><td>Icon ➡️</td><td><code>endIcon</code></td><td>ReactNode</td><td>—</td></tr>
+            <tr><td>Arrow</td><td><code>arrow</code></td><td>boolean (chevron-down для меню)</td><td>false</td></tr>
+            <tr><td>Badge</td><td><code>badge</code></td><td>number, 0 не показується, &gt;99 → 99+</td><td>—</td></tr>
+            <tr><td>Label</td><td><code>children</code></td><td>текст дії</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="Коли що використовувати">
+        <table className="ttable">
+          <tbody>
+            {VARIANTS.map((v) => (
+              <tr key={v.id}>
+                <td style={{ width: 160 }}>
+                  <Canvas className="mini">
+                    <Button variant={v.id} size="sm">
+                      {cap(v.id)}
+                    </Button>
+                  </Canvas>
+                </td>
+                <td>{v.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul className="list">
+          <li>Один Accent CTA на блок.</li>
+          <li>Текст кнопки описує дію: «Deposit», «Play now», «Claim bonus». Не «Submit» і не «OK».</li>
+          <li>Бейдж з нулем не показуємо.</li>
+          <li>Кнопку з однією іконкою завжди підписуємо через aria-label.</li>
+          <li>Де живе: Header, Modal, Empty, Notification, картки, банери, Quick pay, Datepicker.</li>
+        </ul>
+      </Section>
+
+      <Section
+        title="Токени btn/*"
+        hint={
+          <>
+            Значення для поточного бренду й теми. Тег «via deprecated» означає, що живий токен досі посилається на <code>override.*</code>{' '}
+            або <code>core.*</code> (наприклад, радіус кнопки і фон Static). Це борг у GitLab, сам компонент на deprecated не посилається.
+          </>
+        }
+      >
+        <TokenTable tokens={tokensOf('btn')} />
+      </Section>
+    </>
+  );
+}

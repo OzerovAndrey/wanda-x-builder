@@ -1,0 +1,1068 @@
+{
+  "tt": {
+    "primary": {
+      "value": "{fg.inverse.100}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "secondary": {
+      "value": "{fg.inverse.200}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "tertiary": {
+      "value": "{fg.inverse.300}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "disabled": {
+      "value": "{fg.inverse.400}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      }
+    },
+    "accent1": {
+      "value": "{accent1.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "accent2": {
+      "value": "{accent2.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "accent3": {
+      "value": "{accent3.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "success": {
+      "value": "{success.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "warning": {
+      "value": "{warning.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "danger": {
+      "value": "{danger.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "info": {
+      "value": "{info.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "link": {
+      "value": "{tt.accent1}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "TEXT_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "onAccent1": {
+      "weak": {
+        "value": "{accent1.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent1.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onAccent2": {
+      "weak": {
+        "value": "{accent2.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent2.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onAccent3": {
+      "weak": {
+        "value": "{accent3.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent3.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onSuccess": {
+      "weak": {
+        "value": "{success.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{success.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onWarning": {
+      "weak": {
+        "value": "{warning.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{warning.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onDanger": {
+      "weak": {
+        "value": "{danger.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{danger.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "onInfo": {
+      "weak": {
+        "value": "{info.inverse.alpha.on.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{info.inverse.on500.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "bg": {
+    "neutral": {
+      "100": {
+        "value": "{bg.inverse.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "200": {
+        "value": "{bg.inverse.200}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "300": {
+        "value": "{bg.inverse.300}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "400": {
+        "value": "{bg.inverse.400}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "500": {
+        "value": "{bg.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "alpha": {
+        "100": {
+          "value": "{bg.inverse.alpha.100}",
+          "type": "color",
+          "$extensions": {
+            "com.figma.scopes": [
+              "FRAME_FILL"
+            ]
+          }
+        },
+        "200": {
+          "value": "{bg.inverse.alpha.200}",
+          "type": "color",
+          "$extensions": {
+            "com.figma.scopes": [
+              "FRAME_FILL"
+            ]
+          }
+        },
+        "300": {
+          "value": "{bg.inverse.alpha.300}",
+          "type": "color",
+          "$extensions": {
+            "com.figma.scopes": [
+              "FRAME_FILL"
+            ]
+          }
+        }
+      },
+      "disabled": {
+        "100": {
+          "value": "{disabled.inverse.100}",
+          "type": "color",
+          "$extensions": {
+            "com.figma.scopes": [
+              "NONE"
+            ]
+          }
+        },
+        "200": {
+          "value": "{disabled.inverse.200}",
+          "type": "color",
+          "$extensions": {
+            "com.figma.scopes": [
+              "NONE"
+            ]
+          }
+        }
+      }
+    },
+    "accent1": {
+      "weak": {
+        "value": "{accent1.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent1.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "accent2": {
+      "200": {
+        "value": "{accent2.inverse.alpha.200}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "weak": {
+        "value": "{accent2.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent2.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "accent3": {
+      "weak": {
+        "value": "{accent3.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{accent3.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "success": {
+      "weak": {
+        "value": "{success.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{success.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "weak": {
+        "value": "{warning.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{warning.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "danger": {
+      "weak": {
+        "value": "{danger.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{danger.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    },
+    "info": {
+      "weak": {
+        "value": "{info.inverse.alpha.100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        }
+      },
+      "strong": {
+        "value": "{info.inverse.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "br": {
+    "primary": {
+      "value": "{bg.inverse.alpha.300}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "secondary": {
+      "value": "{bg.inverse.alpha.200}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "disabled": {
+      "value": "{disabled.default.100}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      }
+    },
+    "accent1": {
+      "value": "{accent1.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "accent2": {
+      "value": "{accent2.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "accent3": {
+      "value": "{accent3.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "success": {
+      "value": "{success.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "warning": {
+      "value": "{warning.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "danger": {
+      "value": "{danger.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    },
+    "info": {
+      "value": "{info.inverse.500}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_COLOR"
+        ]
+      }
+    }
+  },
+  "text": {
+    "default": {
+      "heading": {
+        "value": "{tt.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "primary": {
+        "value": "{tt.primary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{tt.secondary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "tertiary": {
+        "value": "{tt.tertiary}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "brand": {
+      "primary": {
+        "value": "{core.brand10.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.brand30.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "onBrand": {
+        "value": "{core.white.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "onBrandSecondary": {
+        "value": "{core.white.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "disabled": {
+      "secondary": {
+        "value": "{core.brand10.a60}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "static": {
+        "value": "{core.grey.300a50}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "static": {
+      "primary": {
+        "value": "{core.white.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.grey.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "accent": {
+        "value": "{core.brand30.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "bannerCart": {
+      "accent": {
+        "value": "{core.brand10.300}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    }
+  },
+  "background": {
+    "1": {
+      "value": "{override.background-inverted.1}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    },
+    "5": {
+      "value": "{core.grey.a30}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    },
+    "page": {
+      "value": "{override.background-inverted.page}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    },
+    "slate2": {
+      "value": "{core.grey.900}",
+      "type": "color",
+      "description": "+ cards, profile side menu, payment popup, ingame",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    },
+    "slate4": {
+      "value": "{core.brand60.a15}",
+      "type": "color",
+      "description": "+ shop prices",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    },
+    "brand": {
+      "emphasizing": {
+        "default": {
+          "primary": {
+            "value": "{core.brand10.500}",
+            "type": "color",
+            "$extensions": {
+              "com.figma.scopes": [
+                "NONE"
+              ]
+            },
+            "$deprecated": {
+              "severity": "warning",
+              "message": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "icon": {
+    "static": {
+      "primary": {
+        "value": "{core.white.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.grey.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "tertiary": {
+        "value": "{core.grey.300}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "default": {
+      "primary": {
+        "value": "{core.white.a90}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.white.a70}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "tertiary": {
+        "value": "{core.white.a50}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "bannerCart": {
+      "primary": {
+        "value": "{core.content.a100}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.content.a80}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "tertiary": {
+        "value": "{core.content.a60}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    },
+    "brand": {
+      "primary": {
+        "value": "{core.brand10.400}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      },
+      "secondary": {
+        "value": "{core.brand30.500}",
+        "type": "color",
+        "$extensions": {
+          "com.figma.scopes": [
+            "NONE"
+          ]
+        },
+        "$deprecated": {
+          "severity": "warning",
+          "message": ""
+        }
+      }
+    }
+  },
+  "fill": {
+    "subtle": {
+      "value": "{fill.subtleInvert}",
+      "type": "color",
+      "$extensions": {
+        "com.figma.scopes": [
+          "NONE"
+        ]
+      },
+      "$deprecated": {
+        "severity": "warning",
+        "message": ""
+      }
+    }
+  },
+  "theme": {
+    "value": "{inverse.theme}",
+    "type": "text",
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ]
+    }
+  }
+}

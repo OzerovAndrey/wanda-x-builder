@@ -1,0 +1,20 @@
+{
+  "tokenSetOrder": [
+    "mb/core",
+    "mb/map",
+    "mb/custom",
+    "sc/core",
+    "sc/map",
+    "sc/custom",
+    "bb/core",
+    "bb/map",
+    "bb/custom",
+    "xon/core",
+    "xon/map",
+    "xon/custom",
+    "default/alias",
+    "default/component",
+    "inverse/alias",
+    "inverse/component"
+  ]
+}
