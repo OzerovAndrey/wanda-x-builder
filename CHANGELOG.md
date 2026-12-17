@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 — EN/UK interface, select chevrons, brand names
+- Builder UI is English by default with an EN/UK switch (saved in the browser).
+- Select chevrons are custom and sit 16px from the edge, not flush; number field has more right padding.
+- Brand switcher shows only full names (Mr.Bet, SpinCity, Bruce Bet, Xon).
+
 ## 2026-12-17
 - Фавікон і лого у вигляді літери X. Сторінки Foundations за структурою Ant Design: секції з описами і «На цій сторінці» справа; без технічних назв токенів.
 - Сторінка «Кольори» у стилі Ant Design: колонки палітр зі смугами й простими назвами, без технічних назв токенів.

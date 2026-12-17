@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
+import { setLang, t, type Lang } from './lib/i18n';
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
@@ -7,14 +8,14 @@ import { ButtonPage } from './pages/ButtonPage';
 
 const NAV = [
   {
-    group: 'Foundations',
+    group: 'foundations',
     items: [
-      { id: 'colors', label: 'Кольори', el: Colors },
-      { id: 'typography', label: 'Типографіка', el: Typography },
-      { id: 'shape', label: 'Радіуси, тіні, відступи', el: Shape },
+      { id: 'colors', label: () => t('Colors', 'Кольори'), el: Colors },
+      { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
+      { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
     ],
   },
-  { group: 'Компоненти', items: [{ id: 'button', label: 'Button', el: ButtonPage }] },
+  { group: 'components', items: [{ id: 'button', label: () => 'Button', el: ButtonPage }] },
 ];
 const ALL = NAV.flatMap((g) => g.items);
 
@@ -33,6 +34,7 @@ export function App() {
   const [page, setPage] = useState(readHash);
   const [brand, setBrand] = useState<BrandId>(() => (store.get('wx-brand') as BrandId) || 'mb');
   const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
+  const [lang, setLangState] = useState<Lang>(() => (store.get('wx-lang') as Lang) || 'en');
 
   useEffect(() => {
     const on = () => setPage(readHash());
@@ -43,6 +45,8 @@ export function App() {
   // which run before this component's effects.
   document.documentElement.dataset.brand = brand;
   document.documentElement.dataset.theme = theme;
+  setLang(lang);
+  useEffect(() => store.set('wx-lang', lang), [lang]);
   useEffect(() => {
     store.set('wx-brand', brand);
     store.set('wx-theme', theme);
@@ -61,34 +65,41 @@ export function App() {
           <nav key={g.group}>
             {g.items.map((i) => (
               <a key={i.id} href={`#${i.id}`} className={i.id === page ? 'is-active' : ''}>
-                {i.label}
+                {i.label()}
               </a>
             ))}
           </nav>
         ))}
         <div className="shell__soon">
-          Далі: Input, Badge, Chip… <br />
-          41 компонент чекає своєї черги.
+          {t('Next: Input, Badge, Chip…', 'Далі: Input, Badge, Chip…')} <br />
+          {t('41 components in the queue.', '41 компонент чекає своєї черги.')}
         </div>
       </aside>
       <div className="shell__main">
         <header className="shell__bar">
-          <div className="seg" role="radiogroup" aria-label="Бренд">
+          <div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>
             {BRANDS.map((b) => (
               <button key={b.id} role="radio" aria-checked={brand === b.id} className={brand === b.id ? 'is-on' : ''} onClick={() => setBrand(b.id)} title={b.site}>
-                <b>{b.code}</b> {b.name}
+                {b.name}
               </button>
             ))}
           </div>
-          <div className="seg" role="radiogroup" aria-label="Тема">
-            {(['default', 'inverse'] as const).map((t) => (
-              <button key={t} role="radio" aria-checked={theme === t} className={theme === t ? 'is-on' : ''} onClick={() => setTheme(t)}>
-                {t === 'default' ? 'Default' : 'Inverse'}
+          <div className="seg" role="radiogroup" aria-label={t('Theme', 'Тема')}>
+            {(['default', 'inverse'] as const).map((th) => (
+              <button key={th} role="radio" aria-checked={theme === th} className={theme === th ? 'is-on' : ''} onClick={() => setTheme(th)}>
+                {th === 'default' ? 'Default' : 'Inverse'}
+              </button>
+            ))}
+          </div>
+          <div className="seg seg--lang" role="radiogroup" aria-label={t('Language', 'Мова')}>
+            {(['en', 'uk'] as const).map((l) => (
+              <button key={l} role="radio" aria-checked={lang === l} className={lang === l ? 'is-on' : ''} onClick={() => setLangState(l)}>
+                {l.toUpperCase()}
               </button>
             ))}
           </div>
         </header>
-        <main className="shell__content" key={`${brand}-${theme}`}>
+        <main className="shell__content" key={`${brand}-${theme}-${lang}`}>
           <Current />
         </main>
       </div>

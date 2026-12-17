@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { prettyRef, readVar, type TokenInfo } from '../lib/tokens';
 
@@ -32,7 +33,7 @@ export function useValues(tokens: TokenInfo[]) {
 
 export function DeprecatedNote() {
   return (
-    <span className="tag tag--warn" title="Токен живий, але його значення досі посилається на deprecated core.* / override.*">
+    <span className="tag tag--warn" title={t('Live token whose value still points to deprecated core.* / override.*', 'Токен живий, але його значення досі посилається на deprecated core.* / override.*')}>
       via deprecated
     </span>
   );
@@ -64,10 +65,10 @@ export function TokenTable({ tokens }: { tokens: TokenInfo[] }) {
       <table className="ttable">
         <thead>
           <tr>
-            <th>Токен (Tokens Studio)</th>
-            <th>CSS-змінна</th>
-            <th>Посилання</th>
-            <th>Значення зараз</th>
+            <th>{t('Token (Tokens Studio)', 'Токен (Tokens Studio)')}</th>
+            <th>{t('CSS variable', 'CSS-змінна')}</th>
+            <th>{t('Reference', 'Посилання')}</th>
+            <th>{t('Current value', 'Значення зараз')}</th>
           </tr>
         </thead>
         <tbody>
