@@ -121,8 +121,11 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .play__controls label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ui-ink-2); }
 .play__controls label.chk { flex-direction: row; align-items: center; gap: 8px; color: var(--ui-ink); font-size: 13px; }
 .play__controls input[type='checkbox'] { accent-color: var(--ui-primary); width: 16px; height: 16px; }
-.play__controls select, .play__controls input:not([type='checkbox']) { min-width: 0; width: 100%; font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); background: #f3f4f9; color: var(--ui-ink); transition: border-color 0.15s, background 0.15s; }
-.play__controls select:focus, .play__controls input:not([type='checkbox']):focus { outline: none; border-color: #c9c6ff; background: #fff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
+.play__controls select, .play__controls input:not([type='checkbox']) { min-width: 0; width: 100%; font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); background-color: #f3f4f9; color: var(--ui-ink); transition: border-color 0.15s, background 0.15s; }
+.play__controls select:focus, .play__controls input:not([type='checkbox']):focus { outline: none; border-color: #c9c6ff; background-color: #fff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
+/* Custom chevron: never flush to the edge, 16px inset (native sits ~8px from the edge). */
+.play__controls select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b6f85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 12px; }
+.play__controls select:focus { background-color: #fff; }
 .code { background: #f0efff; color: #3d3a9e; padding: 14px 18px; border-radius: var(--ui-radius-sm); overflow: auto; font: 13px/1.5 ui-monospace, monospace; margin: 12px 0 0; }
 .matrix-wrap { overflow: auto; padding: 8px 16px; }
 .matrix { border-collapse: collapse; }
@@ -193,3 +196,4 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shape b { font: 600 13px Inter, system-ui, sans-serif; color: var(--tt-primary); }
 .space-row { display: grid; grid-template-columns: 220px auto 60px; gap: 16px; align-items: center; padding: 8px 0; font: 13px Inter, system-ui, sans-serif; color: var(--tt-primary); }
 .space-row__bar { display: block; height: 20px; border-radius: 4px; background: var(--bg-accent2-strong); opacity: 0.35; }
+.play__controls input[type='number'] { padding-right: 16px; }

@@ -3,16 +3,17 @@ import { Button, type ButtonSize, type ButtonVariant } from '../components/Butto
 import { ICONS, Plus, type IconName } from '../components/icons';
 import { BRANDS, tokensOf } from '../lib/tokens';
 import { Canvas, Section, TokenTable } from './parts';
+import { t } from '../lib/i18n';
 
-const VARIANTS: { id: ButtonVariant; use: string }[] = [
-  { id: 'accent', use: 'Головна дія (CTA). Одна на блок.' },
-  { id: 'primary', use: 'Вторинна важлива дія.' },
-  { id: 'secondary', use: 'Нейтральна дія.' },
-  { id: 'text', use: 'Третинна дія без фону.' },
-  { id: 'link', use: 'Дія-посилання, акцентний колір.' },
-  { id: 'static', use: 'На зображеннях і банерах (білий фон).' },
+const VARIANTS: { id: ButtonVariant; use: [string, string] }[] = [
+  { id: 'accent', use: ['Main action (CTA). One per block.', 'Головна дія (CTA). Одна на блок.'] },
+  { id: 'primary', use: ['Secondary important action.', 'Вторинна важлива дія.'] },
+  { id: 'secondary', use: ['Neutral action.', 'Нейтральна дія.'] },
+  { id: 'text', use: ['Tertiary action without background.', 'Третинна дія без фону.'] },
+  { id: 'link', use: ['Link-like action in the accent colour.', 'Дія-посилання, акцентний колір.'] },
+  { id: 'static', use: ['On images and banners (white background).', 'На зображеннях і банерах (білий фон).'] },
 ];
-const TABS = ['Варіанти і стани', 'Розміри', 'Бренди', 'Властивості', 'Використання', 'Токени'];
+const TABS = (): string[] => [t('Variants & states', 'Варіанти і стани'), t('Sizes', 'Розміри'), t('Brands', 'Бренди'), t('Properties', 'Властивості'), t('Usage', 'Використання'), t('Tokens', 'Токени')];
 const SIZES: ButtonSize[] = ['sm', 'md', 'lg'];
 const STATES = ['default', 'hover', 'active', 'disabled'] as const;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -54,11 +55,11 @@ export function ButtonPage() {
     <>
       <div className="page-head">
         <div>
-          <div className="crumbs">Компоненти · Atom</div>
+          <div className="crumbs">{t('Components · Atom', 'Компоненти · Atom')}</div>
           <h1>Button</h1>
         </div>
         <button className="info-btn" onClick={() => setInfo(true)}>
-          <span aria-hidden>ⓘ</span> Інформація про компонент
+          <span aria-hidden>ⓘ</span> {t('Component info', 'Інформація про компонент')}
         </button>
       </div>
 
@@ -139,17 +140,17 @@ export function ButtonPage() {
       </section>
 
       {info && (
-        <div className="drawer" role="dialog" aria-modal="true" aria-label="Інформація про Button" onKeyDown={(e) => e.key === 'Escape' && setInfo(false)}>
+        <div className="drawer" role="dialog" aria-modal="true" aria-label={t('Button info', 'Інформація про Button')} onKeyDown={(e) => e.key === 'Escape' && setInfo(false)}>
           <div className="drawer__backdrop" onClick={() => setInfo(false)} />
           <div className="drawer__panel">
             <div className="drawer__head">
               <h2>Button</h2>
-              <button className="icon-btn" onClick={() => setInfo(false)} aria-label="Закрити" autoFocus>
+              <button className="icon-btn" onClick={() => setInfo(false)} aria-label={t('Close', 'Закрити')} autoFocus>
                 ✕
               </button>
             </div>
             <div className="tabs" role="tablist">
-              {TABS.map((t, i) => (
+              {TABS().map((t, i) => (
                 <button key={t} role="tab" aria-selected={tab === i} className={tab === i ? 'is-on' : ''} onClick={() => setTab(i)}>
                   {t}
                 </button>
@@ -158,7 +159,7 @@ export function ButtonPage() {
             <div className="drawer__body">
               {tab === 0 && (
                 <>
-                <Section title="Варіанти × стани" hint="Hover і Active тут показані примусово. У живій кнопці це звичайні CSS-стани: наведіть або натисніть.">
+                <Section title={t('Variants × states', 'Варіанти × стани')} hint={t('Hover and Active are forced here. On a live button they are regular CSS states: hover or press it.', 'Hover і Active тут показані примусово. У живій кнопці це звичайні CSS-стани: наведіть або натисніть.')}>
                   <Canvas className="matrix-wrap">
                     <table className="matrix">
                       <thead>
@@ -197,7 +198,7 @@ export function ButtonPage() {
               )}
               {tab === 1 && (
                 <>
-                <Section title="Розміри">
+                <Section title={t('Sizes', 'Розміри')}>
                   <Canvas className="canvas--pad row">
                     {SIZES.map((s) => (
                       <Button key={s} size={s} startIcon={<Plus />}>
@@ -216,7 +217,7 @@ export function ButtonPage() {
               )}
               {tab === 2 && (
                 <>
-                <Section title="Усі бренди поруч" hint="Той самий код, різні токени. Кожна клітинка має свої data-brand і data-theme.">
+                <Section title={t('All brands side by side', 'Усі бренди поруч')} hint={t('Same code, different tokens.', 'Той самий код, різні токени.')}>
                   <div className="brands">
                     {BRANDS.map((b) =>
                       (['default', 'inverse'] as const).map((t) => (
@@ -241,26 +242,26 @@ export function ButtonPage() {
               )}
               {tab === 3 && (
                 <>
-                <Section title="Властивості (Figma → код)">
+                <Section title={t('Properties (Figma → code)', 'Властивості (Figma → код)')}>
                   <table className="ttable">
                     <thead>
                       <tr>
                         <th>Figma</th>
-                        <th>Пропс</th>
-                        <th>Значення</th>
-                        <th>За замовч.</th>
+                        <th>{t('Prop', 'Пропс')}</th>
+                        <th>{t('Values', 'Значення')}</th>
+                        <th>{t('Default', 'За замовч.')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr><td>Variant</td><td><code>variant</code></td><td>accent · primary · secondary · text · link · static</td><td>accent</td></tr>
                       <tr><td>Size</td><td><code>size</code></td><td>sm · md · lg</td><td>md</td></tr>
                       <tr><td>State</td><td>CSS</td><td>:hover · :active · <code>disabled</code></td><td>—</td></tr>
-                      <tr><td>Only Icon</td><td><code>iconOnly</code></td><td>boolean, іконка в children + aria-label</td><td>false</td></tr>
+                      <tr><td>Only Icon</td><td><code>iconOnly</code></td><td>{t('boolean, icon in children + aria-label', 'boolean, іконка в children + aria-label')}</td><td>false</td></tr>
                       <tr><td>⬅️ Icon + ↳ 💠</td><td><code>startIcon</code></td><td>ReactNode</td><td>—</td></tr>
                       <tr><td>Icon ➡️</td><td><code>endIcon</code></td><td>ReactNode</td><td>—</td></tr>
-                      <tr><td>Arrow</td><td><code>arrow</code></td><td>boolean (chevron-down для меню)</td><td>false</td></tr>
-                      <tr><td>Badge</td><td><code>badge</code></td><td>number, 0 не показується, &gt;99 → 99+</td><td>—</td></tr>
-                      <tr><td>Label</td><td><code>children</code></td><td>текст дії</td><td>—</td></tr>
+                      <tr><td>Arrow</td><td><code>arrow</code></td><td>{t('boolean (chevron-down for menus)', 'boolean (chevron-down для меню)')}</td><td>false</td></tr>
+                      <tr><td>Badge</td><td><code>badge</code></td><td>{t('number, 0 is hidden, >99 → 99+', 'number, 0 не показується, >99 → 99+')}</td><td>—</td></tr>
+                      <tr><td>Label</td><td><code>children</code></td><td>{t('action text', 'текст дії')}</td><td>—</td></tr>
                     </tbody>
                   </table>
                 </Section>
@@ -269,7 +270,7 @@ export function ButtonPage() {
               )}
               {tab === 4 && (
                 <>
-                <Section title="Коли що використовувати">
+                <Section title={t('When to use what', 'Коли що використовувати')}>
                   <table className="ttable">
                     <tbody>
                       {VARIANTS.map((v) => (
@@ -281,17 +282,17 @@ export function ButtonPage() {
                               </Button>
                             </Canvas>
                           </td>
-                          <td>{v.use}</td>
+                          <td>{t(...v.use)}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                   <ul className="list">
-                    <li>Один Accent CTA на блок.</li>
-                    <li>Текст кнопки описує дію: «Deposit», «Play now», «Claim bonus». Не «Submit» і не «OK».</li>
-                    <li>Бейдж з нулем не показуємо.</li>
-                    <li>Кнопку з однією іконкою завжди підписуємо через aria-label.</li>
-                    <li>Де живе: Header, Modal, Empty, Notification, картки, банери, Quick pay, Datepicker.</li>
+                    <li>{t('One Accent CTA per block.', 'Один Accent CTA на блок.')}</li>
+                    <li>{t('The label describes the action: “Deposit”, “Play now”, “Claim bonus”. Not “Submit” or “OK”.', 'Текст кнопки описує дію: «Deposit», «Play now», «Claim bonus». Не «Submit» і не «OK».')}</li>
+                    <li>{t('Never show a badge with zero.', 'Бейдж з нулем не показуємо.')}</li>
+                    <li>{t('An icon-only button always gets an aria-label.', 'Кнопку з однією іконкою завжди підписуємо через aria-label.')}</li>
+                    <li>{t('Used in: Header, Modal, Empty, Notification, cards, banners, Quick pay, Datepicker.', 'Де живе: Header, Modal, Empty, Notification, картки, банери, Quick pay, Datepicker.')}</li>
                   </ul>
                 </Section>
 
@@ -300,11 +301,10 @@ export function ButtonPage() {
               {tab === 5 && (
                 <>
                 <Section
-                  title="Токени btn/*"
+                  title={t('btn/* tokens', 'Токени btn/*')}
                   hint={
                     <>
-                      Значення для поточного бренду й теми. Тег «via deprecated» означає, що живий токен досі посилається на <code>override.*</code>{' '}
-                      або <code>core.*</code> (наприклад, радіус кнопки і фон Static). Це борг у GitLab, сам компонент на deprecated не посилається.
+                      {t('Values for the current brand and theme. “via deprecated” marks a live token whose value still points to override.* or core.* (e.g. button radius and Static background). This is debt in GitLab; the component itself never references deprecated tokens.', 'Значення для поточного бренду й теми. «via deprecated» означає, що живий токен досі посилається на override.* або core.* (наприклад, радіус кнопки і фон Static). Це борг у GitLab, сам компонент на deprecated не посилається.')}
                     </>
                   }
                 >

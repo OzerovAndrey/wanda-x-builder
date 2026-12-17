@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n';
 import { useEffect, useState, type ReactNode } from 'react';
 
 export interface DocSection {
@@ -9,7 +10,7 @@ export interface DocSection {
 
 /**
  * Documentation page layout (structure inspired by Ant Design docs):
- * title + intro, sections with a short description, and an "На цій сторінці" anchor list on the right.
+ * title + intro, sections with a short description, and an "On this page" anchor list on the right.
  * Anchors scroll in place; the URL hash stays reserved for page routing.
  */
 export function DocPage({ title, intro, sections }: { title: string; intro?: ReactNode; sections: DocSection[] }) {
@@ -47,8 +48,8 @@ export function DocPage({ title, intro, sections }: { title: string; intro?: Rea
         ))}
       </article>
       {sections.length > 1 && (
-        <nav className="doc__toc" aria-label="На цій сторінці">
-          <div className="doc__toc-title">На цій сторінці</div>
+        <nav className="doc__toc" aria-label={t('On this page', 'На цій сторінці')}>
+          <div className="doc__toc-title">{t('On this page', 'На цій сторінці')}</div>
           {sections.map((s) => (
             <button key={s.id} className={active === s.id ? 'is-on' : ''} onClick={() => go(s.id)}>
               {s.title}

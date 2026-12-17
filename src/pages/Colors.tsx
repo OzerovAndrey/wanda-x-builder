@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { readVar } from '../lib/tokens';
+import { t as tr } from '../lib/i18n';
 import { DocPage } from './DocPage';
 
 /**
@@ -20,80 +21,80 @@ function palettes(theme: 'default' | 'inverse'): Group[] {
   return [
     {
       id: 'brand',
-      title: 'Палітри бренду',
-      desc: 'Акцентні кольори, з яких бренд будує свої кнопки, посилання й виділення. Кожен бренд має власні значення.',
+      title: tr('Brand palettes', 'Палітри бренду'),
+      desc: tr('Accent colours the brand builds its buttons, links and highlights from. Every brand has its own values.', 'Акцентні кольори, з яких бренд будує свої кнопки, посилання й виділення. Кожен бренд має власні значення.'),
       items: [
-        { name: 'Accent 1', note: 'Головний акцент, CTA', steps: scale('accent1', t, ['200', '300', '400', '500', '600'], 'accent1') },
-        { name: 'Accent 2', note: 'Другий акцент', steps: scale('accent2', t, ['200', '300', '400', '500', '600'], 'accent2') },
-        { name: 'Accent 3', note: 'Третій акцент', steps: scale('accent3', t, ['300', '500', '600'], 'accent3') },
+        { name: 'Accent 1', note: tr('Main accent, CTA', 'Головний акцент, CTA'), steps: scale('accent1', t, ['200', '300', '400', '500', '600'], 'accent1') },
+        { name: 'Accent 2', note: tr('Second accent', 'Другий акцент'), steps: scale('accent2', t, ['200', '300', '400', '500', '600'], 'accent2') },
+        { name: 'Accent 3', note: tr('Third accent', 'Третій акцент'), steps: scale('accent3', t, ['300', '500', '600'], 'accent3') },
       ],
     },
     {
       id: 'neutral',
-      title: 'Нейтральні кольори',
-      desc: 'Поверхні й контент. Саме вони визначають, світлий чи темний вигляд має тема.',
+      title: tr('Neutral colours', 'Нейтральні кольори'),
+      desc: tr('Surfaces and content. They decide whether a theme looks light or dark.', 'Поверхні й контент. Саме вони визначають, світлий чи темний вигляд має тема.'),
       items: [
-        { name: 'Фон', note: 'Нейтральні поверхні', steps: scale('bg', t, ['100', '200', '300', '400', '500'], 'bg') },
-        { name: 'Контент', note: 'Від основного до неактивного', steps: scale('fg', t, ['100', '200', '300', '400'], 'fg') },
+        { name: tr('Background', 'Фон'), note: tr('Neutral surfaces', 'Нейтральні поверхні'), steps: scale('bg', t, ['100', '200', '300', '400', '500'], 'bg') },
+        { name: tr('Content', 'Контент'), note: tr('From primary to disabled', 'Від основного до неактивного'), steps: scale('fg', t, ['100', '200', '300', '400'], 'fg') },
       ],
     },
     {
       id: 'functional',
-      title: 'Функціональні кольори',
-      desc: 'Передають стан: успіх, увагу, помилку чи інформацію. Яскравий червоний використовуємо лише для критичного.',
+      title: tr('Functional colours', 'Функціональні кольори'),
+      desc: tr('Show state: success, warning, error or info. Bright red is only for critical things.', 'Передають стан: успіх, увагу, помилку чи інформацію. Яскравий червоний використовуємо лише для критичного.'),
       items: [
-        { name: 'Success', note: 'Успіх', steps: scale('success', t, ['300', '500', '600'], 'success') },
-        { name: 'Warning', note: 'Увага', steps: scale('warning', t, ['300', '500', '600'], 'warning') },
-        { name: 'Danger', note: 'Помилка, важливе', steps: scale('danger', t, ['300', '500', '600'], 'danger') },
-        { name: 'Info', note: 'Інформація', steps: scale('info', t, ['300', '500', '600'], 'info') },
+        { name: 'Success', note: tr('Success', 'Успіх'), steps: scale('success', t, ['300', '500', '600'], 'success') },
+        { name: 'Warning', note: tr('Warning', 'Увага'), steps: scale('warning', t, ['300', '500', '600'], 'warning') },
+        { name: 'Danger', note: tr('Error, important', 'Помилка, важливе'), steps: scale('danger', t, ['300', '500', '600'], 'danger') },
+        { name: 'Info', note: tr('Info', 'Інформація'), steps: scale('info', t, ['300', '500', '600'], 'info') },
       ],
     },
     {
       id: 'usage',
-      title: 'Застосування',
-      desc: 'Готові кольори для інтерфейсу. У макетах і коді беремо саме їх, а не значення з палітр вище.',
+      title: tr('Usage', 'Застосування'),
+      desc: tr('Ready-made interface colours. Use these in designs and code, not the palette values above.', 'Готові кольори для інтерфейсу. У макетах і коді беремо саме їх, а не значення з палітр вище.'),
       items: [
         {
-          name: 'Текст',
-          note: 'Кольори тексту та іконок',
+          name: tr('Text', 'Текст'),
+          note: tr('Text and icon colours', 'Кольори тексту та іконок'),
           steps: [
-            { label: 'Основний', v: 'tt-primary' },
-            { label: 'Другорядний', v: 'tt-secondary' },
-            { label: 'Третинний', v: 'tt-tertiary' },
-            { label: 'Неактивний', v: 'tt-disabled' },
-            { label: 'Посилання', v: 'tt-link' },
+            { label: tr('Primary', 'Основний'), v: 'tt-primary' },
+            { label: tr('Secondary', 'Другорядний'), v: 'tt-secondary' },
+            { label: tr('Tertiary', 'Третинний'), v: 'tt-tertiary' },
+            { label: tr('Disabled', 'Неактивний'), v: 'tt-disabled' },
+            { label: tr('Link', 'Посилання'), v: 'tt-link' },
           ],
         },
         {
-          name: 'Фони',
-          note: 'Картки, блоки, підкладки',
+          name: tr('Backgrounds', 'Фони'),
+          note: tr('Cards, blocks, surfaces', 'Картки, блоки, підкладки'),
           steps: [
-            { label: 'Фон 1', v: 'bg-neutral-100' },
-            { label: 'Фон 2', v: 'bg-neutral-200' },
-            { label: 'Фон 3', v: 'bg-neutral-300' },
-            { label: 'Фон 4', v: 'bg-neutral-400' },
-            { label: 'Фон 5', v: 'bg-neutral-500' },
+            { label: tr('Background 1', 'Фон 1'), v: 'bg-neutral-100' },
+            { label: tr('Background 2', 'Фон 2'), v: 'bg-neutral-200' },
+            { label: tr('Background 3', 'Фон 3'), v: 'bg-neutral-300' },
+            { label: tr('Background 4', 'Фон 4'), v: 'bg-neutral-400' },
+            { label: tr('Background 5', 'Фон 5'), v: 'bg-neutral-500' },
           ],
         },
         {
-          name: 'Обведення',
-          note: 'Рамки та розділювачі',
+          name: tr('Borders', 'Обведення'),
+          note: tr('Outlines and dividers', 'Рамки та розділювачі'),
           steps: [
-            { label: 'Основне', v: 'br-primary' },
-            { label: 'Другорядне', v: 'br-secondary' },
-            { label: 'Неактивне', v: 'br-disabled' },
-            { label: 'Акцентне', v: 'br-accent1' },
+            { label: tr('Primary', 'Основне'), v: 'br-primary' },
+            { label: tr('Secondary', 'Другорядне'), v: 'br-secondary' },
+            { label: tr('Disabled', 'Неактивне'), v: 'br-disabled' },
+            { label: tr('Accent', 'Акцентне'), v: 'br-accent1' },
           ],
         },
         {
-          name: 'Сторінка',
-          note: 'Фони розділів сайту',
+          name: tr('Page', 'Сторінка'),
+          note: tr('Site section backgrounds', 'Фони розділів сайту'),
           steps: [
-            { label: 'Сторінка', v: `cstm-layout-bg-${t}` },
-            { label: 'Хедер', v: `cstm-header-bg-${t}` },
-            { label: 'Сайдбар', v: `cstm-sidebar-bg-${t}` },
-            { label: 'Футер', v: `cstm-footer-bg-${t}` },
-            { label: 'Картка', v: `cstm-card-bg-${t}` },
+            { label: tr('Page', 'Сторінка'), v: `cstm-layout-bg-${t}` },
+            { label: tr('Header', 'Хедер'), v: `cstm-header-bg-${t}` },
+            { label: tr('Sidebar', 'Сайдбар'), v: `cstm-sidebar-bg-${t}` },
+            { label: tr('Footer', 'Футер'), v: `cstm-footer-bg-${t}` },
+            { label: tr('Card', 'Картка'), v: `cstm-card-bg-${t}` },
           ],
         },
       ],
@@ -141,10 +142,10 @@ function Column({ p }: { p: Palette }) {
               className="pal__band"
               style={{ background: `var(--${s.v})`, color: hex ? inkFor(hex, under) : undefined }}
               onClick={() => copy(hex)}
-              title="Скопіювати колір"
+              title={tr('Copy colour', 'Скопіювати колір')}
             >
               <span>{s.label}</span>
-              <span className="pal__hex">{copied === hex && hex ? 'Скопійовано' : hex}</span>
+              <span className="pal__hex">{copied === hex && hex ? tr('Copied', 'Скопійовано') : hex}</span>
             </button>
           );
         })}
@@ -157,8 +158,8 @@ export function Colors() {
   const theme = (document.documentElement.dataset.theme as 'default' | 'inverse') || 'default';
   return (
     <DocPage
-      title="Кольори"
-      intro="Кольорова система Wanda-X для активного бренду й теми. Натисніть на колір, щоб скопіювати його."
+      title={tr('Colors', 'Кольори')}
+      intro={tr('Wanda-X colour system for the active brand and theme. Click a colour to copy it.', 'Кольорова система Wanda-X для активного бренду й теми. Натисніть на колір, щоб скопіювати його.')}
       sections={palettes(theme).map((g) => ({
         id: g.id,
         title: g.title,
