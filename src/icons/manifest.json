@@ -1,0 +1,256 @@
+{
+ "source": {
+  "file": "J3DHQyf6ARy401o7WywySC",
+  "page": "5369:38956",
+  "name": "Static — Icons"
+ },
+ "partial": true,
+ "icons": [
+  {
+   "slug": "star",
+   "name": "star",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "star-filled",
+   "name": "star-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "gift",
+   "name": "gift",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "gift-filled",
+   "name": "gift-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "info",
+   "name": "info",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "plus",
+   "name": "plus",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "minus",
+   "name": "minus",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "check-mark",
+   "name": "check-mark",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "close",
+   "name": "close",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "heart",
+   "name": "heart",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "heart-filled",
+   "name": "heart-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "menu",
+   "name": "menu",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "search",
+   "name": "search",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "settings",
+   "name": "settings",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "chevron-left",
+   "name": "chevron-left",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-right",
+   "name": "chevron-right",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-up",
+   "name": "chevron-up",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-down",
+   "name": "chevron-down",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-left",
+   "name": "arrow-narrow-left",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-right",
+   "name": "arrow-narrow-right",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-up",
+   "name": "arrow-narrow-up",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-down",
+   "name": "arrow-narrow-down",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-top-right",
+   "name": "arrow-narrow-top-right",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-narrow-bottom-left",
+   "name": "arrow-narrow-bottom-left",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-arrow-left-filled",
+   "name": "arrow-arrow-left-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-arrow-right-filled",
+   "name": "arrow-arrow-right-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-arrow-up-filled",
+   "name": "arrow-arrow-up-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-arrow-down-filled",
+   "name": "arrow-arrow-down-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-left",
+   "name": "arrow-triangle-left",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-right",
+   "name": "arrow-triangle-right",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-up",
+   "name": "arrow-triangle-up",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-down",
+   "name": "arrow-triangle-down",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-left-filled",
+   "name": "arrow-triangle-left-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-right-filled",
+   "name": "arrow-triangle-right-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-up-filled",
+   "name": "arrow-triangle-up-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-down-filled",
+   "name": "arrow-triangle-down-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "arrow-triangle-vertical-filled",
+   "name": "arrow-triangle-vertical-filled",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-double-right",
+   "name": "chevron-double-right",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-double-left",
+   "name": "chevron-double-left",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-double-top",
+   "name": "chevron-double-top",
+   "group": "General",
+   "category": "Arrows"
+  },
+  {
+   "slug": "chevron-double-bottom",
+   "name": "chevron-double-bottom",
+   "group": "General",
+   "category": "Arrows"
+  }
+ ]
+}

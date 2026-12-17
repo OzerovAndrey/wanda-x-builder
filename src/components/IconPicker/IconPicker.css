@@ -1,0 +1,24 @@
+/* Builder shell control (not a Wanda-X component): neutral, airy, rounded. */
+.ipk { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ui-ink-2); }
+.ipk__trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; font: inherit; font-size: 14px; color: var(--ui-ink); text-align: left; padding: 8px 12px 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); background: #f3f4f9; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.ipk__trigger:hover { background: #eceef6; }
+.ipk__trigger:focus-visible, .ipk__trigger[aria-expanded='true'] { outline: none; border-color: #c9c6ff; background: #fff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
+.ipk__cur { width: 20px; height: 20px; color: var(--ui-ink); }
+.ipk__none { width: 20px; height: 20px; flex: none; border-radius: 6px; border: 1.5px dashed #c8ccda; }
+.ipk__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Chevron keeps a comfortable inset from the edge (rule: never flush to the control edge). */
+.ipk__chev { width: 16px; height: 16px; margin-right: 8px; color: var(--ui-ink-3); }
+
+.ipk__pop { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; width: min(360px, 80vw); background: var(--ui-surface); border-radius: 16px; box-shadow: 0 12px 40px rgba(31, 36, 51, 0.16), 0 1px 3px rgba(31, 36, 51, 0.08); padding: 10px; }
+.ipk__search { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--ui-radius-sm); background: #f3f4f9; color: var(--ui-ink-3); font-size: 18px; }
+.ipk__search input, .play__controls .ipk__search input:not([type='checkbox']), .play__controls .ipk__search input:not([type='checkbox']):focus { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 14px; color: var(--ui-ink); padding: 0; border: 0; border-radius: 0; box-shadow: none; width: auto; }
+.ipk__list { max-height: 320px; overflow: auto; padding: 4px 2px 2px; }
+.ipk__cat { font-size: 11px; font-weight: 600; color: var(--ui-ink-3); margin: 10px 4px 6px; }
+.ipk__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; }
+.ipk__opt { display: grid; place-items: center; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--ui-ink); font-size: 22px; cursor: pointer; transition: background 0.12s; }
+.ipk__opt:hover { background: #f3f4f9; }
+.ipk__opt:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ipk__opt.is-on { background: var(--ui-primary-soft); color: #3d3a9e; }
+.ipk__opt--none { width: 100%; font-size: 13px; color: var(--ui-ink-2); margin-top: 6px; }
+.ipk__empty { padding: 20px; text-align: center; color: var(--ui-ink-3); font-size: 13px; }
+.play__controls .ipk { grid-column: 1 / -1; }

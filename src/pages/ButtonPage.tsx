@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '../components/Button/Button';
-import { ICONS, Plus, type IconName } from '../components/icons';
+import { IconPicker } from '../components/IconPicker/IconPicker';
+import { Icon } from '../icons';
 import { BRANDS, tokensOf } from '../lib/tokens';
 import { Canvas, Section, TokenTable } from './parts';
 import { t } from '../lib/i18n';
@@ -23,8 +24,8 @@ interface Cfg {
   size: ButtonSize;
   label: string;
   iconOnly: boolean;
-  startIcon: IconName | '';
-  endIcon: IconName | '';
+  startIcon: string;
+  endIcon: string;
   arrow: boolean;
   badge: number;
   disabled: boolean;
@@ -35,12 +36,12 @@ function code(c: Cfg) {
   if (c.variant !== 'accent') p.push(`variant="${c.variant}"`);
   if (c.size !== 'md') p.push(`size="${c.size}"`);
   if (c.iconOnly) p.push('iconOnly', `aria-label="${c.label}"`);
-  if (!c.iconOnly && c.startIcon) p.push(`startIcon={<${cap(c.startIcon)} />}`);
-  if (!c.iconOnly && c.endIcon) p.push(`endIcon={<${cap(c.endIcon)} />}`);
+  if (!c.iconOnly && c.startIcon) p.push(`startIcon={<Icon name="${c.startIcon}" />}`);
+  if (!c.iconOnly && c.endIcon) p.push(`endIcon={<Icon name="${c.endIcon}" />}`);
   if (c.arrow && !c.iconOnly) p.push('arrow');
   if (c.badge) p.push(`badge={${c.badge}}`);
   if (c.disabled) p.push('disabled');
-  const inner = c.iconOnly ? `<${cap(c.startIcon || 'plus')} />` : c.label;
+  const inner = c.iconOnly ? `<Icon name="${c.startIcon || 'plus'}" />` : c.label;
   return `<Button${p.length ? ' ' + p.join(' ') : ''}>${inner}</Button>`;
 }
 
@@ -49,7 +50,7 @@ export function ButtonPage() {
   const [info, setInfo] = useState(false);
   const [tab, setTab] = useState(0);
   const set = <K extends keyof Cfg>(k: K, v: Cfg[K]) => setC((o) => ({ ...o, [k]: v }));
-  const Icon = (n: IconName | '') => (n ? (() => { const I = ICONS[n]; return <I />; })() : undefined);
+  const ico = (n: string) => (n ? <Icon name={n} /> : undefined);
 
   return (
     <>
@@ -71,13 +72,13 @@ export function ButtonPage() {
               size={c.size}
               iconOnly={c.iconOnly}
               aria-label={c.iconOnly ? c.label : undefined}
-              startIcon={Icon(c.startIcon)}
-              endIcon={Icon(c.endIcon)}
+              startIcon={ico(c.startIcon)}
+              endIcon={ico(c.endIcon)}
               arrow={c.arrow}
               badge={c.badge}
               disabled={c.disabled}
             >
-              {c.iconOnly ? Icon(c.startIcon || 'plus') : c.label}
+              {c.iconOnly ? ico(c.startIcon || 'plus') : c.label}
             </Button>
           </Canvas>
           <form className="play__controls" onSubmit={(e) => e.preventDefault()}>
@@ -103,24 +104,8 @@ export function ButtonPage() {
               Label
               <input value={c.label} onChange={(e) => set('label', e.target.value)} />
             </label>
-            <label>
-              ⬅️ Icon
-              <select value={c.startIcon} onChange={(e) => set('startIcon', e.target.value as IconName | '')}>
-                <option value="">—</option>
-                {Object.keys(ICONS).map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Icon ➡️
-              <select value={c.endIcon} onChange={(e) => set('endIcon', e.target.value as IconName | '')}>
-                <option value="">—</option>
-                {Object.keys(ICONS).map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-              </select>
-            </label>
+            <IconPicker label={c.iconOnly ? 'Icon' : '⬅️ Icon'} value={c.startIcon} onChange={(v) => set('startIcon', v)} />
+            <IconPicker label="Icon ➡️" value={c.endIcon} onChange={(v) => set('endIcon', v)} />
             <label>
               Badge
               <input type="number" min={0} max={999} value={c.badge} onChange={(e) => set('badge', Number(e.target.value) || 0)} />
@@ -184,7 +169,7 @@ export function ButtonPage() {
                             ))}
                             <td>
                               <Button variant={v.id} iconOnly aria-label="Add" tabIndex={-1}>
-                                <Plus />
+                                <Icon name="plus" />
                               </Button>
                             </td>
                           </tr>
@@ -201,13 +186,13 @@ export function ButtonPage() {
                 <Section title={t('Sizes', 'Розміри')}>
                   <Canvas className="canvas--pad row">
                     {SIZES.map((s) => (
-                      <Button key={s} size={s} startIcon={<Plus />}>
+                      <Button key={s} size={s} startIcon={<Icon name="plus" />}>
                         Size {s}
                       </Button>
                     ))}
                     {SIZES.map((s) => (
                       <Button key={'i' + s} size={s} iconOnly aria-label="Add">
-                        <Plus />
+                        <Icon name="plus" />
                       </Button>
                     ))}
                   </Canvas>
