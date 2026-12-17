@@ -7,6 +7,8 @@ description: Wanda-X multi-brand design system and Wanda-X Builder. Use whenever
 
 Спершу прочитай `RULES.md` у корені репозиторію. Деталі конкретного компонента лежать у `docs/components/<name>.md`. Завантажуй тільки потрібні файли.
 
+**Будь-яка зміна інтерфейсу Builder (нова сторінка, компонент, пісочниця) має відповідати `docs/ui-guidelines.md`.** Прочитай цей файл перед роботою над оболонкою.
+
 ## Швидка карта
 
 - **Figma**: `3MbdWPLOGBjBj92Y3EnPYN`. Сторінки ATOMS (23), MOLECULES (10), ORGANISMS (9), PAGES (37). ~70 наборів, ~800 варіантів.

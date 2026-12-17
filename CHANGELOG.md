@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 — UI guidelines, spacing values
+- Усі правила інтерфейсу Builder зібрано в `docs/ui-guidelines.md`; посилання з RULES.md і скіла wanda-x.
+- Значення відступів стоять одразу біля смужок.
+
 ## 2026-12-17 — EN/UK interface, select chevrons, brand names
 - Builder UI is English by default with an EN/UK switch (saved in the browser).
 - Select chevrons are custom and sit 16px from the edge, not flush; number field has more right padding.
