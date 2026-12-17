@@ -42,6 +42,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__logo { display: flex; align-items: center; gap: 10px; color: var(--ui-ink); font-weight: 700; font-size: 17px; text-decoration: none; margin: 0 8px 18px; }
 .shell__logo::before { content: ''; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, #c9c6ff, #a8e6cf); flex: none; }
 .shell__logo span { color: var(--ui-ink-3); font-weight: 500; }
+.shell__nav nav + nav { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ui-line); }
 .shell__group { font-size: 12px; font-weight: 600; color: var(--ui-ink-3); margin: 18px 10px 6px; }
 .shell__nav a:not(.shell__logo) { display: block; color: var(--ui-ink-2); text-decoration: none; padding: 9px 12px; border-radius: 999px; font-weight: 500; transition: background 0.15s, color 0.15s; }
 .shell__nav a:not(.shell__logo):hover { background: #f3f4f9; color: var(--ui-ink); }
