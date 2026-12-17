@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { readVar } from '../lib/tokens';
+import { DocPage } from './DocPage';
 
 /**
  * Colors in the Ant Design manner: one column per palette, each step a full-width band
@@ -12,21 +13,34 @@ type Palette = { name: string; note: string; steps: Step[] };
 const scale = (base: string, theme: string, steps: string[], label: string): Step[] =>
   steps.map((s) => ({ label: `${label}-${s}`, v: `${base}-${theme}-${s}` }));
 
-function palettes(theme: 'default' | 'inverse'): { title: string; items: Palette[] }[] {
+type Group = { id: string; title: string; desc: string; items: Palette[] };
+
+function palettes(theme: 'default' | 'inverse'): Group[] {
   const t = theme;
   return [
     {
-      title: 'Палітра бренду',
+      id: 'brand',
+      title: 'Палітри бренду',
+      desc: 'Акцентні кольори, з яких бренд будує свої кнопки, посилання й виділення. Кожен бренд має власні значення.',
       items: [
         { name: 'Accent 1', note: 'Головний акцент, CTA', steps: scale('accent1', t, ['200', '300', '400', '500', '600'], 'accent1') },
         { name: 'Accent 2', note: 'Другий акцент', steps: scale('accent2', t, ['200', '300', '400', '500', '600'], 'accent2') },
         { name: 'Accent 3', note: 'Третій акцент', steps: scale('accent3', t, ['300', '500', '600'], 'accent3') },
+      ],
+    },
+    {
+      id: 'neutral',
+      title: 'Нейтральні кольори',
+      desc: 'Поверхні й контент. Саме вони визначають, світлий чи темний вигляд має тема.',
+      items: [
         { name: 'Фон', note: 'Нейтральні поверхні', steps: scale('bg', t, ['100', '200', '300', '400', '500'], 'bg') },
         { name: 'Контент', note: 'Від основного до неактивного', steps: scale('fg', t, ['100', '200', '300', '400'], 'fg') },
       ],
     },
     {
-      title: 'Статуси',
+      id: 'functional',
+      title: 'Функціональні кольори',
+      desc: 'Передають стан: успіх, увагу, помилку чи інформацію. Яскравий червоний використовуємо лише для критичного.',
       items: [
         { name: 'Success', note: 'Успіх', steps: scale('success', t, ['300', '500', '600'], 'success') },
         { name: 'Warning', note: 'Увага', steps: scale('warning', t, ['300', '500', '600'], 'warning') },
@@ -35,7 +49,9 @@ function palettes(theme: 'default' | 'inverse'): { title: string; items: Palette
       ],
     },
     {
-      title: 'Як використовувати',
+      id: 'usage',
+      title: 'Застосування',
+      desc: 'Готові кольори для інтерфейсу. У макетах і коді беремо саме їх, а не значення з палітр вище.',
       items: [
         {
           name: 'Текст',
@@ -140,15 +156,15 @@ function Column({ p }: { p: Palette }) {
 export function Colors() {
   const theme = (document.documentElement.dataset.theme as 'default' | 'inverse') || 'default';
   return (
-    <>
-      <h1>Кольори</h1>
-      <p className="lead">Палітра активного бренду й теми. Натисніть на колір, щоб скопіювати його.</p>
-      {palettes(theme).map((g) => (
-        <section className="sec" key={g.title}>
-          <h2>{g.title}</h2>
-          <div className="pals canvas">{g.items.map((p) => <Column key={p.name} p={p} />)}</div>
-        </section>
-      ))}
-    </>
+    <DocPage
+      title="Кольори"
+      intro="Кольорова система Wanda-X для активного бренду й теми. Натисніть на колір, щоб скопіювати його."
+      sections={palettes(theme).map((g) => ({
+        id: g.id,
+        title: g.title,
+        desc: g.desc,
+        children: <div className="pals canvas">{g.items.map((p) => <Column key={p.name} p={p} />)}</div>,
+      }))}
+    />
   );
 }
