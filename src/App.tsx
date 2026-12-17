@@ -37,6 +37,7 @@ export function App() {
   const [brand, setBrand] = useState<BrandId>(() => (store.get('wx-brand') as BrandId) || 'mb');
   const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
   const [lang, setLangState] = useState<Lang>(() => (store.get('wx-lang') as Lang) || 'en');
+  const [ui, setUi] = useState<'light' | 'dark'>(() => (store.get('wx-ui') as 'light' | 'dark') || 'light');
 
   useEffect(() => {
     const on = () => setPage(readHash());
@@ -48,6 +49,8 @@ export function App() {
   document.documentElement.dataset.brand = brand;
   document.documentElement.dataset.theme = theme;
   setLang(lang);
+  document.documentElement.dataset.ui = ui;
+  useEffect(() => store.set('wx-ui', ui), [ui]);
   useEffect(() => store.set('wx-lang', lang), [lang]);
   useEffect(() => {
     store.set('wx-brand', brand);
@@ -93,7 +96,14 @@ export function App() {
               </button>
             ))}
           </div>
-          <div className="seg seg--lang shell__lang" role="radiogroup" aria-label={t('Language', 'Мова')}>
+          <div className="seg shell__ui" role="radiogroup" aria-label={t('Site theme', 'Тема сайту')}>
+            {(['light', 'dark'] as const).map((m) => (
+              <button key={m} role="radio" aria-checked={ui === m} className={ui === m ? 'is-on' : ''} onClick={() => setUi(m)}>
+                {m === 'light' ? t('Light', 'Світла') : t('Dark', 'Темна')}
+              </button>
+            ))}
+          </div>
+          <div className="seg seg--lang" role="radiogroup" aria-label={t('Language', 'Мова')}>
             {(['en', 'uk'] as const).map((l) => (
               <button key={l} role="radio" aria-checked={lang === l} className={lang === l ? 'is-on' : ''} onClick={() => setLangState(l)}>
                 {l === 'en' ? 'Eng' : 'Укр'}
