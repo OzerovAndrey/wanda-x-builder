@@ -96,19 +96,28 @@ export function App() {
               </button>
             ))}
           </div>
-          <div className="seg shell__ui" role="radiogroup" aria-label={t('Site theme', 'Тема сайту')}>
-            {(['light', 'dark'] as const).map((m) => (
-              <button key={m} role="radio" aria-checked={ui === m} className={ui === m ? 'is-on' : ''} onClick={() => setUi(m)}>
-                {m === 'light' ? t('Light', 'Світла') : t('Dark', 'Темна')}
-              </button>
-            ))}
-          </div>
-          <div className="seg seg--lang" role="radiogroup" aria-label={t('Language', 'Мова')}>
-            {(['en', 'uk'] as const).map((l) => (
-              <button key={l} role="radio" aria-checked={lang === l} className={lang === l ? 'is-on' : ''} onClick={() => setLangState(l)}>
-                {l === 'en' ? 'Eng' : 'Укр'}
-              </button>
-            ))}
+          <div className="shell__tools">
+            <button
+              className="tool-btn"
+              onClick={() => setUi(ui === 'light' ? 'dark' : 'light')}
+              aria-label={ui === 'light' ? t('Switch to dark theme', 'Увімкнути темну тему') : t('Switch to light theme', 'Увімкнути світлу тему')}
+              title={ui === 'light' ? t('Dark theme', 'Темна тема') : t('Light theme', 'Світла тема')}
+            >
+              {ui === 'light' ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+              )}
+            </button>
+            <button
+              className="tool-btn tool-btn--text"
+              onClick={() => setLangState(lang === 'en' ? 'uk' : 'en')}
+              aria-label={lang === 'en' ? 'Language: English. Switch to Ukrainian' : 'Мова: українська. Перемкнути на англійську'}
+              title={t('Switch language', 'Змінити мову')}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
+              {lang === 'en' ? 'Eng' : 'Укр'}
+            </button>
           </div>
         </header>
         <main className="shell__content" key={`${brand}-${theme}-${lang}`}>
