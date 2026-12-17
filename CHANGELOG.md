@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- Оболонка Builder у легкому стилі: світлий фон, заокруглені картки, мʼякі тіні, пастельні акценти (орієнтири Material 3 і Ant Design). Компоненти Wanda-X лишаються на своїх токенах.
 - Перший прототип Builder (Vite + React + TS): Foundations і компонент Button, перемикач брендів MB/SC/BB/XON і тем Default/Inverse. Деплой на GitHub Pages.
 - Токени імпортуються знімком з GitLab (`tokens/`, коміт `1dc1f73`) і генеруються в CSS-змінні через Style Dictionary + sd-transforms. Deprecated не потрапляють у CSS.
 - Зафіксовано назви брендів (MB/SC/BB/XON) і аудиторію (внутрішня команда).
