@@ -19,36 +19,53 @@ const SIZES: ButtonSize[] = ['sm', 'md', 'lg'];
 const STATES = ['default', 'hover', 'active', 'disabled'] as const;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+type State = (typeof STATES)[number];
+/** Sandbox config mirrors the Figma component properties, in Figma's order. */
 interface Cfg {
   variant: ButtonVariant;
   size: ButtonSize;
-  label: string;
+  state: State;
   iconOnly: boolean;
+  start: boolean;
   startIcon: string;
+  showLabel: boolean;
+  label: string;
+  end: boolean;
   endIcon: string;
   arrow: boolean;
+  showBadge: boolean;
   badge: number;
-  disabled: boolean;
 }
 
 function code(c: Cfg) {
   const p: string[] = [];
   if (c.variant !== 'accent') p.push(`variant="${c.variant}"`);
   if (c.size !== 'md') p.push(`size="${c.size}"`);
+  const startName = c.startIcon || 'plus';
   if (c.iconOnly) p.push('iconOnly', `aria-label="${c.label}"`);
-  if (!c.iconOnly && c.startIcon) p.push(`startIcon={<Icon name="${c.startIcon}" />}`);
-  if (!c.iconOnly && c.endIcon) p.push(`endIcon={<Icon name="${c.endIcon}" />}`);
+  if (!c.iconOnly && c.start) p.push(`startIcon={<Icon name="${startName}" />}`);
+  if (!c.iconOnly && c.end) p.push(`endIcon={<Icon name="${c.endIcon || 'plus'}" />}`);
   if (c.arrow && !c.iconOnly) p.push('arrow');
-  if (c.badge) p.push(`badge={${c.badge}}`);
-  if (c.disabled) p.push('disabled');
-  const inner = c.iconOnly ? `<Icon name="${c.startIcon || 'plus'}" />` : c.label;
+  if (c.showBadge && c.badge) p.push(`badge={${c.badge}}`);
+  if (c.state === 'disabled') p.push('disabled');
+  const inner = c.iconOnly ? `<Icon name="${startName}" />` : c.showLabel ? c.label : '';
   return `<Button${p.length ? ' ' + p.join(' ') : ''}>${inner}</Button>`;
+}
+
+/** Figma-style boolean property: label on the left, switch on the right. */
+function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="tgl">
+      <span>{label}</span>
+      <input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
 }
 
 /** Sandbox state lives outside the component so switching brand, theme or language
  *  (which remounts the page to re-read token values) keeps the user's settings. */
 const kept: { c: Cfg; info: boolean; tab: number } = {
-  c: { variant: 'accent', size: 'md', label: 'Deposit', iconOnly: false, startIcon: '', endIcon: '', arrow: false, badge: 0, disabled: false },
+  c: { variant: 'accent', size: 'md', state: 'default', iconOnly: false, start: false, startIcon: 'plus', showLabel: true, label: 'Deposit', end: false, endIcon: 'plus', arrow: false, showBadge: false, badge: 5 },
   info: false,
   tab: 0,
 };
@@ -81,15 +98,16 @@ export function ButtonPage() {
             <Button
               variant={c.variant}
               size={c.size}
+              data-state={c.state === 'hover' || c.state === 'active' ? c.state : undefined}
+              disabled={c.state === 'disabled'}
               iconOnly={c.iconOnly}
-              aria-label={c.iconOnly ? c.label : undefined}
-              startIcon={ico(c.startIcon)}
-              endIcon={ico(c.endIcon)}
+              aria-label={c.iconOnly || !c.showLabel ? c.label : undefined}
+              startIcon={c.start ? ico(c.startIcon || 'plus') : undefined}
+              endIcon={c.end ? ico(c.endIcon || 'plus') : undefined}
               arrow={c.arrow}
-              badge={c.badge}
-              disabled={c.disabled}
+              badge={c.showBadge ? c.badge : 0}
             >
-              {c.iconOnly ? ico(c.startIcon || 'plus') : c.label}
+              {c.iconOnly ? ico(c.startIcon || 'plus') : c.showLabel ? c.label : null}
             </Button>
           </Canvas>
           <form className="play__controls" onSubmit={(e) => e.preventDefault()}>
@@ -112,24 +130,25 @@ export function ButtonPage() {
               </select>
             </label>
             <label>
-              Label
-              <input value={c.label} onChange={(e) => set('label', e.target.value)} />
+              State
+              <select value={c.state} onChange={(e) => set('state', e.target.value as State)}>
+                {STATES.map((s) => (
+                  <option key={s} value={s}>
+                    {cap(s)}
+                  </option>
+                ))}
+              </select>
             </label>
-            <IconPicker label={c.iconOnly ? 'Icon' : '⬅️ Icon'} value={c.startIcon} onChange={(v) => set('startIcon', v)} />
-            <IconPicker label="Icon ➡️" value={c.endIcon} onChange={(v) => set('endIcon', v)} />
-            <label>
-              Badge
-              <input type="number" min={0} max={999} value={c.badge} onChange={(e) => set('badge', Number(e.target.value) || 0)} />
-            </label>
-            <label className="chk">
-              <input type="checkbox" checked={c.iconOnly} onChange={(e) => set('iconOnly', e.target.checked)} /> Only Icon
-            </label>
-            <label className="chk">
-              <input type="checkbox" checked={c.arrow} onChange={(e) => set('arrow', e.target.checked)} /> Arrow
-            </label>
-            <label className="chk">
-              <input type="checkbox" checked={c.disabled} onChange={(e) => set('disabled', e.target.checked)} /> Disabled
-            </label>
+            <Toggle label="Only Icon" on={c.iconOnly} onChange={(v) => set('iconOnly', v)} />
+            <Toggle label="⬅️ Icon" on={c.start} onChange={(v) => set('start', v)} />
+            {(c.start || c.iconOnly) && <IconPicker label="⬅️ Icon" allowNone={false} value={c.startIcon} onChange={(v) => set('startIcon', v)} />}
+            <Toggle label="Label" on={c.showLabel} onChange={(v) => set('showLabel', v)} />
+            {c.showLabel && <input aria-label="Label" value={c.label} onChange={(e) => set('label', e.target.value)} />}
+            <Toggle label="Icon ➡️" on={c.end} onChange={(v) => set('end', v)} />
+            {c.end && <IconPicker label="Icon ➡️" allowNone={false} value={c.endIcon} onChange={(v) => set('endIcon', v)} />}
+            <Toggle label="Arrow" on={c.arrow} onChange={(v) => set('arrow', v)} />
+            <Toggle label="Badge" on={c.showBadge} onChange={(v) => set('showBadge', v)} />
+            {c.showBadge && <input aria-label="Badge" type="number" min={0} max={999} value={c.badge} onChange={(e) => set('badge', Number(e.target.value) || 0)} />}
           </form>
         </div>
         <pre className="code">{code(c)}</pre>

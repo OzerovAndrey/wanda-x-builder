@@ -43,7 +43,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__nav { margin: 16px 0 16px 16px; background: var(--ui-surface); border-radius: 24px; box-shadow: var(--ui-shadow); padding: 22px 14px; position: sticky; top: 16px; height: calc(100vh - 32px); overflow: auto; }
 .shell__logo { display: flex; align-items: center; gap: 10px; color: var(--ui-ink); font-weight: 700; font-size: 17px; text-decoration: none; margin: 0 8px 18px; }
 .shell__logo img { flex: none; }
-.shell__logo span { color: var(--ui-ink-3); font-weight: 500; }
+.shell__logo span { color: var(--ui-primary); font-weight: 700; }
 .shell__nav nav + nav { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ui-line); }
 .shell__group { font-size: 12px; font-weight: 600; color: var(--ui-ink-3); margin: 18px 10px 6px; }
 .shell__nav a:not(.shell__logo) { display: block; color: var(--ui-ink-2); text-decoration: none; padding: 9px 12px; border-radius: 999px; font-weight: 500; transition: background 0.15s, color 0.15s; }
@@ -225,3 +225,14 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 /* Previews are white (Andrew). Dark themes keep the brand's own dark page colour,
    otherwise light-on-dark components (Secondary, Static, Text) would vanish on white. */
 [data-theme='inverse'], [data-brand='bb'][data-theme='default'], [data-brand='xon'][data-theme='default'] { --wx-canvas: var(--layout-bg); }
+/* Sandbox controls follow the Figma properties panel order: one property per row, label left, control right. */
+.play__controls { grid-template-columns: 1fr; gap: 10px; }
+.play__controls > label:not(.tgl) { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; }
+.play__controls > input, .play__controls > .ipk { margin: -2px 0 4px 108px; width: calc(100% - 108px) !important; box-sizing: border-box; }
+.play__controls .ipk__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.play__controls label.tgl, .tgl { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; font-size: 14px; font-weight: 500; color: var(--ui-ink-2); cursor: pointer; }
+.play__controls .tgl input, .tgl input { appearance: none; -webkit-appearance: none; flex: none; width: 40px; height: 24px; margin: 0 8px 0 0; border-radius: 999px; background: #dcdfea; position: relative; cursor: pointer; transition: background 0.15s; }
+.play__controls .tgl input::after, .tgl input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform 0.15s; }
+.play__controls .tgl input:checked, .tgl input:checked { background: var(--ui-primary); }
+.play__controls .tgl input:checked::after, .tgl input:checked::after { transform: translateX(16px); }
+.tgl input:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
