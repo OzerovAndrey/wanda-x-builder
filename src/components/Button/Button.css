@@ -11,15 +11,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--_gap);
+  box-sizing: border-box;
   height: var(--_h);
+  max-width: 420px; /* Figma: max W 420 */
   padding: 0 var(--_px);
+  margin: 0;
+  border: 0;
   border-radius: var(--_r);
-  border: var(--border-width-default) solid var(--_br);
+  /* Figma: fill covers the whole frame, stroke is INSIDE and drawn over the fill,
+     so the stroke is an inset shadow (no CSS border: it would shift padding and
+     let the gradient repeat under the border, the 1px line on top). */
   background: var(--_bg);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--_br), var(--_sh, 0 0 0 0 transparent);
   color: var(--_c);
-  box-shadow: var(--_sh, none);
   font: var(--_font);
+  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -29,23 +35,30 @@
 .wx-btn--lg { --_h: var(--btn-height-lg); --_px: var(--btn-padding-h-lg); --_gap: var(--btn-gap-lg); --_r: var(--btn-border-radius-lg); --_icon: var(--btn-icon-size-lg); --_font: var(--btn-lg); }
 .wx-btn--icon-only { width: var(--_h); padding: 0; }
 
+.wx-btn__wrap { display: inline-flex; align-items: center; gap: var(--_gap); }
 .wx-btn__icon { display: inline-flex; width: var(--_icon); height: var(--_icon); flex: none; }
 .wx-btn__icon > svg { width: 100%; height: 100%; }
 .wx-btn__arrow { color: var(--_arrow); }
 
+/* Badge/Counter (md): Figma offset top/right -5px (layout constant, no token). */
 .wx-btn__badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: var(--border-radius-full);
-  background: var(--bg-danger-strong);
-  color: var(--tt-on-danger-strong);
-  font: var(--text-xs-stronger);
-  line-height: 18px;
-  text-align: center;
+  top: -5px;
+  right: -5px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-counter-size-md);
+  height: var(--badge-counter-size-md);
+  padding: 0 var(--badge-counter-padding-h-md);
+  border-radius: var(--badge-border-radius);
+  background: var(--badge-counter-important-bg);
+  color: var(--badge-counter-important-color);
+  font-family: var(--font-family-default);
+  font-weight: var(--font-weight-strong);
+  font-size: var(--font-size-text-xs);
+  line-height: var(--line-height-text-xs);
 }
 
 /* ---------- variants: default state ---------- */

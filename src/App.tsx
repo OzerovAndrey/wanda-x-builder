@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
-import { Overview } from './pages/Overview';
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { ButtonPage } from './pages/ButtonPage';
 
 const NAV = [
-  { group: 'Старт', items: [{ id: 'overview', label: 'Огляд', el: Overview }] },
   {
     group: 'Foundations',
     items: [
@@ -55,12 +53,11 @@ export function App() {
   return (
     <div className="shell">
       <aside className="shell__nav">
-        <a className="shell__logo" href="#overview">
+        <a className="shell__logo" href="#button">
           Wanda-X <span>Builder</span>
         </a>
         {NAV.map((g) => (
           <nav key={g.group}>
-            <div className="shell__group">{g.group}</div>
             {g.items.map((i) => (
               <a key={i.id} href={`#${i.id}`} className={i.id === page ? 'is-active' : ''}>
                 {i.label}
