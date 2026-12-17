@@ -24,7 +24,7 @@ Node `78373:240190 · 78373:240191` · варіантів: **2** · базови
 
 **Вкладені компоненти:** Logo, Tabs/Navigation (2xl), Dropdown ×2, Button ×4 (Accent lg, Secondary), Header/Welcome bonus
 
-**Токени (Theme):** `header/bg`, `maxWidth/content`
+**Токени (Theme):** `header/bg`; ~~`maxWidth/content`~~ _(deprecated у GitLab)_
 
 ## `Header/Balance`
 

@@ -72,7 +72,7 @@ Node `67677:99456 · 88508:125752` · варіантів: **3** · базови�
 
 **Вкладені компоненти:** Image/Multi, Timer, Divider, Button ×2, Results, Badge/Default ×5
 
-**Токени (Theme):** `lotteryTournament/*`, v2: `cstm/card/overlay/*`
+**Токени (Theme):** `lotteryTournament/*`, v2: `cstm/card/overlay/*` _(у GitLab такого шляху немає: уточнити в дизайнерів)_
 
 ## `Card / Lottery-tournament / Results`
 

@@ -14,13 +14,27 @@
 
 ## 2. Токени
 
-1. Два шари:
-   - **Product** (бренд). Моди MB · SC · BB · XON. Тут примітиви `core/*`, семантика `fg/bg/accent1-3/success/warning/danger/info`, шрифти, `override/*`.
-   - **Theme** (компоненти). Моди Default · Inverse. ~1 300 токенів `btn/*`, `input/*`, `modal/*`… Майже всі вони є аліасами на Product.
-2. Компонент використовує **тільки Theme-токени** свого простору (`btn/*` для Button). На `core/*` напряму він не посилається. Винятки, які вже є у Figma (Footer, TabBar, Account/Notification), позначені як борг.
+1. Шари токенів (Tokens Studio, GitLab `ys/design/wanda-x`):
+   - **Product** (бренд, моди MB · SC · BB · XON): `core` (13 насінних кольорів на мод, тільки джерело) → `map` (шкали, які генерують модифікатори: `bg/default/100…`, `accent1/default/200…600`, `…alpha/*`) → `cstm/*` (кастомні значення бренду).
+   - **Theme** (моди Default · Inverse): `alias` (семантика: `tt/*` для тексту, `bg/*`, `br/*`, `fg/*`) → `component` (`btn/*`, `input/*`, `modal/*`…).
+   - **Deprecated не використовуємо:** `core/*` (brand60/30/10, grey, content, validation, brandPreset, white), `override/*`, `text/*`, `icon/*`, `background/*`, `fill/*` та інші з позначкою `$deprecated` (≈245 у component).
+2. Компонент використовує **тільки Theme-токени** свого простору (`btn/*` для Button). На `core/*` напряму він не посилається. Колір тексту береться з `tt/*`. Винятки, які вже є у Figma (Footer, TabBar, Account/Notification), позначені як борг.
 3. У коді токен стає CSS-змінною: `btn/accent/bg/start/default` → `--btn-accent-bg-start-default`.
 4. Бренд перемикається через `data-brand="mb|sc|bb|xon"` на `<html>`, тема через `data-theme="default|inverse"`. Ці атрибути можна вкладати: inverse-блок усередині сторінки.
 5. Hex, px і назви шрифтів у компонентах не хардкодимо. Усе береться через змінні.
+6. Токени з модифікаторами (lighten/darken, alpha) рахуються в білді через `@tokens-studio/sd-transforms`, як у фронті `wl-front-react-ys`. Вручну hex з Figma не переносимо.
+7. Стан `active` у нових токенах замінюється на `selected`. У коді пропс називається `selected`.
+
+### Бренди
+
+| Код | Бренд | Default | Inverse | Шрифт text / heading | Вага heading |
+|---|---|---|---|---|---|
+| MB | Mr.Bet | Light | Dark | Inter / MrBet | 900 |
+| SC | SpinCity | Light | Dark | Fira Sans / Fira Sans | 700 |
+| BB | Bruce Bet | Dark | Dark | Open Sans / Open Sans | 700 |
+| XON | Xon | Dark | Dark | Inter / Xon_028 | 900 |
+
+Радіуси однакові для всіх брендів (4/8/12/16/24/full). Бренди відрізняються кольорами та шрифтами, а не формою.
 
 ## 3. Компоненти
 
@@ -48,11 +62,12 @@
 - `Main Area` приймає тільки Section-и (або повноекранні блоки на кшталт Hero/Slider).
 - Section = Heading + контент (карусель / сітка / таблиця) + Navigator опційно.
 - Відступи беруться з `layout/paddingH/*`, `section/gap/*` і `section/paddingV/*`. Довільних значень бути не може.
+- У токенах лише три розміри відступів, а breakpoint'ів дев'ять. Робочий мапінг (підтвердити з дизайнерами): `layout/paddingH` xs → 3xs–sm, md → md–lg, lg → xl–3xl; `section/gap` і `section/paddingV` xs → 3xs–lg, lg → xl–3xl (як у Figma Section: Breakpoint 3xs / xl).
 - Дизайн і перевірка завжди йдуть парою: мобільний (3xs) і десктоп (xl).
 
 ## 5. Стиль і контент
 
-- Темна тема за замовчуванням. Яскравий червоний (`danger/important`) лише для критичних станів і лічильників.
+- Тема за замовчуванням залежить від бренду (див. §2 «Бренди»): MB і SC світлі, BB і XON темні. Яскравий червоний (`danger/important`) лише для критичних станів і лічильників.
 - Один Accent CTA на блок. Текст кнопки описує дію: «Deposit», «Play now», «Claim bonus».
 - Бейдж або лічильник з нулем не показуємо.
 - Заголовки використовують `fontFamily/heading` (heading/*), текст використовує `fontFamily/default` (text/*).

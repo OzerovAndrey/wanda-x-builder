@@ -14,7 +14,7 @@ Node `47820:58472` · варіантів: **2** · базовий розмір 6
 
 **Анатомія:** Indicator (• або номер) · Label
 
-**Токени (Theme):** `list/gap`, `list/bullet/*`, маркер → `tt/accent2`, текст → `tt/primary`
+**Токени (Theme):** `list/gap`, ~~`list/bullet/*`~~ _(deprecated у GitLab)_, маркер → `tt/accent2`, текст → `tt/primary`
 
 **Типографіка:** text/mdStronger (маркер), text/md
 

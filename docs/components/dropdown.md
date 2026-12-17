@@ -31,7 +31,7 @@ Node `46786:80283` · варіантів: **3** · базовий розмір 2
 | Caption | boolean | другий рядок | false |
 | ↳ Container | slot |  |  |
 
-**Токени (Theme):** `dropdown/item/gap`, `dropdown/item/paddingH|V`, `dropdown/item/borderRadius`, `dropdown/item/border/<state>`, `dropdown/item/label`, `dropdown/item/caption`
+**Токени (Theme):** `dropdown/item/gap`, `dropdown/item/paddingH|V`, `dropdown/item/borderRadius`, ~~`dropdown/item/border/<state>`~~ _(deprecated у GitLab)_, `dropdown/item/label`, `dropdown/item/caption`
 
 **Типографіка:** text/mdStrong (label), text/md (caption)
 

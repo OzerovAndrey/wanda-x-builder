@@ -14,7 +14,7 @@ Node `78065:174908` · варіантів: **1** · базовий розмір 
 
 **Вкладені компоненти:** Account/Balance, Account/Notification, Account/Loyalty program, Quick pay, Sidebar/Item ×9, Divider, Button
 
-**Токени (Theme):** `overlay`, `blur/overlay`, `sidebar/bg`, `menu/block/*`, `menu/color/*`
+**Токени (Theme):** `overlay`, `sidebar/bg`, ~~`blur/overlay`~~ _(deprecated у GitLab)_, ~~`menu/block/*`~~ _(deprecated у GitLab)_, ~~`menu/color/*`~~ _(deprecated у GitLab)_
 
 **Типографіка:** heading/md, text/smStrong
 

@@ -21,7 +21,7 @@ Node `78859:389` · варіантів: **4** · базовий розмір 249
 
 **Вкладені компоненти:** Badge/Counter, Badge/Default
 
-**Токени (Theme):** `menu/item/borderRadius`, `menu/item/iconSize`, `menu/item/label/<state>`, `menu/item/bg/*`
+**Токени (Theme):** `menu/item/borderRadius`, `menu/item/iconSize`, `menu/item/label/default|hover|selected`, `menu/item/icon/*`, `menu/item/bg/hover|selected` (~~`menu/item/bg/default`~~ deprecated); старі ~~`menu/item/text/*`~~ перейменовано на `label`, стан ~~`active`~~ → `selected`; ~~`menu/color|banner|block/*`~~ deprecated
 
 **Типографіка:** text/md
 

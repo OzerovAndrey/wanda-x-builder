@@ -16,7 +16,7 @@ Node `66988:241428` · варіантів: **4** · базовий розмір 
 
 **Вкладені компоненти:** Sidebar/Banner, Menu ×3, Divider, Button ×2, Dropdown (мова)
 
-**Токени (Theme):** `sidebar/bg`, `sidebar/color`, `menu/banner/*`
+**Токени (Theme):** `sidebar/bg`, `sidebar/color`, `sidebar/banner/bg|br|color` (нові); ~~`menu/banner/*`~~ _(deprecated у GitLab)_
 
 **Типографіка:** text/xs (назви груп)
 
@@ -31,7 +31,7 @@ Node `46821:292132` · варіантів: **2** · базовий розмір 
 
 **Вкладені компоненти:** Sidebar/Banner, Button ×4, Menu ×3, Dropdown
 
-**Токени (Theme):** `background/overlay`, `blur/overlay`
+**Токени (Theme):** ~~`background/overlay`, `blur/overlay`~~ _(deprecated у GitLab)_
 
 ## `Sidebar/Banner`
 

@@ -25,7 +25,7 @@ Node `27590:27154` · варіантів: **144** · базовий розмір
 
 **Вкладені компоненти:** Badge/Counter, іконки
 
-**Токени (Theme):** `btn/height/<size>`, `btn/paddingH/<size>`, `btn/gap/<size>`, `btn/borderRadius/<size>`, `btn/iconSize/<size>`, `btn/<variant>/bg/start|end/<state>`, `btn/<variant>/br/<state>`, `btn/<variant>/color/<state>`; є також `btn/accent/contrast/*`, `btn/neutral*`, `btn/textInvert`, `btn/tertiaryInvert`
+**Токени (Theme):** `btn/height/<size>`, `btn/paddingH/<size>`, `btn/gap/<size>`, `btn/borderRadius/<size>`, `btn/iconSize/<size>`, `btn/<variant>/bg/start|end/<state>`, `btn/<variant>/br/<state>`, `btn/<variant>/color/<state>`; є також `btn/accent/contrast/*`, `btn/neutral`; ~~`btn/textInvert`, `btn/tertiaryInvert`, `btn/neutralInvert`~~ _(deprecated у GitLab)_
 
 **Типографіка:** btn/<size> (fontWeight/btn)
 

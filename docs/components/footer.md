@@ -14,7 +14,7 @@ Node `50658:101633 · 78298:358382 · 78298:371899 · 78298:358805 · 46916:3387
 
 **Вкладені компоненти:** Footer/App banner, Footer/Help banner, Link ×23, Accordion, Divider ×3, Navigator, Button ×11, лого провайдерів (Providers Library), платіжки (Payment Methods), сертифікати
 
-**Токени (Theme):** `footer/bg`, `footer/border`, `footer/top/borderWidth`, `footer/color/primary|secondary`, `footer/blockLogo`
+**Токени (Theme):** `footer/bg`, `footer/border`, `footer/top/borderWidth`, `footer/color/primary|secondary`, `footer/blockLogo`, `footer/logoHeight` (новий)
 
 **Типографіка:** heading/md, text/sm
 

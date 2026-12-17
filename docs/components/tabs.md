@@ -53,4 +53,6 @@ Node `77999:315583` · варіантів: **8**
 
 ## Правила
 
-- Tokens `tabs/item/*` (34 змінні) — gap, paddingH, size, color по станах, індикатор.
+- Токени (GitLab main, 2026-12-17) переписано: спільні параметри на рівні `tabs/item/*`: `size/md|lg`, `gap`, `paddingH/md|lg`, `indicator`, `color/default|hover|selected|disabled`.
+- `tabs/item/navigation/*`: `bg/default|hover|selected|disabled` (замість старого `fill/*`), новий `borderRadius`. Групи `normal/content` і `border/*` прибрано.
+- Стан `Selected` у коді: пропс/атрибут `selected` (не `active`).
