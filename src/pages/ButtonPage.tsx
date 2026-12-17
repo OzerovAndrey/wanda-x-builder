@@ -45,10 +45,21 @@ function code(c: Cfg) {
   return `<Button${p.length ? ' ' + p.join(' ') : ''}>${inner}</Button>`;
 }
 
+/** Sandbox state lives outside the component so switching brand, theme or language
+ *  (which remounts the page to re-read token values) keeps the user's settings. */
+const kept: { c: Cfg; info: boolean; tab: number } = {
+  c: { variant: 'accent', size: 'md', label: 'Deposit', iconOnly: false, startIcon: '', endIcon: '', arrow: false, badge: 0, disabled: false },
+  info: false,
+  tab: 0,
+};
+
 export function ButtonPage() {
-  const [c, setC] = useState<Cfg>({ variant: 'accent', size: 'md', label: 'Deposit', iconOnly: false, startIcon: '', endIcon: '', arrow: false, badge: 0, disabled: false });
-  const [info, setInfo] = useState(false);
-  const [tab, setTab] = useState(0);
+  const [c, setCState] = useState<Cfg>(() => kept.c);
+  const [info, setInfoState] = useState(() => kept.info);
+  const [tab, setTabState] = useState(() => kept.tab);
+  const setC = (f: (o: Cfg) => Cfg) => setCState((o) => (kept.c = f(o)));
+  const setInfo = (v: boolean) => setInfoState((kept.info = v));
+  const setTab = (v: number) => setTabState((kept.tab = v));
   const set = <K extends keyof Cfg>(k: K, v: Cfg[K]) => setC((o) => ({ ...o, [k]: v }));
   const ico = (n: string) => (n ? <Icon name={n} /> : undefined);
 
