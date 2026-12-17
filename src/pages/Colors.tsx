@@ -102,6 +102,18 @@ function palettes(theme: 'default' | 'inverse'): Group[] {
   ];
 }
 
+/** True for very light colours (composited over the white card): their label uses tt.primary instead of white. */
+function isLight(color: string) {
+  if (!color) return false;
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, 1, 1);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.85;
+}
+
 function Column({ p }: { p: Palette }) {
   const [vals, setVals] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState('');
@@ -126,8 +138,8 @@ function Column({ p }: { p: Palette }) {
           return (
             <button
               key={s.v}
-              className="pal__band"
-              style={{ background: `var(--${s.v})` }}
+              className={`pal__band${/^#f{3}(f{3})?$/i.test(hex) ? ' pal__band--light' : ''}`}
+              style={{ background: `var(--${s.v})`, color: isLight(hex) ? 'var(--tt-primary)' : undefined }}
               onClick={() => copy(hex)}
               title={tr('Copy colour', 'Скопіювати колір')}
             >
