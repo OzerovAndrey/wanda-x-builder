@@ -1,0 +1,38 @@
+---
+name: wanda-x
+description: Wanda-X multi-brand design system and Wanda-X Builder. Use whenever drawing, coding, reviewing or documenting UI for Wanda-X (Figma file 3MbdWPLOGBjBj92Y3EnPYN, GitLab ys/design/wanda-x, GitHub wanda-x-builder) — components, tokens, brands MB/SC/BB/XON, layouts, page building.
+---
+
+# Wanda-X — скіл
+
+Спершу прочитай `RULES.md` у корені репозиторію. Деталі конкретного компонента лежать у `docs/components/<name>.md`. Завантажуй тільки потрібні файли.
+
+## Швидка карта
+
+- **Figma**: `3MbdWPLOGBjBj92Y3EnPYN`. Сторінки ATOMS (23), MOLECULES (10), ORGANISMS (9), PAGES (37). ~70 наборів, ~800 варіантів.
+- **Токени**: GitLab `git.slygods.com/ys/design/wanda-x`, ТІЛЬКИ ЧИТАННЯ. Колекції Figma: `Product` (моди-бренди MB/SC/BB/XON) і `Theme` (Default/Inverse, компонентні токени-аліаси).
+- **Breakpoints**: 3xs 320 · 2xs 360 · xs 412 · sm 640 · md 768 · lg 1024 · xl 1096 · 2xl 1288 · 3xl 1920. Sidebar з xl, TabBar нижче.
+- **Збирання сторінки**: `Layout/<bp>` → слот `Main Area` → `Section` (Heading + Layout-слот + Navigator) → блоки (Thumb-каруселі, Cards, Slider, Table).
+
+## Як працювати
+
+### Малювати у Figma
+1. `create_session` на файлі, далі `search_design_system`.
+2. Беремо інстанс реального компонента (`importComponentSetByKeyAsync` / `getMainComponentAsync().createInstance()`), налаштовуємо через `setProperties`.
+3. Для повної сторінки вставляємо інстанс `Layout/<bp>` і кладемо Section-и в `Main Area`.
+4. Ручне малювання допустиме лише як крайній випадок. Тоді кольори й розміри тільки через змінні Theme.
+
+### Писати код
+1. Компонент читає лише CSS-змінні Theme (`--btn-accent-bg-start-default`).
+2. Мапінг пропсів: variant → enum, boolean → boolean/наявність, instance swap → ReactNode, slot → children, State → CSS-стан (див. RULES §3).
+3. Кожен компонент має доку, схему пропсів і stories: усі варіанти × 4 бренди × 2 теми.
+
+### Документувати
+- Шаблон файлу компонента: заголовок → рівень/сторінка → призначення → набори (Node, варіанти, таблиця властивостей, анатомія, вкладені, токени, типографіка) → використання → API у коді → правила → відкриті питання.
+- Новий компонент: новий файл і рядок у `docs/components/README.md`.
+
+## Часті помилки
+- Посилатися на `core/*` з компонента замість Theme-токена.
+- Робити Hover або Disabled пропсом.
+- Хардкодити відступи секцій замість `section/*` і `layout/paddingH/*`.
+- Писати в GitLab `wanda-x`. Він тільки для читання.
