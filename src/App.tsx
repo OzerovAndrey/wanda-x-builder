@@ -94,7 +94,7 @@ export function App() {
           <div className="seg seg--lang shell__lang" role="radiogroup" aria-label={t('Language', 'Мова')}>
             {(['en', 'uk'] as const).map((l) => (
               <button key={l} role="radio" aria-checked={lang === l} className={lang === l ? 'is-on' : ''} onClick={() => setLangState(l)}>
-                {l.toUpperCase()}
+                {l === 'en' ? 'Eng' : 'Укр'}
               </button>
             ))}
           </div>

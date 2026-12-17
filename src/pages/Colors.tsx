@@ -102,25 +102,12 @@ function palettes(theme: 'default' | 'inverse'): Group[] {
   ];
 }
 
-/** Picks dark or light label text for a band (label colour only, the band itself is the token). */
-function inkFor(color: string, under = '#ffffff') {
-  const ctx = document.createElement('canvas').getContext('2d')!;
-  ctx.fillStyle = under;
-  ctx.fillRect(0, 0, 1, 1);
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return L > 0.6 ? 'rgba(0,0,0,0.85)' : '#fff';
-}
-
 function Column({ p }: { p: Palette }) {
   const [vals, setVals] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState('');
   useLayoutEffect(() => {
     setVals(Object.fromEntries(p.steps.map((s) => [s.v, readVar(s.v)])));
   }, [p]);
-  const under = readVar('layout-bg') || '#fff';
   const copy = (hex: string) => {
     navigator.clipboard?.writeText(hex).then(() => {
       setCopied(hex);
@@ -140,7 +127,7 @@ function Column({ p }: { p: Palette }) {
             <button
               key={s.v}
               className="pal__band"
-              style={{ background: `var(--${s.v})`, color: hex ? inkFor(hex, under) : undefined }}
+              style={{ background: `var(--${s.v})` }}
               onClick={() => copy(hex)}
               title={tr('Copy colour', 'Скопіювати колір')}
             >
