@@ -15,8 +15,8 @@
   --ui-sky: #e6f1ff;
   --ui-radius: 20px;
   --ui-radius-sm: 12px;
-  --ui-shadow: 0 1px 2px rgba(31, 36, 51, 0.04), 0 8px 24px rgba(31, 36, 51, 0.06);
-  --ui-shadow-sm: 0 1px 2px rgba(31, 36, 51, 0.06);
+  --ui-shadow: none;
+  --ui-shadow-sm: none;
 }
 html, body { margin: 0; }
 /* Library icon default size; containers (Button, cards) override it. */
@@ -41,7 +41,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 
 .shell { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; gap: 0; }
 .shell__nav { margin: 16px 0 16px 16px; background: var(--ui-surface); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow); padding: 16px; position: sticky; top: 16px; height: calc(100vh - 32px); box-sizing: border-box; overflow: auto; }
-.shell__logo { display: flex; align-items: center; gap: 10px; color: var(--ui-ink); font-weight: 700; font-size: 17px; text-decoration: none; margin: 0 0 16px; }
+.shell__logo { display: flex; align-items: center; gap: 10px; color: var(--ui-ink); font-weight: 700; font-size: 17px; text-decoration: none; margin: 0 0 36px; }
 .shell__logo img { flex: none; }
 .shell__logo span { color: var(--ui-primary); font-weight: 700; }
 .shell__nav nav + nav { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ui-line); }
@@ -209,7 +209,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .icons-note { display: block; margin-top: 12px; font-size: 14px; }
 .icons-search { display: flex; align-items: center; gap: 10px; margin-top: 20px; max-width: 420px; padding: 10px 16px; background: var(--ui-surface); border-radius: 999px; box-shadow: var(--ui-shadow-sm); color: var(--ui-ink-3); font-size: 20px; }
 .icons-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; font-size: 14px; color: var(--ui-ink); padding: 0; }
-.icons-search:focus-within { box-shadow: 0 0 0 4px var(--ui-primary-soft), var(--ui-shadow-sm); }
+.icons-search:focus-within { box-shadow: 0 0 0 4px var(--ui-primary-soft); }
 .icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; padding: 16px; }
 .icon-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px 12px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background 0.15s; }
 .icon-card:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
