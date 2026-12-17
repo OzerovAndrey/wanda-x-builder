@@ -20,7 +20,7 @@ const NAV = [
 ];
 const ALL = NAV.flatMap((g) => g.items);
 
-const readHash = () => window.location.hash.replace('#/', '') || 'button';
+const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'button';
 
 export function App() {
   const [page, setPage] = useState(readHash);
@@ -46,14 +46,14 @@ export function App() {
   return (
     <div className="shell">
       <aside className="shell__nav">
-        <a className="shell__logo" href="#/overview">
+        <a className="shell__logo" href="#overview">
           Wanda-X <span>Builder</span>
         </a>
         {NAV.map((g) => (
           <nav key={g.group}>
             <div className="shell__group">{g.group}</div>
             {g.items.map((i) => (
-              <a key={i.id} href={`#/${i.id}`} className={i.id === page ? 'is-active' : ''}>
+              <a key={i.id} href={`#${i.id}`} className={i.id === page ? 'is-active' : ''}>
                 {i.label}
               </a>
             ))}
