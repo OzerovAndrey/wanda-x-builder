@@ -22,5 +22,5 @@ Source: Figma **Static — Icons** (file `J3DHQyf6ARy401o7WywySC`, page `3. Sepa
 
 ## Sync
 `npm run icons:sync` (needs `FIGMA_TOKEN`) or GitHub Actions → **Sync icons from Figma** → Run workflow
-(needs repository secret `FIGMA_TOKEN`, a Figma personal access token with `file_content:read`). It opens a PR with the changes.
+(needs repository secret `FIGMA_TOKEN`, a Figma personal access token with `file_content:read`). It pushes the result to branch `icons/sync`, which then goes to main via a PR.
 Until the first sync the repo holds a starter subset (41 icons) exported by hand.
