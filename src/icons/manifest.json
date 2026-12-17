@@ -2,10 +2,592 @@
  "source": {
   "file": "J3DHQyf6ARy401o7WywySC",
   "page": "5369:38956",
-  "name": "Static — Icons"
+  "name": "3. Separation",
+  "syncedAt": "2026-12-17T17:55:05.496Z"
  },
- "partial": true,
  "icons": [
+  {
+   "slug": "bandy",
+   "name": "bandy",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "badminton",
+   "name": "badminton",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "badminton-filled",
+   "name": "badminton-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "barbell",
+   "name": "Barbell",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "barbell-filled",
+   "name": "barbell-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "basket-3x3",
+   "name": "basket-3x3",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "floorball",
+   "name": "floorball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "baseball",
+   "name": "baseball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "baseball-filled",
+   "name": "baseball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "beach-football",
+   "name": "beach-football",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "beach-football-filled",
+   "name": "beach-football-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "beach-volleyball",
+   "name": "beach-volleyball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "beach-volleyball-filled",
+   "name": "beach-volleyball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "bowling",
+   "name": "bowling",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "bowling-filled",
+   "name": "bowling-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "boxing",
+   "name": "boxing",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "boxing-filled",
+   "name": "boxing-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "biathlon",
+   "name": "biathlon",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "darts",
+   "name": "Darts",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "darts-filled",
+   "name": "darts-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "cricket",
+   "name": "cricket",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "cricket-filled",
+   "name": "cricket-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "cross",
+   "name": "cross",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "curling",
+   "name": "curling",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "curling-filled",
+   "name": "curling-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "cycling",
+   "name": "cycling",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "cycling-filled",
+   "name": "cycling-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "fb",
+   "name": "FB",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "fb-filled",
+   "name": "FB-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "formula-1",
+   "name": "formula-1",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "golf",
+   "name": "golf",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "golf-filled",
+   "name": "golf-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "handball",
+   "name": "handball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "handball-filled",
+   "name": "handball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "hockey",
+   "name": "hockey",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "hockey-filled",
+   "name": "hockey-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "horse",
+   "name": "horse",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "horse-filled",
+   "name": "horse-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "lacrosse",
+   "name": "lacrosse",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "lacrosse-filled",
+   "name": "lacrosse-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "lottery",
+   "name": "lottery",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "lottery-filled",
+   "name": "lottery-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "mma",
+   "name": "mma",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "nascar",
+   "name": "nascar",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "netball",
+   "name": "netball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "netball-filled",
+   "name": "netball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "ping-pong",
+   "name": "ping-pong",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "ping-pong-filled",
+   "name": "ping-pong-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "football",
+   "name": "football",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "football-filled",
+   "name": "football-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "skiing",
+   "name": "skiing",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "ski-jumping",
+   "name": "ski-jumping",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "stadium",
+   "name": "stadium",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "stadium-filled",
+   "name": "stadium-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "streetball",
+   "name": "streetball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "streetball-filled",
+   "name": "streetball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "rugby",
+   "name": "rugby",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "rugby-filled",
+   "name": "rugby-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "volleyball",
+   "name": "volleyball",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "volleyball-filled",
+   "name": "volleyball-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "water-polo",
+   "name": "water-polo",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "water-polo-filled",
+   "name": "water-polo-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "chess",
+   "name": "chess",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "chess-filled",
+   "name": "chess-filled",
+   "group": "Sport",
+   "category": "Sport"
+  },
+  {
+   "slug": "age-of-empires",
+   "name": "age-of-empires",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "apex-legends",
+   "name": "apex-legends",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "brawl-stars",
+   "name": "brawl-stars",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "cod",
+   "name": "cod",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "cod-mobile",
+   "name": "cod-mobile",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "cod-warzone",
+   "name": "cod-warzone",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "counter-strike",
+   "name": "counter-strike",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "crossfire",
+   "name": "crossfire",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "dota-2",
+   "name": "dota-2",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "fifa",
+   "name": "fifa",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "fortnite",
+   "name": "fortnite",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "free-fire",
+   "name": "free-fire",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "halo",
+   "name": "halo",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "king-of-glory",
+   "name": "king-of-glory",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "overwatch",
+   "name": "overwatch",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "lol",
+   "name": "lol",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "lol-wild-rift",
+   "name": "lol-wild-rift",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "mobile-legends",
+   "name": "mobile-legends",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "nba-2k",
+   "name": "nba-2k",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "pubg",
+   "name": "pubg",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "quake",
+   "name": "quake",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "rainbow-six",
+   "name": "rainbow-six",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "rocket-league",
+   "name": "rocket-league",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "starcraft",
+   "name": "starcraft",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "starcraft-2",
+   "name": "starcraft-2",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "valorant",
+   "name": "valorant",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "warcraft-3",
+   "name": "warcraft-3",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "wow",
+   "name": "wow",
+   "group": "Sport",
+   "category": "Cyber Sport"
+  },
+  {
+   "slug": "a-alpha-static",
+   "name": "a-alpha-static",
+   "group": "General",
+   "category": "System"
+  },
+  {
+   "slug": "flame",
+   "name": "flame",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "flame-filled",
+   "name": "flame-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "flash",
+   "name": "flash",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "flash-filled",
+   "name": "flash-filled",
+   "group": "General",
+   "category": "Decor"
+  },
   {
    "slug": "star",
    "name": "star",
@@ -17,6 +599,246 @@
    "name": "star-filled",
    "group": "General",
    "category": "Decor"
+  },
+  {
+   "slug": "timer",
+   "name": "timer",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "timer-filled",
+   "name": "timer-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "thumb-up",
+   "name": "thumb-up",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "thumb-up-filled",
+   "name": "thumb-up-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "basketball",
+   "name": "basketball",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "basketball-filled",
+   "name": "basketball-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "new-game",
+   "name": "new-game",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "new-game-filled",
+   "name": "new-game-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "newspaper",
+   "name": "newspaper",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "newspaper-filled",
+   "name": "newspaper-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "bonus-money",
+   "name": "bonus-money",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "bonus-money-filled",
+   "name": "bonus-money-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "home",
+   "name": "home",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "home-filled",
+   "name": "home-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "rocket",
+   "name": "rocket",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "rocket-filled",
+   "name": "rocket-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "medal-02",
+   "name": "medal-02",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "medal-02-filled",
+   "name": "medal-02-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "backpack",
+   "name": "backpack",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "backpack-filled",
+   "name": "backpack-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "diamond",
+   "name": "diamond",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "diamond-filled",
+   "name": "diamond-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "calendar",
+   "name": "calendar",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "medal-03",
+   "name": "medal-03",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "medal-03-filled",
+   "name": "medal-03-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "megaphone",
+   "name": "megaphone",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "megaphone-filled",
+   "name": "megaphone-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "goblet",
+   "name": "goblet",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "goblet-filled",
+   "name": "goblet-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "user",
+   "name": "user",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "user-filled",
+   "name": "user-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "wallet",
+   "name": "wallet",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "wallet-filled",
+   "name": "wallet-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "users",
+   "name": "users",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "users-filled",
+   "name": "users-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "777",
+   "name": "777",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "777-filled",
+   "name": "777-filled",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "register",
+   "name": "register",
+   "group": "General",
+   "category": "Decor"
+  },
+  {
+   "slug": "chip",
+   "name": "chip",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "chip-filled",
+   "name": "chip-filled",
+   "group": "General",
+   "category": "Casino"
   },
   {
    "slug": "gift",
@@ -31,8 +853,476 @@
    "category": "Casino"
   },
   {
+   "slug": "dice",
+   "name": "dice",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "dice-filled",
+   "name": "dice-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "ticket",
+   "name": "ticket",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "ticket-filled",
+   "name": "ticket-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "medal-01",
+   "name": "medal-01",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "medal-01-filled",
+   "name": "medal-01-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "cashback",
+   "name": "cashback",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "cashback-filled",
+   "name": "cashback-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "discount-circle",
+   "name": "discount-circle",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "discount-circle-filled",
+   "name": "discount-circle-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "discount-rec",
+   "name": "discount-rec",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "discount-rec-filled",
+   "name": "discount-rec-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "money-recive",
+   "name": "money-recive",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "money-recive-filled",
+   "name": "money-recive-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "money-send",
+   "name": "money-send",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "money-send-filled",
+   "name": "money-send-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "coins",
+   "name": "coins",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "coins-filled",
+   "name": "coins-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "bet",
+   "name": "bet",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "bet-filled",
+   "name": "bet-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wallet-add",
+   "name": "wallet-add",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wallet-add-filled",
+   "name": "wallet-add-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "withdraw",
+   "name": "withdraw",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "withdraw-filled",
+   "name": "withdraw-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "withdraw-error",
+   "name": "withdraw-error",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "withdraw-error-filled",
+   "name": "withdraw-error-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "placeholder-default",
+   "name": "placeholder-default",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "placeholder-default-filled",
+   "name": "placeholder-default-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "cake",
+   "name": "cake",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "cake-filled",
+   "name": "cake-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "crown",
+   "name": "crown",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "crown-filled",
+   "name": "crown-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wof",
+   "name": "wof",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wof-filled",
+   "name": "wof-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wager",
+   "name": "wager",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "wager-game-filled",
+   "name": "wager-game-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "sport-money",
+   "name": "sport-money",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "lootbox",
+   "name": "lootbox",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "lootbox-filled",
+   "name": "lootbox-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "game-casino",
+   "name": "game-casino",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "game-casino-filled",
+   "name": "game-casino-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "promo-code",
+   "name": "promo-code",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "promo-code-filled",
+   "name": "promo-code-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "jackpot",
+   "name": "jackpot",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "jackpot-filled",
+   "name": "jackpot-filled",
+   "group": "General",
+   "category": "Casino"
+  },
+  {
+   "slug": "key",
+   "name": "key",
+   "group": "General",
+   "category": "Prize"
+  },
+  {
+   "slug": "free-bet-1",
+   "name": "free-bet 1",
+   "group": "General",
+   "category": "Prize"
+  },
+  {
+   "slug": "prediction",
+   "name": "prediction",
+   "group": "General",
+   "category": "Prize"
+  },
+  {
+   "slug": "prediction-filled",
+   "name": "prediction-filled",
+   "group": "General",
+   "category": "Prize"
+  },
+  {
+   "slug": "error",
+   "name": "error",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "error-filled",
+   "name": "error-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "18",
+   "name": "18",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "18-filled",
+   "name": "18-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "warning",
+   "name": "warning",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "warning-filled",
+   "name": "warning-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
    "slug": "info",
    "name": "info",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "info-filled",
+   "name": "info-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "bell-on",
+   "name": "bell-on",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "bell-on-filled",
+   "name": "bell-on-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "bell-off",
+   "name": "bell-off",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "bell-on-filled-2",
+   "name": "bell-on-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "history",
+   "name": "history",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "history-filled",
+   "name": "history-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "pin",
+   "name": "pin",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "pin-filled",
+   "name": "pin-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "unpin",
+   "name": "unpin",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "unpin-filled",
+   "name": "unpin-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "page",
+   "name": "page",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "page-filled",
+   "name": "page-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "page2",
+   "name": "page2",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "topic",
+   "name": "topic",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "template",
+   "name": "template",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "template-filled",
+   "name": "template-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "theme",
+   "name": "theme",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "theme-filled",
+   "name": "theme-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "sms",
+   "name": "sms",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "sms-filled",
+   "name": "sms-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "quote",
+   "name": "quote",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "quote-filled",
+   "name": "quote-filled",
    "group": "General",
    "category": "Files & Documents"
   },
@@ -43,10 +1333,244 @@
    "category": "Files & Documents"
   },
   {
+   "slug": "plus-filled",
+   "name": "plus-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
    "slug": "minus",
    "name": "minus",
    "group": "General",
    "category": "Files & Documents"
+  },
+  {
+   "slug": "minus-filled",
+   "name": "minus-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "user-circle",
+   "name": "user-circle",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "user-circle-filled",
+   "name": "user-circle-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "shield-check-mark",
+   "name": "shield-check-mark",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "shield-check-mark-filled",
+   "name": "shield-check-mark-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "mail",
+   "name": "mail",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "mail-filled",
+   "name": "mail-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "mail-history",
+   "name": "mail-history",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "mail-history-filled",
+   "name": "mail-history-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "message",
+   "name": "message",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "message-filled",
+   "name": "message-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "phone",
+   "name": "phone",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "phone-filled",
+   "name": "phone-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "help-center",
+   "name": "help-center",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "help-center-filled",
+   "name": "help-center-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "support",
+   "name": "support",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "support-filled",
+   "name": "support-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "apple",
+   "name": "apple",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "apple-filled",
+   "name": "apple-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "android",
+   "name": "android",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "android-filled",
+   "name": "android-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-sad",
+   "name": "face-sad",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-sad-filled",
+   "name": "face-sad-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-frown",
+   "name": "face-frown",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-frown-filled",
+   "name": "face-frown-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-neutral",
+   "name": "face-neutral",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-neutral-filled",
+   "name": "face-neutral-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-smile",
+   "name": "face-smile",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-smile-filled",
+   "name": "face-smile-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-happy",
+   "name": "face-happy",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-happy-filled",
+   "name": "face-happy-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-love",
+   "name": "face-love",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "face-love-filled",
+   "name": "face-love-filled",
+   "group": "General",
+   "category": "Files & Documents"
+  },
+  {
+   "slug": "star-half-filled",
+   "name": "star-half-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "scale-down",
+   "name": "scale-down",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "scale-down-filled",
+   "name": "scale-down-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "scale-up",
+   "name": "scale-up",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "scale-up-filled",
+   "name": "scale-up-filled",
+   "group": "General",
+   "category": "Functions"
   },
   {
    "slug": "check-mark",
@@ -55,8 +1579,38 @@
    "category": "Functions"
   },
   {
+   "slug": "check-mark-double",
+   "name": "check-mark-double",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "check-mark-circle",
+   "name": "check-mark-circle",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "check-mark-circle-filled",
+   "name": "check-mark-circle-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
    "slug": "close",
    "name": "close",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "close-circle",
+   "name": "close-circle",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "close-circle-filled",
+   "name": "close-circle-filled",
    "group": "General",
    "category": "Functions"
   },
@@ -73,14 +1627,458 @@
    "category": "Functions"
   },
   {
+   "slug": "heart-add",
+   "name": "heart-add",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "heart-add-filled",
+   "name": "heart-add-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "heart-minus",
+   "name": "heart-minus",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "heart-minus-filled",
+   "name": "heart-minus-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "eye-on",
+   "name": "eye-on",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "eye-on-filled",
+   "name": "eye-on-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "eye-off",
+   "name": "eye-off",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "eye-off-filled",
+   "name": "eye-off-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "maximize",
+   "name": "maximize",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "maximize-filled",
+   "name": "maximize-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "minimize",
+   "name": "minimize",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "minimize-filled",
+   "name": "minimize-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "lock",
+   "name": "lock",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "lock-filled",
+   "name": "lock-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "logout",
+   "name": "logout",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "logout-filled",
+   "name": "logout-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "login",
+   "name": "login",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "login-filled",
+   "name": "login-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
    "slug": "menu",
    "name": "menu",
    "group": "General",
    "category": "Functions"
   },
   {
+   "slug": "menu-filled",
+   "name": "menu-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "filter",
+   "name": "filter",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "filter-filled",
+   "name": "filter-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "more-hor",
+   "name": "more-hor",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "more-vert",
+   "name": "more-vert",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "location",
+   "name": "location",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "location-filled",
+   "name": "location-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "sun",
+   "name": "sun",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "sun-filled",
+   "name": "sun-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "moon",
+   "name": "moon",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "moon-filled",
+   "name": "moon-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "lamp",
+   "name": "lamp",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "lamp-filled",
+   "name": "lamp-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "cookie",
+   "name": "cookie",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "cookie-filled",
+   "name": "cookie-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "reload",
+   "name": "reload",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "loading",
+   "name": "loading",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "attachment",
+   "name": "attachment",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "bookmark",
+   "name": "bookmark",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "bookmark-filled",
+   "name": "bookmark-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "hourglass",
+   "name": "hourglass",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "hourglass-filled",
+   "name": "hourglass-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "clock",
+   "name": "clock",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "clock-filled",
+   "name": "clock-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "placeholder",
+   "name": "placeholder",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "placeholder-filled",
+   "name": "placeholder-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "smartphone",
+   "name": "smartphone",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "smartphone-filled",
+   "name": "smartphone-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "monitor",
+   "name": "monitor",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "monitor-filled",
+   "name": "monitor-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "gamepad",
+   "name": "gamepad",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "gamepad-filled",
+   "name": "gamepad-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "discount",
+   "name": "discount",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "discount-filled",
+   "name": "discount-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "monopoly",
+   "name": "monopoly",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "monopoly-filled",
+   "name": "monopoly-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "copy",
+   "name": "copy",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "copy-filled",
+   "name": "copy-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "edit",
+   "name": "edit",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "edit-filled",
+   "name": "edit-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "trash",
+   "name": "trash",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "trash-filled",
+   "name": "trash-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "link",
+   "name": "link",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "unlink",
+   "name": "unlink",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "planet",
+   "name": "planet",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "translate",
+   "name": "translate",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "send",
+   "name": "send",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "send-filled",
+   "name": "send-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "reply",
+   "name": "reply",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "reply-filled",
+   "name": "reply-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "mute",
+   "name": "mute",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "mute-filled",
+   "name": "mute-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "unmute",
+   "name": "unmute",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "unmute-filled",
+   "name": "unmute-filled",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
    "slug": "search",
    "name": "search",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "collapse",
+   "name": "collapse",
+   "group": "General",
+   "category": "Functions"
+  },
+  {
+   "slug": "uncollapse",
+   "name": "uncollapse",
    "group": "General",
    "category": "Functions"
   },
@@ -251,6 +2249,1757 @@
    "name": "chevron-double-bottom",
    "group": "General",
    "category": "Arrows"
+  },
+  {
+   "slug": "qr-code",
+   "name": "qr-code",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "qr-code-filled",
+   "name": "qr-code-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "spam",
+   "name": "spam",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "spam-filled",
+   "name": "spam-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "flag",
+   "name": "flag",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "flag-filled",
+   "name": "flag-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "flag-vertical",
+   "name": "flag-vertical",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "flag-vertical-filled",
+   "name": "flag-vertical-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "share",
+   "name": "share",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "share-filled",
+   "name": "share-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "undo",
+   "name": "undo",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "undo-filled",
+   "name": "undo-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "redo",
+   "name": "redo",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "redo-filled",
+   "name": "redo-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "tag",
+   "name": "tag",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "tag-filled",
+   "name": "tag-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "dollar",
+   "name": "dollar",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "dollar-circle",
+   "name": "dollar-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "dollar-circle-filled",
+   "name": "dollar-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "euro",
+   "name": "euro",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "euro-circle",
+   "name": "euro-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "euro-circle-filled",
+   "name": "euro-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "pound",
+   "name": "pound",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "pound-circle",
+   "name": "pound-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "pound-circle-filled",
+   "name": "pound-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "yen",
+   "name": "yen",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "yen-circle",
+   "name": "yen-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "yen-circle-filled",
+   "name": "yen-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "coin",
+   "name": "coin",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "coin-filled",
+   "name": "coin-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "buy-gift",
+   "name": "buy-gift",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "buy-gift-filled",
+   "name": "buy-gift-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "casino-bonus",
+   "name": "casino-bonus",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "casino-bonus-filled",
+   "name": "casino-bonus-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-empty",
+   "name": "wallet-empty",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-empty-filled",
+   "name": "wallet-empty-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-success",
+   "name": "wallet-success",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-success-filled",
+   "name": "wallet-success-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-success-2",
+   "name": "wallet-success",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-success-filled-2",
+   "name": "wallet-success-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "quick-conclusions",
+   "name": "quick-conclusions",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "quick-conclusions-filled",
+   "name": "quick-conclusions-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-switch",
+   "name": "wallet-switch",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "wallet-switch-filled",
+   "name": "wallet-switch-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-send",
+   "name": "card-send",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-send-filled",
+   "name": "card-send-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-receive",
+   "name": "card-receive",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-receive-filled",
+   "name": "card-receive-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-switch",
+   "name": "card-switch",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "card-switch-filled",
+   "name": "card-switch-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "deposit-history-02",
+   "name": "deposit-history-02",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "deposit-history-02-filled",
+   "name": "deposit-history-02-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "withdraw-history",
+   "name": "withdraw-history",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "withdraw-history-filled",
+   "name": "withdraw-history-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "gem",
+   "name": "gem",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "gem-filled",
+   "name": "gem-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "spins",
+   "name": "spins",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "spins-filled",
+   "name": "spins-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "question-mark",
+   "name": "question-mark",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "question-mark-filled",
+   "name": "question-mark-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "document",
+   "name": "document",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "document-filled",
+   "name": "document-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "file",
+   "name": "file",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "file-filled",
+   "name": "file-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "timer-pause",
+   "name": "timer-pause",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "timer-pause-filled",
+   "name": "timer-pause-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "timer-start",
+   "name": "timer-start",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "timer-start-filled",
+   "name": "timer-start-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "add-circle",
+   "name": "add-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "add-circle-filled",
+   "name": "add-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "minus-circle",
+   "name": "minus-circle",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "minus-circle-filled",
+   "name": "minus-circle-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "calculator",
+   "name": "calculator",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "calculator-filled",
+   "name": "calculator-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "statistics",
+   "name": "statistics",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "statistics-filled",
+   "name": "statistics-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "mail-mark-unread",
+   "name": "mail-mark-unread",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "mail-mark-unread-filled",
+   "name": "mail-mark-unread-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "forward-mail",
+   "name": "forward-mail",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "forward-mail-filled",
+   "name": "forward-mail-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "transfer-mail",
+   "name": "transfer-mail",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "transfer-mail-filled",
+   "name": "transfer-mail-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "filter-2",
+   "name": "filter-2",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "filter-2-filled",
+   "name": "filter-2-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "block",
+   "name": "block",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "download",
+   "name": "download",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "play",
+   "name": "play",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "play-filled",
+   "name": "play-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "rec",
+   "name": "rec",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "stop",
+   "name": "stop",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "pause",
+   "name": "pause",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "volume",
+   "name": "volume",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sort",
+   "name": "sort",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sort-filled",
+   "name": "sort-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sort2",
+   "name": "sort2",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "swap",
+   "name": "swap",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "ai",
+   "name": "ai",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "ai-filled",
+   "name": "ai-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sidebar",
+   "name": "sidebar",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sidebar-filled",
+   "name": "sidebar-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "pointer",
+   "name": "pointer",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "slide",
+   "name": "slide",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sticker",
+   "name": "sticker",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "sticker-filled",
+   "name": "sticker-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "assign",
+   "name": "assign",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "assign-filled",
+   "name": "assign-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "open-in-window",
+   "name": "open-in-window",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "open-in-window-filled",
+   "name": "open-in-window-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "bidding",
+   "name": "bidding",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "biddind-filled",
+   "name": "biddind-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "view-more",
+   "name": "view-more",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "view-more-filled",
+   "name": "view-more-filled",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "kyc-verification",
+   "name": "kyc-verification",
+   "group": "Different",
+   "category": "Different"
+  },
+  {
+   "slug": "code",
+   "name": "code",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "left-align",
+   "name": "left-align",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "right-align",
+   "name": "right-align",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "center",
+   "name": "center",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "decrease-indent",
+   "name": "decrease-indent",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "increase-indent",
+   "name": "increase-indent",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "bold",
+   "name": "bold",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "cursive",
+   "name": "cursive",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "text-color",
+   "name": "text-color",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "bg-color",
+   "name": "bg-color",
+   "group": "Different",
+   "category": "Text edition"
+  },
+  {
+   "slug": "mrbet",
+   "name": "mrbet",
+   "group": "Specials",
+   "category": "Specials"
+  },
+  {
+   "slug": "mrbet-filled",
+   "name": "mrbet-filled",
+   "group": "Specials",
+   "category": "Specials"
+  },
+  {
+   "slug": "xon-product-logo",
+   "name": "XON-product-logo",
+   "group": "Specials",
+   "category": "Specials",
+   "multicolor": true
+  },
+  {
+   "slug": "facebook",
+   "name": "facebook",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "facebook-circle",
+   "name": "facebook-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "facebook-square",
+   "name": "facebook-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "instagram",
+   "name": "instagram",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "instagram-circle",
+   "name": "instagram-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "instagram-square",
+   "name": "instagram-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "linkedin",
+   "name": "linkedin",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "linkedin-circle",
+   "name": "linkedin-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "linkedin-square",
+   "name": "linkedin-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-x",
+   "name": "messenger-x",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-x-circle",
+   "name": "messenger-x-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-x-square",
+   "name": "messenger-x-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "telegram",
+   "name": "telegram",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "telegram-circle",
+   "name": "telegram-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "telegram-square",
+   "name": "telegram-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "whatsapp",
+   "name": "whatsapp",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "whatsapp-circle",
+   "name": "whatsapp-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "whatsapp-square",
+   "name": "whatsapp-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "youtube",
+   "name": "youtube",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "youtube-circle",
+   "name": "youtube-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "youtube-square",
+   "name": "youtube-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google",
+   "name": "google",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google-circle",
+   "name": "google-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google-square",
+   "name": "google-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google-play",
+   "name": "google-play",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google-play-circle",
+   "name": "google-play-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "google-play-square",
+   "name": "google-play-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "mailru",
+   "name": "mailru",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "mailru-circle",
+   "name": "mailru-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "mailru-square",
+   "name": "mailru-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "ok",
+   "name": "ok",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "ok-circle",
+   "name": "ok-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "ok-square",
+   "name": "ok-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "discord",
+   "name": "discord",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "discord-circle",
+   "name": "discord-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "discord-square",
+   "name": "discord-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "vk",
+   "name": "vk",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "vk-circle",
+   "name": "vk-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "vk-square",
+   "name": "vk-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "yandex",
+   "name": "yandex",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "yandex-circle",
+   "name": "yandex-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "yandex-square",
+   "name": "yandex-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "viber",
+   "name": "viber",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "viber-circle",
+   "name": "viber-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "viber-square",
+   "name": "viber-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "pinterest",
+   "name": "pinterest",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "pinterest-circle",
+   "name": "pinterest-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "pinterest-square",
+   "name": "pinterest-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "gmail",
+   "name": "gmail",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "gmail-circle",
+   "name": "gmail-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "gmail-square",
+   "name": "gmail-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "tiktok",
+   "name": "tiktok",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "tiktok-circle",
+   "name": "tiktok-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "tiktok-square",
+   "name": "tiktok-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "threads",
+   "name": "threads",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "threads-circle",
+   "name": "threads-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "threads-square",
+   "name": "threads-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger",
+   "name": "messenger",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-circle",
+   "name": "messenger-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-square",
+   "name": "messenger-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "telegram-bot",
+   "name": "telegram-bot",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "messenger-bot",
+   "name": "messenger-bot",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "telegram-support",
+   "name": "telegram-support",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "snapchat",
+   "name": "snapchat",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "snapchat-circle",
+   "name": "snapchat-circle",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "snapchat-square",
+   "name": "snapchat-square",
+   "group": "Social",
+   "category": "Social"
+  },
+  {
+   "slug": "c-google",
+   "name": "c-google",
+   "group": "Social",
+   "category": "Social colorful",
+   "multicolor": true
+  },
+  {
+   "slug": "c-telegram",
+   "name": "c-telegram",
+   "group": "Social",
+   "category": "Social colorful",
+   "multicolor": true
+  },
+  {
+   "slug": "anime",
+   "name": "anime",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "anime-filled",
+   "name": "anime-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "alchohol",
+   "name": "alchohol",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "alchohol-filled",
+   "name": "alchohol-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "asian-castle",
+   "name": "asian-castle",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "asian-castle-filled",
+   "name": "asian-castle-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "gothic",
+   "name": "gothic",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "gothic-filled",
+   "name": "gothic-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "ball",
+   "name": "ball",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "ball-filled",
+   "name": "ball-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "indians",
+   "name": "indians",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "indians-filled",
+   "name": "indians-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "movie",
+   "name": "movie",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "movie-filled",
+   "name": "movie-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "vampire",
+   "name": "vampire",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "vampire-filled",
+   "name": "vampire-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "wild-west",
+   "name": "wild-west",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "wild-west-filled",
+   "name": "wild-west-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "christmas-tree",
+   "name": "christmas-tree",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "fruit",
+   "name": "fruit",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "fruit-filled",
+   "name": "fruit-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "table-game",
+   "name": "table-game",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "table-game-filled",
+   "name": "table-game-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "craps",
+   "name": "craps",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "craps-filled",
+   "name": "craps-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "easter",
+   "name": "easter",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "easter-filled",
+   "name": "easter-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "egypt",
+   "name": "egypt",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "egypt-filled",
+   "name": "egypt-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "fishing",
+   "name": "fishing",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "fishing-filled",
+   "name": "fishing-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "ancient-castle",
+   "name": "ancient-castle",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "ancient-filled",
+   "name": "ancient-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "hearts",
+   "name": "hearts",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "hearts-filled",
+   "name": "hearts-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "buffalo",
+   "name": "buffalo",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "buffalo-filled",
+   "name": "buffalo-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "lock-heart",
+   "name": "lock-heart",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "lock-heart-filled",
+   "name": "lock-heart-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "halloween",
+   "name": "halloween",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "halloween-filled",
+   "name": "halloween-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "food",
+   "name": "food",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "foode-filled",
+   "name": "foode-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "livespins",
+   "name": "livespins",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "livespins-filled",
+   "name": "livespins-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pirate",
+   "name": "pirate",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pirate-filled",
+   "name": "pirate-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "jungle",
+   "name": "jungle",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "jungle-filled",
+   "name": "jungle-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "nature",
+   "name": "nature",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "nature-filled",
+   "name": "nature-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "space",
+   "name": "space",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "space-filled",
+   "name": "space-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "shamrock",
+   "name": "shamrock",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "shamrock-filled",
+   "name": "shamrock-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "quatrefoil",
+   "name": "quatrefoil",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "quatrefoil-filled",
+   "name": "quatrefoil-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "winter",
+   "name": "winter",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "winter-filled",
+   "name": "winter-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "inferno",
+   "name": "inferno",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "inferno-filled",
+   "name": "inferno-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "sword",
+   "name": "sword",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "sword-filled",
+   "name": "sword-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "battle",
+   "name": "battle",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "battle-filled",
+   "name": "battle-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "farm",
+   "name": "farm",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "farm-filled",
+   "name": "farm-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "whistle",
+   "name": "whistle",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "whistle-filled",
+   "name": "whistle-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "zombie",
+   "name": "zombie",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "zombie-filled",
+   "name": "zombie-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "grave",
+   "name": "grave",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "grave-filled",
+   "name": "grave-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "panda",
+   "name": "panda",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "panda-scratch-filled",
+   "name": "panda-scratch-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pineapple-filled",
+   "name": "pineapple-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pineapple-filled-2",
+   "name": "pineapple-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pet",
+   "name": "pet",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "pet-filled",
+   "name": "pet-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "retro-game",
+   "name": "retro-game",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "retro-game-filled",
+   "name": "retro-game-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "video-game",
+   "name": "video-game",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "video-game-filled",
+   "name": "video-game-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "spinoleague",
+   "name": "spinoleague",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "cyber-game",
+   "name": "cyber-game",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "cyber-game-filled",
+   "name": "cyber-game-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "spy",
+   "name": "spy",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "spy-filled",
+   "name": "spy-filled",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "barrel",
+   "name": "Barrel",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "barrel-2",
+   "name": "Barrel",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "shop",
+   "name": "shop",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "shop-2",
+   "name": "shop",
+   "group": "Game themes",
+   "category": "Themes"
+  },
+  {
+   "slug": "bucks",
+   "name": "bucks",
+   "group": "Currency",
+   "category": "Currency",
+   "brands": [
+    "mb",
+    "sc",
+    "bb",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bucks-filled",
+   "name": "bucks-filled",
+   "group": "Currency",
+   "category": "Currency",
+   "brands": [
+    "mb",
+    "sc",
+    "bb",
+    "xon"
+   ]
   }
+ ],
+ "duplicates": [
+  "bell-on-filled → bell-on-filled-2",
+  "wallet-success → wallet-success-2",
+  "wallet-success-filled → wallet-success-filled-2",
+  "pineapple-filled → pineapple-filled-2",
+  "barrel → barrel-2",
+  "shop → shop-2"
  ]
 }
