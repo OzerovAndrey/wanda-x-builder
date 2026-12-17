@@ -1,0 +1,86 @@
+/* Wanda-X Button. Only btn/* (and alias) tokens; no hardcoded colors. */
+.wx-btn {
+  --_h: var(--btn-height-md);
+  --_px: var(--btn-padding-h-md);
+  --_gap: var(--btn-gap-md);
+  --_r: var(--btn-border-radius-md);
+  --_icon: var(--btn-icon-size-md);
+  --_font: var(--btn-md);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  height: var(--_h);
+  padding: 0 var(--_px);
+  border-radius: var(--_r);
+  border: var(--border-width-default) solid var(--_br);
+  background: var(--_bg);
+  color: var(--_c);
+  box-shadow: var(--_sh, none);
+  font: var(--_font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.wx-btn--sm { --_h: var(--btn-height-sm); --_px: var(--btn-padding-h-sm); --_gap: var(--btn-gap-sm); --_r: var(--btn-border-radius-sm); --_icon: var(--btn-icon-size-sm); --_font: var(--btn-sm); }
+.wx-btn--lg { --_h: var(--btn-height-lg); --_px: var(--btn-padding-h-lg); --_gap: var(--btn-gap-lg); --_r: var(--btn-border-radius-lg); --_icon: var(--btn-icon-size-lg); --_font: var(--btn-lg); }
+.wx-btn--icon-only { width: var(--_h); padding: 0; }
+
+.wx-btn__icon { display: inline-flex; width: var(--_icon); height: var(--_icon); flex: none; }
+.wx-btn__icon > svg { width: 100%; height: 100%; }
+.wx-btn__arrow { color: var(--_arrow); }
+
+.wx-btn__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--border-radius-full);
+  background: var(--bg-danger-strong);
+  color: var(--tt-on-danger-strong);
+  font: var(--text-xs-stronger);
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- variants: default state ---------- */
+.wx-btn--accent    { --_bg: var(--btn-accent-bg-default);    --_br: var(--btn-accent-br-default);    --_c: var(--btn-accent-color-default);    --_arrow: var(--btn-accent-arrow-default);    --_sh: var(--btn-accent-box-shadow-default); }
+.wx-btn--primary   { --_bg: var(--btn-primary-bg-default);   --_br: var(--btn-primary-br-default);   --_c: var(--btn-primary-color-default);   --_arrow: var(--btn-primary-arrow-default);   --_sh: var(--btn-primary-box-shadow-default); }
+.wx-btn--secondary { --_bg: var(--btn-secondary-bg-default); --_br: var(--btn-secondary-br-default); --_c: var(--btn-secondary-color-default); --_arrow: var(--btn-secondary-arrow-default); }
+.wx-btn--text      { --_bg: transparent;                     --_br: transparent;                     --_c: var(--btn-text-color-default);      --_arrow: var(--btn-text-arrow-default); }
+.wx-btn--link      { --_bg: transparent;                     --_br: transparent;                     --_c: var(--btn-link-color-default);      --_arrow: var(--btn-link-arrow-default); }
+.wx-btn--static    { --_bg: var(--btn-accent-contrast-bg-default); --_br: var(--btn-accent-contrast-br-default); --_c: var(--btn-accent-contrast-color-default); --_arrow: var(--btn-accent-contrast-arrow-default); }
+
+/* ---------- hover (data-state is only for the Builder's state matrix) ---------- */
+.wx-btn--accent:is(:hover, [data-state='hover']):not(:disabled)    { --_bg: var(--btn-accent-bg-hover);    --_br: var(--btn-accent-br-hover);    --_c: var(--btn-accent-color-hover);    --_arrow: var(--btn-accent-arrow-hover);    --_sh: var(--btn-accent-box-shadow-hover); }
+.wx-btn--primary:is(:hover, [data-state='hover']):not(:disabled)   { --_bg: var(--btn-primary-bg-hover);   --_br: var(--btn-primary-br-hover);   --_c: var(--btn-primary-color-hover);   --_arrow: var(--btn-primary-arrow-hover);   --_sh: var(--btn-primary-box-shadow-hover); }
+.wx-btn--secondary:is(:hover, [data-state='hover']):not(:disabled) { --_bg: var(--btn-secondary-bg-hover); --_br: var(--btn-secondary-br-hover); --_c: var(--btn-secondary-color-hover); --_arrow: var(--btn-secondary-arrow-hover); }
+.wx-btn--text:is(:hover, [data-state='hover']):not(:disabled)      { --_bg: var(--btn-text-bg-hover);      --_br: var(--btn-text-br-hover);      --_c: var(--btn-text-color-hover);      --_arrow: var(--btn-text-arrow-hover); }
+.wx-btn--link:is(:hover, [data-state='hover']):not(:disabled)      { --_bg: var(--btn-link-bg-hover);      --_br: var(--btn-link-br-hover);      --_c: var(--btn-link-color-hover);      --_arrow: var(--btn-link-arrow-hover); }
+.wx-btn--static:is(:hover, [data-state='hover']):not(:disabled)    { --_bg: var(--btn-accent-contrast-bg-hover); --_br: var(--btn-accent-contrast-br-hover); --_c: var(--btn-accent-contrast-color-hover); --_arrow: var(--btn-accent-contrast-arrow-hover); }
+
+/* ---------- active ---------- */
+.wx-btn--accent:is(:active, [data-state='active']):not(:disabled)    { --_bg: var(--btn-accent-bg-active);    --_br: var(--btn-accent-br-active);    --_c: var(--btn-accent-color-active);    --_arrow: var(--btn-accent-arrow-active);    --_sh: var(--btn-accent-box-shadow-active); }
+.wx-btn--primary:is(:active, [data-state='active']):not(:disabled)   { --_bg: var(--btn-primary-bg-active);   --_br: var(--btn-primary-br-active);   --_c: var(--btn-primary-color-active);   --_arrow: var(--btn-primary-arrow-active);   --_sh: var(--btn-primary-box-shadow-active); }
+.wx-btn--secondary:is(:active, [data-state='active']):not(:disabled) { --_bg: var(--btn-secondary-bg-active); --_br: var(--btn-secondary-br-active); --_c: var(--btn-secondary-color-active); --_arrow: var(--btn-secondary-arrow-active); }
+.wx-btn--text:is(:active, [data-state='active']):not(:disabled)      { --_bg: var(--btn-text-bg-active);      --_br: var(--btn-text-br-active);      --_c: var(--btn-text-color-active);      --_arrow: var(--btn-text-arrow-active); }
+.wx-btn--link:is(:active, [data-state='active']):not(:disabled)      { --_bg: var(--btn-link-bg-active);      --_br: var(--btn-link-br-active);      --_c: var(--btn-link-color-active);      --_arrow: var(--btn-link-arrow-active); }
+.wx-btn--static:is(:active, [data-state='active']):not(:disabled)    { --_bg: var(--btn-accent-contrast-bg-active); --_br: var(--btn-accent-contrast-br-active); --_c: var(--btn-accent-contrast-color-active); --_arrow: var(--btn-accent-contrast-arrow-active); }
+
+/* ---------- disabled ---------- */
+.wx-btn:disabled { cursor: not-allowed; }
+.wx-btn--accent:disabled    { --_bg: var(--btn-accent-bg-disabled);    --_br: var(--btn-accent-br-disabled);    --_c: var(--btn-accent-color-disabled);    --_arrow: var(--btn-accent-arrow-disabled);    --_sh: var(--btn-accent-box-shadow-disabled); }
+.wx-btn--primary:disabled   { --_bg: var(--btn-primary-bg-disabled);   --_br: var(--btn-primary-br-disabled);   --_c: var(--btn-primary-color-disabled);   --_arrow: var(--btn-primary-arrow-disabled);   --_sh: var(--btn-primary-box-shadow-disabled); }
+.wx-btn--secondary:disabled { --_bg: var(--btn-secondary-bg-disabled); --_br: var(--btn-secondary-br-disabled); --_c: var(--btn-secondary-color-disabled); --_arrow: var(--btn-secondary-arrow-disabled); }
+.wx-btn--text:disabled      { --_c: var(--btn-text-color-disabled);   --_arrow: var(--btn-text-arrow-disabled); }
+.wx-btn--link:disabled      { --_c: var(--btn-link-color-disabled);   --_arrow: var(--btn-link-arrow-disabled); }
+.wx-btn--static:disabled    { --_bg: var(--btn-accent-contrast-bg-disabled); --_br: var(--btn-accent-contrast-br-disabled); --_c: var(--btn-accent-contrast-color-disabled); --_arrow: var(--btn-accent-contrast-arrow-disabled); }
+
+.wx-btn:focus-visible { outline: 2px solid var(--br-accent2); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .wx-btn { transition: none; } }

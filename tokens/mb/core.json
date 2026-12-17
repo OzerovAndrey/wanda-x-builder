@@ -1,0 +1,130 @@
+{
+  "default": {
+    "bg": {
+      "value": "#33adff",
+      "type": "color"
+    },
+    "fg": {
+      "value": "#113098",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{default.bg}",
+      "type": "color",
+      "$extensions": {
+        "studio.tokens": {
+          "modify": {
+            "type": "mix",
+            "value": "0.3",
+            "space": "hsl",
+            "color": "#000"
+          }
+        }
+      }
+    },
+    "accent1": {
+      "value": "#E0440F",
+      "type": "color"
+    },
+    "accent2": {
+      "value": "#0A84FF",
+      "type": "color"
+    },
+    "accent3": {
+      "value": "#FFBE19",
+      "type": "color"
+    },
+    "success": {
+      "value": "#1DC468",
+      "type": "color"
+    },
+    "warning": {
+      "value": "#FFA200",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#FF1A48",
+      "type": "color"
+    },
+    "info": {
+      "value": "#0F4FFF",
+      "type": "color"
+    },
+    "gold": {
+      "value": "#F3EB7C",
+      "type": "color"
+    },
+    "silver": {
+      "value": "#C3D9F9",
+      "type": "color"
+    },
+    "bronze": {
+      "value": "#F4C5C3",
+      "type": "color"
+    }
+  },
+  "inverse": {
+    "bg": {
+      "value": "#4a77ff",
+      "type": "color"
+    },
+    "fg": {
+      "value": "#fff",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{inverse.bg}",
+      "type": "color",
+      "$extensions": {
+        "studio.tokens": {
+          "modify": {
+            "type": "mix",
+            "value": "0.3",
+            "space": "hsl",
+            "color": "#000"
+          }
+        }
+      }
+    },
+    "accent1": {
+      "value": "#E06840",
+      "type": "color"
+    },
+    "accent2": {
+      "value": "{default.accent2}",
+      "type": "color"
+    },
+    "accent3": {
+      "value": "{default.accent3}",
+      "type": "color"
+    },
+    "success": {
+      "value": "{default.success}",
+      "type": "color"
+    },
+    "warning": {
+      "value": "{default.warning}",
+      "type": "color"
+    },
+    "danger": {
+      "value": "{default.danger}",
+      "type": "color"
+    },
+    "info": {
+      "value": "{default.info}",
+      "type": "color"
+    },
+    "gold": {
+      "value": "{default.gold}",
+      "type": "color"
+    },
+    "silver": {
+      "value": "{default.silver}",
+      "type": "color"
+    },
+    "bronze": {
+      "value": "{default.bronze}",
+      "type": "color"
+    }
+  }
+}
