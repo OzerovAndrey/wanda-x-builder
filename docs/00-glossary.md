@@ -7,6 +7,10 @@
 | **Колекція Product** | Бренд-шар токенів. Моди MB, SC, BB, XON = бренди |
 | **Колекція Theme** | Компонентний шар токенів (`btn/*`, `input/*` …). Моди Default / Inverse. Значення є аліасами на Product |
 | **Бренд** | Мод колекції Product. Перемикається атрибутом `data-brand` |
+| **MB** | Mr.Bet (mr.bet) |
+| **SC** | SpinCity (6spincity.global) |
+| **BB** | Bruce Bet (4brucebet.club) |
+| **XON** | Xon (xon.bet) |
 | **Тема (Default / Inverse)** | Мод колекції Theme. Inverse призначений для інвертованих блоків або екранів |
 | **Atom / Molecule / Organism** | Рівні Atomic Design: найпростіші елементи, їхні комбінації та великі блоки інтерфейсу |
 | **Variant** | Variant-властивість Figma (напр. `Size: lg/md/sm`). У коді це enum-пропс |
