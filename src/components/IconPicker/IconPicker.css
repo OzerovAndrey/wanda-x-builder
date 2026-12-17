@@ -1,5 +1,5 @@
 /* Builder shell control (not a Wanda-X component): neutral, airy, rounded. */
-.ipk { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ui-ink-2); }
+.ipk { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ui-ink-2); }
 .ipk__trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; font: inherit; font-size: 14px; color: var(--ui-ink); text-align: left; padding: 8px 12px 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); background: #f3f4f9; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
 .ipk__trigger:hover { background: #eceef6; }
 .ipk__trigger:focus-visible, .ipk__trigger[aria-expanded='true'] { outline: none; border-color: #c9c6ff; background: #fff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
