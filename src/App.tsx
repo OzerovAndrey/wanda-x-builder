@@ -54,6 +54,7 @@ export function App() {
     <div className="shell">
       <aside className="shell__nav">
         <a className="shell__logo" href="#button">
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={30} height={30} />
           Wanda-X <span>Builder</span>
         </a>
         {NAV.map((g) => (
