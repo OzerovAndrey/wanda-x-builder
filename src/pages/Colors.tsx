@@ -1,51 +1,154 @@
-import { catalog, tokensOf, type TokenInfo } from '../lib/tokens';
-import { Canvas, Section, Swatches } from './parts';
+import { useLayoutEffect, useState } from 'react';
+import { readVar } from '../lib/tokens';
 
-const colors = (list: TokenInfo[]) => list.filter((t) => t.type === 'color');
-const SCALES = ['accent1', 'accent2', 'accent3', 'success', 'warning', 'danger', 'info'];
+/**
+ * Colors in the Ant Design manner: one column per palette, each step a full-width band
+ * with a plain label. Every band is painted with the real token variable; the label never
+ * shows token names (they live in the component info panels for developers).
+ */
+type Step = { label: string; v: string }; // v = CSS variable name without --
+type Palette = { name: string; note: string; steps: Step[] };
+
+const scale = (base: string, theme: string, steps: string[], label: string): Step[] =>
+  steps.map((s) => ({ label: `${label}-${s}`, v: `${base}-${theme}-${s}` }));
+
+function palettes(theme: 'default' | 'inverse'): { title: string; items: Palette[] }[] {
+  const t = theme;
+  return [
+    {
+      title: 'Палітра бренду',
+      items: [
+        { name: 'Accent 1', note: 'Головний акцент, CTA', steps: scale('accent1', t, ['200', '300', '400', '500', '600'], 'accent1') },
+        { name: 'Accent 2', note: 'Другий акцент', steps: scale('accent2', t, ['200', '300', '400', '500', '600'], 'accent2') },
+        { name: 'Accent 3', note: 'Третій акцент', steps: scale('accent3', t, ['300', '500', '600'], 'accent3') },
+        { name: 'Фон', note: 'Нейтральні поверхні', steps: scale('bg', t, ['100', '200', '300', '400', '500'], 'bg') },
+        { name: 'Контент', note: 'Від основного до неактивного', steps: scale('fg', t, ['100', '200', '300', '400'], 'fg') },
+      ],
+    },
+    {
+      title: 'Статуси',
+      items: [
+        { name: 'Success', note: 'Успіх', steps: scale('success', t, ['300', '500', '600'], 'success') },
+        { name: 'Warning', note: 'Увага', steps: scale('warning', t, ['300', '500', '600'], 'warning') },
+        { name: 'Danger', note: 'Помилка, важливе', steps: scale('danger', t, ['300', '500', '600'], 'danger') },
+        { name: 'Info', note: 'Інформація', steps: scale('info', t, ['300', '500', '600'], 'info') },
+      ],
+    },
+    {
+      title: 'Як використовувати',
+      items: [
+        {
+          name: 'Текст',
+          note: 'Кольори тексту та іконок',
+          steps: [
+            { label: 'Основний', v: 'tt-primary' },
+            { label: 'Другорядний', v: 'tt-secondary' },
+            { label: 'Третинний', v: 'tt-tertiary' },
+            { label: 'Неактивний', v: 'tt-disabled' },
+            { label: 'Посилання', v: 'tt-link' },
+          ],
+        },
+        {
+          name: 'Фони',
+          note: 'Картки, блоки, підкладки',
+          steps: [
+            { label: 'Фон 1', v: 'bg-neutral-100' },
+            { label: 'Фон 2', v: 'bg-neutral-200' },
+            { label: 'Фон 3', v: 'bg-neutral-300' },
+            { label: 'Фон 4', v: 'bg-neutral-400' },
+            { label: 'Фон 5', v: 'bg-neutral-500' },
+          ],
+        },
+        {
+          name: 'Обведення',
+          note: 'Рамки та розділювачі',
+          steps: [
+            { label: 'Основне', v: 'br-primary' },
+            { label: 'Другорядне', v: 'br-secondary' },
+            { label: 'Неактивне', v: 'br-disabled' },
+            { label: 'Акцентне', v: 'br-accent1' },
+          ],
+        },
+        {
+          name: 'Сторінка',
+          note: 'Фони розділів сайту',
+          steps: [
+            { label: 'Сторінка', v: `cstm-layout-bg-${t}` },
+            { label: 'Хедер', v: `cstm-header-bg-${t}` },
+            { label: 'Сайдбар', v: `cstm-sidebar-bg-${t}` },
+            { label: 'Футер', v: `cstm-footer-bg-${t}` },
+            { label: 'Картка', v: `cstm-card-bg-${t}` },
+          ],
+        },
+      ],
+    },
+  ];
+}
+
+/** Picks dark or light label text for a band (label colour only, the band itself is the token). */
+function inkFor(color: string, under = '#ffffff') {
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.fillStyle = under;
+  ctx.fillRect(0, 0, 1, 1);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return L > 0.6 ? 'rgba(0,0,0,0.85)' : '#fff';
+}
+
+function Column({ p }: { p: Palette }) {
+  const [vals, setVals] = useState<Record<string, string>>({});
+  const [copied, setCopied] = useState('');
+  useLayoutEffect(() => {
+    setVals(Object.fromEntries(p.steps.map((s) => [s.v, readVar(s.v)])));
+  }, [p]);
+  const under = readVar('layout-bg') || '#fff';
+  const copy = (hex: string) => {
+    navigator.clipboard?.writeText(hex).then(() => {
+      setCopied(hex);
+      setTimeout(() => setCopied(''), 1200);
+    }, () => {});
+  };
+  return (
+    <div className="pal">
+      <div className="pal__head">
+        <div className="pal__name">{p.name}</div>
+        <div className="pal__note">{p.note}</div>
+      </div>
+      <div className="pal__bands">
+        {p.steps.map((s) => {
+          const hex = vals[s.v] ?? '';
+          return (
+            <button
+              key={s.v}
+              className="pal__band"
+              style={{ background: `var(--${s.v})`, color: hex ? inkFor(hex, under) : undefined }}
+              onClick={() => copy(hex)}
+              title="Скопіювати колір"
+            >
+              <span>{s.label}</span>
+              <span className="pal__hex">{copied === hex && hex ? 'Скопійовано' : hex}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Colors() {
-  const aliasBg = colors(catalog.bg ?? []).filter((t) => t.layer === 'alias');
-  const mapBg = colors(catalog.bg ?? []).filter((t) => t.layer === 'map');
+  const theme = (document.documentElement.dataset.theme as 'default' | 'inverse') || 'default';
   return (
     <>
       <h1>Кольори</h1>
-      <p className="lead">
-        Ланцюжок: <code>core</code> (13 насінних кольорів бренду, у коді не використовується) → <code>map</code> (шкали, пораховані
-        модифікаторами) → <code>alias</code> (семантика: <code>tt</code>, <code>bg</code>, <code>br</code>) → <code>component</code> (
-        <code>btn/*</code>…). Компоненти беруть кольори тільки з alias або свого component-простору.
-      </p>
-      <Canvas className="canvas--pad">
-        <Section title="Текст (tt.*)" hint="Новий текстовий шар. Замінює deprecated text.default/brand/static і icon.*">
-          <Swatches tokens={colors(tokensOf('tt'))} />
-        </Section>
-        <Section title="Фони (bg.*)">
-          <Swatches tokens={aliasBg} />
-        </Section>
-        <Section title="Обведення (br.*)">
-          <Swatches tokens={colors(tokensOf('br'))} />
-        </Section>
-      </Canvas>
-      <Section title="Шкали бренду (map)" hint="Тільки для довідки. У компонентах напряму не використовуємо, лише через alias/component.">
-        {['bg', 'fg', 'disabled'].map((g) => (
-          <div key={g} className="scale">
-            <h3>{g}</h3>
-            <Swatches tokens={g === 'bg' ? mapBg : colors(tokensOf(g))} />
-          </div>
-        ))}
-        {SCALES.map((g) => (
-          <div key={g} className="scale">
-            <h3>{g}</h3>
-            <Swatches tokens={colors(tokensOf(g))} />
-          </div>
-        ))}
-      </Section>
-      <Section title="Кастомні кольори бренду (cstm.*)" hint="Фони лейауту, хедера, сайдбару, футера, градієнти карток і т. ін.">
-        <Swatches tokens={colors(tokensOf('cstm'))} />
-      </Section>
-      <Section title="Градієнти (gradients.*)">
-        <Swatches tokens={colors(tokensOf('gradients'))} />
-      </Section>
+      <p className="lead">Палітра активного бренду й теми. Натисніть на колір, щоб скопіювати його.</p>
+      {palettes(theme).map((g) => (
+        <section className="sec" key={g.title}>
+          <h2>{g.title}</h2>
+          <div className="pals canvas">{g.items.map((p) => <Column key={p.name} p={p} />)}</div>
+        </section>
+      ))}
     </>
   );
 }
