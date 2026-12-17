@@ -6,6 +6,7 @@ import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { ButtonPage } from './pages/ButtonPage';
+import { LIBRARIES, setLibrary, useLibrary } from './libraries';
 
 const NAV = [
   {
@@ -31,6 +32,23 @@ const store = {
 };
 
 const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'button';
+
+function LibrarySelect() {
+  const lib = useLibrary();
+  return (
+    <label className="shell__lib">
+      <span>{t('Asset library', 'Бібліотека асетів')}</span>
+      <select value={lib.id} onChange={(e) => setLibrary(e.target.value)}>
+        {LIBRARIES.map((l) => (
+          <option key={l.id} value={l.id} disabled={!l.ready}>
+            {l.name}
+            {l.ready ? '' : t(' (soon)', ' (скоро)')}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 export function App() {
   const [page, setPage] = useState(readHash);
@@ -79,6 +97,7 @@ export function App() {
           {t('Next: Input, Badge, Chip…', 'Далі: Input, Badge, Chip…')} <br />
           {t('41 components in the queue.', '41 компонент чекає своєї черги.')}
         </div>
+        <LibrarySelect />
       </aside>
       <div className="shell__main">
         <header className="shell__bar">
