@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   sync:
@@ -20,9 +19,13 @@ jobs:
       - run: node scripts/sync-icons.mjs
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: icons/sync
-          commit-message: 'chore(icons): sync from Figma Static — Icons'
-          title: 'Icons: sync from Figma'
-          body: Automated export of the Static — Icons Figma library (scripts/sync-icons.mjs).
+      # Pushes the result to branch icons/sync; open a PR from it (or ask Claude to).
+      - name: Push to icons/sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B icons/sync
+          git add -A src/icons
+          git diff --cached --quiet && { echo "Icons are up to date"; exit 0; }
+          git commit -m "chore(icons): sync from Figma Static — Icons"
+          git push -f origin icons/sync
