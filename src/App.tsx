@@ -4,6 +4,7 @@ import { setLang, t, type Lang } from './lib/i18n';
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
+import { Icons } from './pages/Icons';
 import { ButtonPage } from './pages/ButtonPage';
 
 const NAV = [
@@ -13,6 +14,7 @@ const NAV = [
       { id: 'colors', label: () => t('Colors', 'Кольори'), el: Colors },
       { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
       { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
+      { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
     ],
   },
   { group: 'components', items: [{ id: 'button', label: () => 'Button', el: ButtonPage }] },

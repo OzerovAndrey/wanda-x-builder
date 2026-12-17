@@ -1,0 +1,28 @@
+name: Sync icons from Figma
+
+# Run manually (Actions → Sync icons from Figma → Run workflow) after the icon library changes.
+# Needs repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-icons.mjs
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: icons/sync
+          commit-message: 'chore(icons): sync from Figma Static — Icons'
+          title: 'Icons: sync from Figma'
+          body: Automated export of the Static — Icons Figma library (scripts/sync-icons.mjs).

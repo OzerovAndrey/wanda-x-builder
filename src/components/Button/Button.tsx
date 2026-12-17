@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Icon } from '../../icons';
 import './Button.css';
 
 /** Figma: Button › Variant. `static` = кнопка на зображеннях/банерах. */
@@ -20,12 +21,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Figma: Badge (Badge/Counter у куті). 0 не показується. */
   badge?: number;
 }
-
-const Chevron = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
 
 /**
  * Wanda-X Button. Стани Hover / Active / Disabled задаються CSS (:hover, :active, [disabled]),
@@ -61,7 +56,7 @@ export function Button({
       )}
       {arrow && !iconOnly && (
         <span className="wx-btn__icon wx-btn__arrow">
-          <Chevron />
+          <Icon name="chevron-down" />
         </span>
       )}
       {badge ? <span className="wx-btn__badge">{badge > 99 ? '99+' : badge}</span> : null}
