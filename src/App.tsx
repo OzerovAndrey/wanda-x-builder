@@ -20,12 +20,21 @@ const NAV = [
 ];
 const ALL = NAV.flatMap((g) => g.items);
 
+const store = {
+  get: (k: string) => {
+    try { return localStorage.getItem(k); } catch { return null; }
+  },
+  set: (k: string, v: string) => {
+    try { localStorage.setItem(k, v); } catch { /* storage unavailable */ }
+  },
+};
+
 const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'button';
 
 export function App() {
   const [page, setPage] = useState(readHash);
-  const [brand, setBrand] = useState<BrandId>(() => (localStorage.getItem('wx-brand') as BrandId) || 'mb');
-  const [theme, setTheme] = useState<ThemeId>(() => (localStorage.getItem('wx-theme') as ThemeId) || 'default');
+  const [brand, setBrand] = useState<BrandId>(() => (store.get('wx-brand') as BrandId) || 'mb');
+  const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
 
   useEffect(() => {
     const on = () => setPage(readHash());
@@ -37,8 +46,8 @@ export function App() {
   document.documentElement.dataset.brand = brand;
   document.documentElement.dataset.theme = theme;
   useEffect(() => {
-    localStorage.setItem('wx-brand', brand);
-    localStorage.setItem('wx-theme', theme);
+    store.set('wx-brand', brand);
+    store.set('wx-theme', theme);
   }, [brand, theme]);
 
   const Current = (ALL.find((i) => i.id === page) ?? ALL[0]).el;
