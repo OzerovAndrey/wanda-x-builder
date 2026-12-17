@@ -87,7 +87,6 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__nav a.is-active { background: var(--ui-primary-soft); color: var(--ui-strong); font-weight: 700; }
 .shell__soon { margin: 16px 0 0; padding: 16px; font-size: 14px; color: var(--ui-ink-2); background: var(--ui-mint); border-radius: var(--ui-radius); }
 .shell__main { min-width: 0; }
-.shell__bar, .shell__content { box-sizing: border-box; width: 100%; max-width: 1440px; margin-inline: auto; }
 .shell__bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 16px 16px 48px; background: var(--ui-bar); backdrop-filter: blur(12px); }
 .shell__content { padding: 0 16px 80px 48px; min-width: 0; }
 
