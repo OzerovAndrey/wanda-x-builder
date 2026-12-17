@@ -39,7 +39,12 @@ Node `27590:27154` · варіантів: **144** · базовий розмір
 
 ## У коді
 
-Реалізація: `src/components/Button/Button.tsx` + `Button.css` (тільки CSS-змінні `--btn-*`).
+Реалізація: `src/components/Button/Button.tsx` + `Button.css` (тільки CSS-змінні `--btn-*`, `--badge-*`).
+
+Як перенесено з Figma (звірено з вузлом `77745:319213`):
+- Структура: root (paddingH, stroke, fill, effect) → Wrapper (`btn/gap`) → іконка / label / іконка, далі Arrow і Badge/Counter.
+- Fill покриває весь фрейм, stroke у Figma **inside** і малюється поверх fill. У CSS це `box-shadow: inset 0 0 0 borderWidth/default <btn/…/br>`, а не `border`. Інакше градієнт повторюється під бордером (видно смужку 1px зверху) і зсувається padding.
+- `max-width: 420px`, Badge/Counter md: 14px (`badge/counter/size/md`), offset −5px.
 
 ```tsx
 <Button variant="accent" size="md" startIcon={<Plus/>} endIcon={...} badge={3} arrow iconOnly={false} disabled={false}>Deposit</Button>

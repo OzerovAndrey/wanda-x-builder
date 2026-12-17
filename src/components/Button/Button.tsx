@@ -47,11 +47,18 @@ export function Button({
   const cls = ['wx-btn', `wx-btn--${variant}`, `wx-btn--${size}`, iconOnly && 'wx-btn--icon-only', className]
     .filter(Boolean)
     .join(' ');
+  // Structure mirrors Figma: root (paddingH, stroke, fill, effect) › Wrapper (gap) › icon/label/icon, then Arrow, Badge.
   return (
     <button type={type} className={cls} {...rest}>
-      {!iconOnly && startIcon && <span className="wx-btn__icon">{startIcon}</span>}
-      {iconOnly ? <span className="wx-btn__icon">{children}</span> : children != null && <span className="wx-btn__label">{children}</span>}
-      {!iconOnly && endIcon && <span className="wx-btn__icon">{endIcon}</span>}
+      {iconOnly ? (
+        <span className="wx-btn__icon">{children}</span>
+      ) : (
+        <span className="wx-btn__wrap">
+          {startIcon && <span className="wx-btn__icon">{startIcon}</span>}
+          {children != null && <span className="wx-btn__label">{children}</span>}
+          {endIcon && <span className="wx-btn__icon">{endIcon}</span>}
+        </span>
+      )}
       {arrow && !iconOnly && (
         <span className="wx-btn__icon wx-btn__arrow">
           <Chevron />
