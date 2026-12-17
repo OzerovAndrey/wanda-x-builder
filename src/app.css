@@ -197,3 +197,4 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .space-row { display: grid; grid-template-columns: 220px auto 60px; gap: 16px; align-items: center; padding: 8px 0; font: 13px Inter, system-ui, sans-serif; color: var(--tt-primary); }
 .space-row__bar { display: block; height: 20px; border-radius: 4px; background: var(--bg-accent2-strong); opacity: 0.35; }
 .play__controls input[type='number'] { padding-right: 16px; }
+.shell__lang { margin-left: auto; }
