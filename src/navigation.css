@@ -4,9 +4,11 @@
 .wx-nav.shell__nav {
   padding: 0;
   overflow: hidden;
-  margin: 12px 0 12px 12px;
-  height: calc(100dvh - 24px);
-  top: 12px;
+  margin: 0;
+  height: 100%;
+  position: static;
+  border-radius: 0;
+  border-right: 1px solid var(--ui-line);
 }
 .wx-nav #navigation {
   display: flex;
@@ -139,8 +141,9 @@ html[data-ui='dark'] .rail {
   .wx-nav.shell__nav {
     height: auto;
     display: block;
-    margin: 10px;
-    position: static;
+    margin: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-line);
   }
   .wx-nav .mobile-nav {
     display: flex;
@@ -154,7 +157,7 @@ html[data-ui='dark'] .rail {
   .wx-nav #navigation.is-open {
     display: flex;
     max-height: none;
-    height: min(66dvh, 620px);
+    height: min(60dvh, 620px);
     border-top: 1px solid var(--ui-line);
     margin: 0;
   }
