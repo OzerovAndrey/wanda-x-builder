@@ -6,7 +6,6 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "icons:sync": "node scripts/sync-icons.mjs",
-    "libraries:sync": "node scripts/sync-raster.mjs",
     "dev": "npm run tokens && vite",
     "build": "npm run tokens && tsc --noEmit && vite build",
     "preview": "vite preview"
@@ -20,7 +19,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "sharp": "^0.35.6",
     "style-dictionary": "^5.8.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"

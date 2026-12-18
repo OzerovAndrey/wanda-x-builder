@@ -7,8 +7,7 @@ import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { ButtonPage } from './pages/ButtonPage';
 import { Images } from './pages/Images';
-import { Icon } from './icons';
-import { LIBRARIES, loadLibrary, unloadLibrary, useLoadedLibraries } from './libraries';
+import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 
 const NAV = [
   {
@@ -35,56 +34,6 @@ const store = {
 };
 
 const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'button';
-
-function LibraryPanel() {
-  const loaded = useLoadedLibraries();
-  const rest = LIBRARIES.filter((l) => !loaded.includes(l));
-  const unit = (k: string) => (k === 'icons' ? t('icons', 'іконок') : t('images', 'зображень'));
-  return (
-    <div className="shell__lib">
-      <label htmlFor="lib-add">{t('Asset libraries', 'Бібліотеки асетів')}</label>
-      <select
-        id="lib-add"
-        value=""
-        disabled={!rest.length}
-        onChange={(e) => {
-          loadLibrary(e.target.value);
-          e.target.value = '';
-        }}
-      >
-        <option value="" disabled>
-          {rest.length ? t('Load a library…', 'Підвантажити бібліотеку…') : t('All libraries loaded', 'Усі бібліотеки підвантажено')}
-        </option>
-        {rest.map((l) => (
-          <option key={l.id} value={l.id} disabled={!l.ready}>
-            {l.name}
-            {l.ready ? '' : t(' (not synced yet)', ' (ще не синхронізовано)')}
-          </option>
-        ))}
-      </select>
-      {loaded.length > 0 && (
-        <ul className="lib-list" aria-label={t('Loaded libraries', 'Підвантажені бібліотеки')}>
-          {loaded.map((l) => (
-            <li key={l.id}>
-              <span className="lib-list__check" aria-hidden>
-                <Icon name="check-mark" />
-              </span>
-              <span className="lib-list__text">
-                <span className="lib-list__name">{l.name}</span>
-                <span className="lib-list__meta">
-                  {l.count} {unit(l.kind)}
-                </span>
-              </span>
-              <button type="button" className="lib-list__remove" onClick={() => unloadLibrary(l.id)} aria-label={t(`Unload ${l.name}`, `Вивантажити ${l.name}`)} title={t('Unload', 'Вивантажити')}>
-                <Icon name="close" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 export function App() {
   const [page, setPage] = useState(readHash);

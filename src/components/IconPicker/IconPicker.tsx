@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { t } from '../../lib/i18n';
 import { Icon } from '../../icons';
 import { useLoadedLibraries } from '../../libraries';
+import { LiveImage } from '../../libraries/LiveImage';
 import './IconPicker.css';
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, '');
@@ -26,7 +27,7 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
   const groups = useMemo(() => {
     const n = norm(q);
     return libs
-      .flatMap((l) => l.categories.map((c) => ({ key: l.id + c.category, title: libs.length > 1 ? `${l.name.split(' ')[0]} · ${c.category}` : c.category, items: c.items })))
+      .flatMap((l) => l.categories.map((c) => ({ live: l.live, key: l.id + c.category, title: libs.length > 1 ? `${l.name.split(' ')[0]} · ${c.category}` : c.category, items: c.items })))
       .map((c) => (n ? { ...c, items: c.items.filter((i) => norm(i.slug).includes(n) || norm(c.title).includes(n)) } : c))
       .filter((c) => c.items.length);
   }, [q, libs]);
@@ -65,13 +66,13 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
                 <div className="ipk__grid">
                   {c.items.map((i) => (
                     <button type="button" key={i.ref} title={i.slug} aria-label={i.slug} className={`ipk__opt ${value === i.ref ? 'is-on' : ''}`} onClick={() => pick(i.ref)}>
-                      <Icon name={i.ref} />
+                      {c.live ? <LiveImage assetRef={i.ref} quality="thumb" className="wx-icon wx-icon--raster" /> : <Icon name={i.ref} />}
                     </button>
                   ))}
                 </div>
               </div>
             ))}
-            {!groups.length && <div className="ipk__empty">{libs.length ? t('Nothing found', 'Нічого не знайдено') : t('Load an icon library in the sidebar', 'Підвантажте бібліотеку іконок у сайдбарі')}</div>}
+            {!groups.length && <div className="ipk__empty">{libs.length ? t('Nothing found', 'Нічого не знайдено') : t('Connect an icon library in the sidebar', 'Підключіть бібліотеку іконок у сайдбарі')}</div>}
           </div>
         </div>
       )}
