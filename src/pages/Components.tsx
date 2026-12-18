@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { index, playgrounds } from '../lib/playgrounds';
+import { Thumbnail } from './Thumbnail';
+import { index } from '../lib/playgrounds';
 import { t } from '../lib/i18n';
 import { DocPage } from './DocPage';
 
@@ -33,21 +34,22 @@ export function Components() {
     const items = all
       .filter(x => [en, uk, x.name, hints[x.id], x.summary].join(' ').toLowerCase().includes(term));
     return {
-      id: all[0].id, title: t(en, uk) + ' · ' + items.length,
+      id: all[0].id, title: t(en, uk),
       count: items.length,
-      children: <div className="catalog-grid">{items.map(x => {
-        const content = <><strong>{x.name}</strong><span>{t(hints[x.id], x.summary)}</span>
-          <b>{playgrounds.has(x.id) ? t('Playground →','Пісочниця →') : t('Properties →','Властивості →')}</b></>;
-        return <a key={x.id} className={playgrounds.has(x.id) ? 'live' : ''} href={'#'+x.id}>{content}</a>;
-      })}</div>,
+      children: <div className="catalog-grid">{items.map(x =>
+        <article key={x.id}>
+          <a href={'#'+x.id} title={t(hints[x.id],x.summary)}>{x.name}</a>
+          <div className="thumbnail" inert aria-hidden="true"><Thumbnail id={x.id}/></div>
+        </article>
+      )}</div>,
     };
   }).filter(s => s.count);
   return <>
     <DocPage title={t('Components Overview','Огляд компонентів')} intro={<>
-      {t('Explore components by purpose. Choose Playground to try a component.', 'Переглядайте компоненти за призначенням. Щоб спробувати компонент, відкрийте пісочницю.')}
+      {t('Explore components by purpose. Select a preview to explore its properties.', 'Переглядайте компоненти за призначенням. Виберіть мініатюру, щоб переглянути властивості.')}
       <span className="catalog-search">
         <input type="search" aria-label={t('Search components','Пошук компонентів')} placeholder={t('Search by name or purpose','Пошук за назвою чи призначенням')} value={query} onChange={e => setQuery(lastQuery = e.target.value)} />
-        <span role="status">{sections.reduce((n,s) => n+s.count,0)} / {index.length}</span>
+        {term && <span role="status">{sections.reduce((n,s) => n+s.count,0)} / {index.length}</span>}
       </span>
       {!sections.length && t('No matches. Try another word.', 'Збігів немає. Спробуйте інше слово.')}
     </>} sections={sections}/>
