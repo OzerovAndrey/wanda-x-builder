@@ -1,0 +1,2226 @@
+{
+ "id": "dynamic-icons",
+ "name": "Dynamic — Icons 2.0",
+ "source": {
+  "file": "xLqv6Ivl9TtRuJYdKRJ502",
+  "syncedAt": "2026-12-18T09:46:25.640Z"
+ },
+ "assets": [
+  {
+   "slug": "a-alpha-dynamic",
+   "name": "a-alpha-dynamic",
+   "category": "Interface",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "all-items",
+   "name": "all-items",
+   "category": "General",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "fast-first-wd",
+   "name": "fast-first-wd",
+   "category": "General",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "coin",
+   "name": "coin",
+   "category": "General",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "xon",
+    "bb",
+    "sc"
+   ]
+  },
+  {
+   "slug": "top",
+   "name": "top",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "new",
+   "name": "new",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "slots",
+   "name": "slots",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "arcade",
+   "name": "arcade",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "choice",
+   "name": "choice",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "fresh",
+   "name": "fresh",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "specials",
+   "name": "specials",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "last",
+   "name": "last",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "recommended",
+   "name": "recommended",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "vip-choice",
+   "name": "vip-choice",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "favorites",
+   "name": "favorites",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "popular",
+   "name": "popular",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "provider-event",
+   "name": "provider-event",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "live-show",
+   "name": "live-show",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "betting",
+   "name": "betting",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "won-today",
+   "name": "won-today",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "randomizer",
+   "name": "randomizer",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "book",
+   "name": "book",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "strip",
+   "name": "strip",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "christmas",
+   "name": "christmas",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "radio",
+   "name": "radio",
+   "category": "Navbar",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "search-menu",
+   "name": "search-menu",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "providers",
+   "name": "providers",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "themes",
+   "name": "themes",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "lobby",
+   "name": "lobby",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "casino",
+   "name": "casino",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "game",
+   "name": "game",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "crash",
+   "name": "crash",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "live-casino",
+   "name": "live-casino",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bonus-buy",
+   "name": "bonus-buy",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "megaways",
+   "name": "megaways",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "blackjack",
+   "name": "blackjack",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "table-games",
+   "name": "table-games",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "baccarat",
+   "name": "baccarat",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "andar-bahar",
+   "name": "andar-bahar",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "teen-patti",
+   "name": "teen-patti",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "plinko",
+   "name": "plinko",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bingo",
+   "name": "bingo",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "jackpot",
+   "name": "jackpot",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "poker",
+   "name": "poker",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "roulette",
+   "name": "roulette",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "game-scratch",
+   "name": "game-scratch",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "drops-win",
+   "name": "drops-win",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "wof-menu",
+   "name": "wof-menu",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "loyalty",
+   "name": "loyalty",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "loyalty-quest",
+   "name": "loyalty-quest",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "lotteries",
+   "name": "lotteries",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "keno",
+   "name": "keno",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "vip",
+   "name": "vip",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "duel-menu",
+   "name": "duel-menu",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "supercharge",
+   "name": "supercharge",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "growth",
+   "name": "growth",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "auction",
+   "name": "auction",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ancient",
+   "name": "ancient",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "buffalo",
+   "name": "buffalo",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "egypt",
+   "name": "egypt",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "wester",
+   "name": "wester",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "hilo",
+   "name": "hilo",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "other",
+   "name": "other",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "mines",
+   "name": "mines",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "craps",
+   "name": "craps",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "casual",
+   "name": "casual",
+   "category": "Main menu",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "shop",
+   "name": "shop",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "starter-pack",
+   "name": "starter-pack",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "loot-box",
+   "name": "loot-box",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "free-spins",
+   "name": "free-spins",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "megapack",
+   "name": "megapack",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "booster",
+   "name": "booster",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bundle",
+   "name": "bundle",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "daily-spin-deal",
+   "name": "daily-spin-deal",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "emerald",
+   "name": "emerald",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "diamond",
+   "name": "diamond",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "wof-rolls",
+   "name": "wof-rolls",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "prediction",
+   "name": "prediction",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "magic-ball",
+   "name": "magic-ball",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "mystery",
+   "name": "mystery",
+   "category": "Shop",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo-title",
+   "name": "promo-title",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "welcome-promo",
+   "name": "welcome-promo",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo-verification",
+   "name": "promo-verification",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo",
+   "name": "promo",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo-special",
+   "name": "promo-special",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "offer-day",
+   "name": "offer-day",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo-betting",
+   "name": "promo-betting",
+   "category": "Promotion",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "achievements",
+   "name": "achievements",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-01",
+   "name": "ach-item-01",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-02",
+   "name": "ach-item-02",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-03",
+   "name": "ach-item-03",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-04",
+   "name": "ach-item-04",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-05",
+   "name": "ach-item-05",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-06",
+   "name": "ach-item-06",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-07",
+   "name": "ach-item-07",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ach-item-08",
+   "name": "ach-item-08",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "campaigns",
+   "name": "campaigns",
+   "category": "Achivements",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "tournament",
+   "name": "tournament",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "current",
+   "name": "current",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "network",
+   "name": "network",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "upcoming",
+   "name": "upcoming",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "previous",
+   "name": "previous",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "winner",
+   "name": "winner",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "info-title",
+   "name": "info-title",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "top-players",
+   "name": "top-players",
+   "category": "Tournaments",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "daily-quest",
+   "name": "daily-quest",
+   "category": "Daily quest",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "profile",
+   "name": "profile",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "overview",
+   "name": "overview",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "personal-info",
+   "name": "personal-info",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "loot-all",
+   "name": "loot-all",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "game-history",
+   "name": "game-history",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "settings",
+   "name": "settings",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "limits",
+   "name": "limits",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "wallet-add",
+   "name": "wallet-add",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "wallet-title",
+   "name": "wallet-title",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "referral",
+   "name": "referral",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "rules",
+   "name": "rules",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "withdraw-menu",
+   "name": "withdraw-menu",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "history-menu",
+   "name": "history-menu",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bonus-calendar",
+   "name": "bonus-calendar",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "bonus-cabinet",
+   "name": "bonus-cabinet",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "notifications",
+   "name": "notifications",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "verification",
+   "name": "verification",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "betting-rules",
+   "name": "betting-rules",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "activities",
+   "name": "activities",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "smm",
+   "name": "smm",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "ashback-menu",
+   "name": "сashback-menu",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "talismans",
+   "name": "talismans",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "mail",
+   "name": "mail",
+   "category": "Profile",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "hall-fame",
+   "name": "hall-fame",
+   "category": "Hall of Fame",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "subscription",
+   "name": "subscription",
+   "category": "Subscription program",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "email-verification",
+   "name": "email-verification",
+   "category": "Verification",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "phone-verification",
+   "name": "phone-verification",
+   "category": "Verification",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "all-notif",
+   "name": "all-notif",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "mail-2",
+   "name": "mail",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "promo-notif",
+   "name": "promo-notif",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "system",
+   "name": "system",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "support",
+   "name": "support",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "request",
+   "name": "request",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "news",
+   "name": "news",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "help-center",
+   "name": "help-center",
+   "category": "Notification center",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "cookie",
+   "name": "cookie",
+   "category": "Notification center",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "star-wars",
+   "name": "star-wars",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title02",
+   "name": "title02",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title03",
+   "name": "title03",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title04",
+   "name": "title04",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title05",
+   "name": "title05",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title06",
+   "name": "title06",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title07",
+   "name": "title07",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title08",
+   "name": "title08",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title09",
+   "name": "title09",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title10",
+   "name": "title10",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title11",
+   "name": "title11",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title12",
+   "name": "title12",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title13",
+   "name": "title13",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title14",
+   "name": "title14",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title15",
+   "name": "title15",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title16",
+   "name": "title16",
+   "category": "Graphic icons",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "star-wars-2",
+   "name": "star-wars",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title02-2",
+   "name": "title02",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title03-2",
+   "name": "title03",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title04-2",
+   "name": "title04",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title05-2",
+   "name": "title05",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "title05-3",
+   "name": "title05",
+   "category": "Game experience mood for VIP",
+   "w": 32,
+   "h": 32,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon"
+   ]
+  },
+  {
+   "slug": "widget-deposit",
+   "name": "widget-deposit",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  },
+  {
+   "slug": "widget-bonus",
+   "name": "widget-bonus",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  },
+  {
+   "slug": "widget-game",
+   "name": "widget-game",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  },
+  {
+   "slug": "widget-withdraw",
+   "name": "widget-withdraw",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  },
+  {
+   "slug": "widget-verification",
+   "name": "widget-verification",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  },
+  {
+   "slug": "widget-account",
+   "name": "widget-account",
+   "category": "Support",
+   "w": 24,
+   "h": 24,
+   "brands": [
+    "mb",
+    "bb",
+    "sc",
+    "xon",
+    "rd"
+   ]
+  }
+ ]
+}
