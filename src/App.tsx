@@ -1,3 +1,5 @@
+import { DividerPage } from './pages/DividerPage';
+import { Components } from './pages/Components';
 import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
 import { setLang, t, type Lang } from './lib/i18n';
@@ -20,7 +22,7 @@ const NAV = [
       { id: 'images', label: () => t('Images', 'Зображення'), el: Images },
     ],
   },
-  { group: 'components', items: [{ id: 'button', label: () => 'Button', el: ButtonPage }] },
+  { group: 'components', items: [{ id: 'components', label: () => t('All components', 'Усі компоненти'), el: Components }, { id: 'button', label: () => 'Button', el: ButtonPage }, { id: 'divider', label: () => 'Divider', el: DividerPage }] },
 ];
 const ALL = NAV.flatMap((g) => g.items);
 
@@ -80,7 +82,7 @@ export function App() {
         ))}
         <div className="shell__soon">
           {t('Next: Input, Badge, Chip…', 'Далі: Input, Badge, Chip…')} <br />
-          {t('41 components in the queue.', '41 компонент чекає своєї черги.')}
+          {t('40 components in the queue.', '40 компонентів чекають своєї черги.')}
         </div>
         <LibraryPanel />
       </aside>

@@ -1,0 +1,25 @@
+.wx-divider {
+  /* Figma geometry, no dedicated size tokens in the export. */
+  --divider-gap: 8px;
+  --divider-width: 80px;
+  --divider-height: 56px;
+  --line: var(--divider-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--divider-gap);
+  width: var(--divider-width);
+  min-width: min-content;
+  white-space: nowrap;
+  font: var(--text-md);
+  color: var(--tt-secondary);
+}
+.wx-divider[data-variant="secondary"] { --line: var(--divider-secondary); }
+.wx-divider::before, .wx-divider:not(:empty)::after {
+  content: "";
+  background: var(--line);
+  flex: 1 0 var(--border-width-default);
+  height: var(--border-width-default);
+}
+.wx-divider[aria-orientation="vertical"] { width: auto; height: var(--divider-height); flex-direction: column; }
+.wx-divider[aria-orientation="vertical"]::before, .wx-divider[aria-orientation="vertical"]::after { width: var(--border-width-default); }

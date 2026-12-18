@@ -21,7 +21,7 @@ StyleDictionary.registerTransform({
 const BRANDS = ['mb', 'sc', 'bb', 'xon'];
 const THEMES = ['default', 'inverse'];
 // For now the Builder only ships Foundations + these components.
-const COMPONENTS = ['btn', 'layout', 'badge'];
+const COMPONENTS = ['btn', 'layout', 'badge', 'divider'];
 
 const isDeprecated = (t) => Boolean(t.$deprecated ?? t.original?.$deprecated);
 
