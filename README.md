@@ -8,7 +8,7 @@
 >
 > Тестовий сайт: https://ozerovandrey.github.io/wanda-x-builder/
 >
-> Відкрити [каталог компонентів](https://ozerovandrey.github.io/wanda-x-builder/#components). За замовчуванням відкривається Button. Конструктор сторінок заплановано на наступний етап.
+> Відкрити [каталог компонентів](https://ozerovandrey.github.io/wanda-x-builder/#components). За замовчуванням відкривається огляд. Позначка Live вказує на інтерактивне прев’ю. Конструктор сторінок заплановано на наступний етап.
 
 ## Запуск локально
 

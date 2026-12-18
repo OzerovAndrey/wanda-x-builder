@@ -1,17 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { index, playgrounds } from '../lib/playgrounds';
 import { t } from '../lib/i18n';
 import { DocPage } from './DocPage';
 
-const groups = [
-  ['Actions', 'Дії', 'button link dropdown'],
-  ['Data entry', 'Введення даних', 'input checkbox radio switch chip segmented datepicker'],
-  ['Navigation', 'Навігація', 'menu navigation navigator tabs tabbar sidebar scrollbar'],
-  ['Data display', 'Відображення даних', 'accordion badge image list table thumb cards slider-and-banner timer'],
-  ['Feedback', 'Зворотний зв’язок', 'empty modal notification progress spinner status tooltip'],
-  ['Layout', 'Структура сторінки', 'layout header footer section heading divider'],
-  ['Account & payments', 'Акаунт і платежі', 'account balance-details quick-pay'],
-];
+import { groups } from '../lib/groups';
 
 const hints: Record<string,string> = {
   button:'Trigger an action', link:'Open a destination', dropdown:'Show a menu next to a control',
@@ -30,35 +22,28 @@ const hints: Record<string,string> = {
   account:'Open the account panel', 'balance-details':'Break down available funds', 'quick-pay':'Deposit with a saved card',
 };
 
-const entries = new Map(index.map(entry => [entry.id, entry]));
-
-
-type Entry = typeof index[number];
+type Entry = typeof groups[number]['items'][number];
 
 let lastQuery = '';
 
 export function Components() {
   const [query, setQuery] = useState(lastQuery);
-  const [selected, select] = useState<Entry>();
-  const dialog = useRef<HTMLDialogElement>(null);
   const term = query.trim().toLowerCase();
-  const sections = groups.map(([en, uk, ids]) => {
-    const items = ids.split(' ').map(id => entries.get(id)!)
+  const sections = groups.map(({en, uk, items: all}) => {
+    const items = all
       .filter(x => [en, uk, x.name, hints[x.id], x.summary].join(' ').toLowerCase().includes(term));
     return {
-      id: ids.split(' ')[0], title: t(en, uk) + ' · ' + items.length,
+      id: all[0].id, title: t(en, uk) + ' · ' + items.length,
       count: items.length,
       children: <div className="catalog-grid">{items.map(x => {
         const content = <><strong>{x.name}</strong><span>{t(hints[x.id], x.summary)}</span>
           <b>{playgrounds.has(x.id) ? t('Playground →','Пісочниця →') : t('Properties →','Властивості →')}</b></>;
-        return playgrounds.has(x.id)
-          ? <a key={x.id} href={'#'+x.id}>{content}</a>
-          : <button key={x.id} onClick={() => { select(x); dialog.current?.showModal(); }}>{content}</button>;
+        return <a key={x.id} className={playgrounds.has(x.id) ? 'live' : ''} href={'#'+x.id}>{content}</a>;
       })}</div>,
     };
   }).filter(s => s.count);
   return <>
-    <DocPage title={t('All components','Усі компоненти')} intro={<>
+    <DocPage title={t('Components Overview','Огляд компонентів')} intro={<>
       {t('Explore components by purpose. Choose Playground to try a component.', 'Переглядайте компоненти за призначенням. Щоб спробувати компонент, відкрийте пісочницю.')}
       <span className="catalog-search">
         <input type="search" aria-label={t('Search components','Пошук компонентів')} placeholder={t('Search by name or purpose','Пошук за назвою чи призначенням')} value={query} onChange={e => setQuery(lastQuery = e.target.value)} />
@@ -66,23 +51,52 @@ export function Components() {
       </span>
       {!sections.length && t('No matches. Try another word.', 'Збігів немає. Спробуйте інше слово.')}
     </>} sections={sections}/>
-    <dialog className="catalog-dialog" ref={dialog} aria-labelledby="entry-name">
-      <div className="drawer__head">
-        <h2 id="entry-name">{selected?.name}</h2>
-        <button className="tool-btn" aria-label={t('Close','Закрити')} onClick={() => dialog.current?.close()}>✕</button>
-      </div>
-      {selected && <div className="drawer__body" key={selected.id}>
-        <p>{t(hints[selected.id], selected.summary)}</p>
-        {selected.sets.length === 0 && <p>{t('Single variant without configurable properties.', 'Один варіант без додаткових властивостей.')}</p>}
-        {selected.sets.map((set,i) => <section key={i}>
-          <h3>{set.title}</h3>
-          <div className="catalog-table"><table className="ttable">
-            <thead><tr>{[t('Property','Властивість'),t('Type','Тип'),t('Values','Значення'),t('Default','Типово')].map(h => <th key={h}>{h}</th>)}</tr></thead>
-            <tbody>{set.rows.map((row,j) => <tr key={j}>{row.map((v,k) => <td key={k}>{v || '—'}</td>)}</tr>)}</tbody>
-          </table></div>
-          {set.node && <a href={'https://www.figma.com/design/3MbdWPLOGBjBj92Y3EnPYN/WandaX?node-id='+set.node.replace(':','-')} target="_blank" rel="noreferrer">{t('Open in Figma','Відкрити у Figma')} ↗</a>}
-        </section>)}
-      </div>}
-    </dialog>
+  </>;
+}
+
+export function Reference({entry}: {entry: Entry}) {
+  const group = groups.find(g => g.items.includes(entry))!;
+  return <>
+    <a href="#components" className="crumbs">{t('Components','Компоненти')} · {t(group.en,group.uk)}</a>
+    <DocPage title={entry.name} intro={t(hints[entry.id],entry.summary)}
+      sections={entry.sets.length ? entry.sets.map((set,i) => ({
+        id: entry.id+'-'+i,
+        title: set.title === entry.name ? t('Properties','Властивості') : set.title,
+        children: <>
+          <PropertyTable rows={set.rows}/>
+          {set.node && <a className="figma-source" href={'https://www.figma.com/design/3MbdWPLOGBjBj92Y3EnPYN/WandaX?node-id='+set.node.replace(':','-')} target="_blank" rel="noreferrer">{t('Open in Figma','Відкрити у Figma')} ↗</a>}
+        </>,
+      })) : [{
+        id:'properties', title:t('Properties','Властивості'),
+        children:<p>{t('Single variant without configurable properties.', 'Один варіант без додаткових властивостей.')}</p>,
+      }]}/>
+  </>;
+}
+
+function PropertyTable({rows}: {rows: string[][]}) {
+  const [values, setValues] = useState<Record<number, string>>({});
+  const changed = rows.some((row,i) => (values[i] ?? row[3]) !== row[3]);
+  return <>
+    <div className="catalog-table"><table className="ttable">
+      <thead><tr>{[t('Property','Властивість'),t('Values','Значення'),t('Default','Типово'),t('Selection','Вибір')].map(h => <th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map(([name,type,options,initial],i) => {
+        const value = values[i] ?? initial;
+        const update = (next: string) => setValues(old => ({...old, [i]:next}));
+        const choices = options.split(' · ');
+        return <tr key={i}>
+          <td><strong>{name}</strong><br/>{type}</td><td>{options || '—'}</td><td>{initial || '—'}</td>
+          <td>{type === 'boolean' ?
+            <label className="tgl"><input aria-label={name} type="checkbox" role="switch" checked={value.toLowerCase()==='true'} onChange={e=>update(String(e.target.checked))}/></label>
+            : type === 'variant' && choices.length > 1 ?
+              <select aria-label={name} value={value} onChange={e=>update(e.target.value)}>
+                {!choices.includes(initial) && <option value={initial}>{initial || '—'}</option>}
+                {choices.map((choice,j)=><option key={j}>{choice}</option>)}
+              </select>
+            : type === 'text' ? <input aria-label={name} value={value} onChange={e=>update(e.target.value)}/>
+            : initial || '—'}</td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+    {changed && <button className="info-btn" onClick={()=>setValues({})}>{t('Reset selection','Скинути вибір')}</button>}
   </>;
 }
