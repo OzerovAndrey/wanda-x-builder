@@ -26,7 +26,7 @@ export function Progress({ part, v }: { part: string; v: Values }) {
       >
         <svg viewBox={'0 0 ' + d + ' ' + d}>
           <defs>
-            <linearGradient id={gradient} x1="0%" x2="100%">
+            <linearGradient id={gradient} x1="0%" x2="0%" y1="100%" y2="0%">
               <stop stopColor="var(--progress-indicator-primary-start)" />
               <stop
                 offset="1"
@@ -43,6 +43,7 @@ export function Progress({ part, v }: { part: string; v: Values }) {
                 : 'var(--progress-indicator-secondary)'
             }
             strokeWidth="2"
+            strokeLinecap={pct ? 'round' : 'butt'}
             pathLength="100"
             strokeDasharray={pct + ' 100'}
             transform={'rotate(-90 ' + d / 2 + ' ' + d / 2 + ')'}
