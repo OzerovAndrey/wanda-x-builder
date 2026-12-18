@@ -102,9 +102,6 @@ export function App() {
         <div id="navigation" className={open ? 'is-open' : ''}>
           <nav aria-label={t('Components','Компоненти')}>
             {link('components', basics[0].label())}
-            <a href="https://github.com/OzerovAndrey/wanda-x-builder/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">
-              {t('Changelog','Історія змін')} ↗
-            </a>
             {groups.map(({en, uk, items}, i) => <section key={en}>
               <h2 className="shell__group">{t(en, uk)}</h2>
               {items.map(item => link(item.id, item.name))}
