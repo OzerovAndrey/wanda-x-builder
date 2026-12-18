@@ -6,7 +6,7 @@ _Рівень: **Atom** · Figma-сторінка: `Progress` · Файл `3MbdW
 
 ## `Progress/Default`
 
-Node `79804:4510` · варіантів: **4** · базовий розмір 200×14
+Node `79804:4510` · варіантів: **4** · базовий розмір 200×20 (md), 200×14 (sm)
 
 | Властивість | Тип | Значення | За замовч. |
 |---|---|---|---|
@@ -17,7 +17,9 @@ Node `79804:4510` · варіантів: **4** · базовий розмір 20
 
 **Токени (Theme):** `progress/gap`, `progress/height/*`, `progress/borderRadius`, `progress/track`, `progress/indicator/primaryStart|End`, `progress/color`
 
-**Типографіка:** text/xsStrong
+**Типографіка:** text/mdStrong для md, text/xsStrong для sm.
+
+Label, Track і Value в одному рядку з проміжком 8 px. Free space у макеті залишає 48 px праворуч. Повзунок Percent замінює цей відступ динамічним значенням.
 
 ## `Progress/Circle`
 
@@ -28,7 +30,7 @@ Node `79803:70` · варіантів: **4** · базовий розмір 48×
 | Variant | variant | Primary · Secondary | Primary |
 | Size | variant | md · sm | md |
 | Label | boolean | «00%» по центру | true |
-| Slot | boolean | довільний елемент у центрі (аватар) | false |
+| Slot | boolean | слот у центрі, у Builder приклад з ініціалами | false |
 
 **Токени (Theme):** `progress/circle/*`, `progress/track`, `progress/indicator/*`
 

@@ -50,7 +50,16 @@ export function LivePage({ entry }: { entry: Entry }) {
   const group = groups.find((g) => g.items.includes(entry))!;
   const controls = [...set.rows];
   if (sample[id] && !controls.some((r) => r[1] === 'text')) controls.push(['Text', 'text', '', sample[id]]);
-  if (id === 'progress') controls.push(['Percent', 'range', '', '65']);
+  if (id === 'progress') {
+    if (number < 2) controls.push(['Percent', 'range', '', number ? '40' : '61']);
+    if (number === 0)
+      controls.push(
+        ['Caption', 'text', '', 'Label'],
+        ['Amount', 'text', '', values.Percent === undefined ? '0/0' : values.Percent + '%'],
+      );
+    if (number === 1 && values.Slot === 'true') controls.push(['Initials', 'text', '', 'WX']);
+    if (number === 2) controls[1] = ['Items', 'text', 'Primary, Secondary, Track', 'Primary, Track'];
+  }
   const tokens = tokensOf(...(roots[id] || [id]));
   return (
     <>

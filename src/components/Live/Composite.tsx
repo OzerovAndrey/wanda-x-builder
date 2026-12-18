@@ -1,3 +1,4 @@
+import { Progress } from '../Progress/Progress';
 import { useState } from 'react';
 import { Icon } from '../../icons';
 import { Button } from '../Button/Button';
@@ -288,7 +289,7 @@ export function Composite({ id, part, values: v, change }: Props) {
       if (part === 'Account/Loyalty program')
         return (
           <div className="wx-stack wx-card">
-            VIP · 3<progress max="100" value="65" />
+            VIP · 3<Progress part="Progress/Default" v={{ Variant: "Primary", Percent: "65", Value: "true" }} />
             {flag('Bonus') && '+ € 25'}
           </div>
         );
