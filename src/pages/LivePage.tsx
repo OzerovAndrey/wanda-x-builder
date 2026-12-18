@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { imageCode } from '../components/Image/Image';
+import { useEffect, useRef, useState } from 'react';
 import { groups } from '../lib/groups';
 import { t } from '../lib/i18n';
 import { BRANDS, tokensOf } from '../lib/tokens';
@@ -13,7 +14,6 @@ const roots: Record<string, string[]> = {
   account: ['profile', 'balance'],
   'slider-and-banner': ['slider', 'banner'],
   tabbar: ['tabBar'],
-  image: ['thumb'],
   cards: ['card'],
   scrollbar: ['scroll'],
 };
@@ -28,6 +28,24 @@ export function LivePage({ entry }: { entry: Entry }) {
   const values = { ...initial(set), ...saved[number] };
   const change = (key: string, value: string) =>
     save((prev) => ({ ...prev, [number]: { ...prev[number], [key]: value } }));
+  // Local object URLs never leave the browser. Release them on replacement or unmount.
+  const urls = useRef(new Map<string, string>());
+  useEffect(() => {
+    const current = urls.current;
+    return () => {
+      current.forEach((url) => URL.revokeObjectURL(url));
+      current.clear();
+    };
+  }, []);
+  const localFile = (key: string, file?: File) => {
+    const field = number + ':' + key;
+    const previous = urls.current.get(field);
+    if (previous) URL.revokeObjectURL(previous);
+    urls.current.delete(field);
+    const url = file ? URL.createObjectURL(file) : '';
+    if (url) urls.current.set(field, url);
+    change(key, url);
+  };
   const [showInfo, setShowInfo] = useState(false);
   const [tab, select] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -86,6 +104,30 @@ export function LivePage({ entry }: { entry: Entry }) {
             {controls.map((row, i) => {
               const [key, type, help, def] = row;
               const value = values[key] ?? def;
+              if (id === 'image' && type === 'slot') {
+                if (values.Slot !== 'True' || (key === '↳ Container' && values.Front === 'false')) return null;
+                return (
+                  <label key={key}>
+                    <span>{key}</span>
+                    <span className="image-file">
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/avif"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) localFile(key, file);
+                          e.target.value = '';
+                        }}
+                      />
+                      {value && (
+                        <button type="button" className="info-btn" onClick={() => localFile(key)}>
+                          {t('Clear', 'Очистити')}
+                        </button>
+                      )}
+                    </span>
+                  </label>
+                );
+              }
               const options = choices(row);
               const toggle =
                 type === 'boolean' || (options.length === 2 && options.every((s) => /^(true|false)$/i.test(s)));
@@ -123,9 +165,18 @@ export function LivePage({ entry }: { entry: Entry }) {
                 </label>
               );
             })}
+            {id === 'image' && values.Slot === 'True' && (
+              <small>
+                {t(
+                  'Empty slots are transparent. Selected files stay in this tab.',
+                  'Порожні слоти прозорі. Вибрані файли залишаються в цій вкладці.',
+                )}
+              </small>
+            )}
             <button
               className="info-btn"
               onClick={() => {
+                if (id === 'image') for (const row of controls) if (row[1] === 'slot') localFile(row[0]);
                 save((prev) => ({ ...prev, [number]: {} }));
                 reset(revision + 1);
               }}
@@ -134,7 +185,11 @@ export function LivePage({ entry }: { entry: Entry }) {
             </button>
           </div>
         </div>
-        <pre className="code">{`<Live id="${id}" part={${JSON.stringify(set.title)}} values={${JSON.stringify(values, null, 2)}} />`}</pre>
+        <pre className="code">
+          {id === 'image'
+            ? imageCode(set.title, values)
+            : `<Live id="${id}" part={${JSON.stringify(set.title)}} values={${JSON.stringify(values, null, 2)}} />`}
+        </pre>
       </section>
       <dialog ref={dialog} onClose={() => setShowInfo(false)} className="catalog-dialog" aria-label={name}>
         <div className="drawer__head">
@@ -160,6 +215,13 @@ export function LivePage({ entry }: { entry: Entry }) {
             <>
               {tab < 2 && (
                 <>
+                  {id === 'image' && tab === 1 && (
+                    <p>
+                      {number === 0
+                        ? 'Default · 160 × 160 px · only Shop · 235 × 160 px'
+                        : 'Back · 207 × 88 px · Front · 88 × 88 px'}
+                    </p>
+                  )}
                   <Canvas>{example(values)}</Canvas>
                   {labels
                     .filter((r) => (r[0] === 'Size' || r[0] === 'Breakpoint') === (tab === 1))
@@ -218,7 +280,14 @@ export function LivePage({ entry }: { entry: Entry }) {
               )}
               {tab === 4 && <p>{t(hints[id], summary)}</p>}
               {tab === 5 &&
-                (tokens.length ? (
+                (id === 'image' ? (
+                  <p>
+                    {t(
+                      'Image uses the source artwork without brand colors.',
+                      'Image показує вихідне зображення без кольорів бренду.',
+                    )}
+                  </p>
+                ) : tokens.length ? (
                   <TokenTable tokens={tokens} />
                 ) : (
                   <p>{t('Inherited from nested components', 'Успадковано від вкладених компонентів')}</p>

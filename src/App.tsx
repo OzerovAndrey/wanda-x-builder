@@ -103,15 +103,14 @@ export function App() {
         <div id="navigation" className={open ? 'is-open' : ''}>
           <nav aria-label={t('Components','Компоненти')}>
             {link('components', basics[0].label())}
-            {groups.map(({en, uk, items}) => <section key={en}>
-              <h2 className="shell__group">{t(en, uk)}</h2>
-              {items.map(item => link(item.id, item.name))}
-
-            </section>)}
             <section>
               <h2 className="shell__group">{t('FOUNDATIONS', 'ОСНОВИ')}</h2>
               {basics.slice(1).map(item => link(item.id, item.label()))}
             </section>
+            {groups.map(({en, uk, items}) => <section key={en}>
+              <h2 className="shell__group">{t(en, uk)}</h2>
+              {items.map(item => link(item.id, item.name))}
+            </section>)}
           </nav>
           <LibraryPanel />
         </div>

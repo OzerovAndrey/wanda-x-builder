@@ -388,3 +388,8 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 }
 .thumbnail > svg { width: min(94%, 210px); height: 120px; font: var(--text-md); }
 .thumbnail .wx-divider { width: 68%; }
+
+/* Figma's neutral review surface keeps the transparent grid visible in dark themes. */
+:is(.canvas, .thumbnail) [data-image-fill="placeholder"] { background: #bbb; }
+.image-file { min-width: 0; display: grid; gap: 8px; }
+.image-file input { max-width: 100%; }

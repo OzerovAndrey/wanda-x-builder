@@ -43,7 +43,6 @@ export const sample: Values = {
   'slider-and-banner': 'Welcome bonus',
   cards: 'Welcome bonus',
   timer: '01:45:20',
-  image: 'Wanda-X',
   list: 'Favorites',
   dropdown: 'Choose a category',
   section: 'Popular games',
