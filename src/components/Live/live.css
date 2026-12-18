@@ -74,7 +74,6 @@
 .wx-stack,
 .wx-accordion,
 .wx-field,
-.wx-progress,
 .wx-empty,
 .wx-popup,
 .wx-dropdown {
@@ -162,21 +161,6 @@
 }
 .wx-live .wx-nav-dot[aria-pressed='true']:not(.wx-btn) {
   background: var(--navigator-item-bg-active);
-}
-.wx-progress {
-  gap: var(--progress-gap);
-}
-.wx-ring,
-.wx-ring span {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-.wx-ring span {
-  width: 82%;
-  background: var(--layout-bg);
-  font: var(--text-xs);
 }
 .wx-scroll {
   height: 9em;

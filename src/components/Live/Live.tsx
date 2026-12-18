@@ -1,3 +1,4 @@
+import {Progress} from '../Progress/Progress';
 import { Image, imageProps } from '../Image/Image';
 import { useState, type ReactNode } from 'react';
 import { Icon } from '../../icons';
@@ -260,29 +261,7 @@ export function Live({ id, part, values: v, change }: Props) {
             ))}
           </div>
         );
-      case 'progress': {
-        const pct = Number(v.Percent ?? 65);
-        const fill = token('progress-indicator-' + variant, 'var(--progress-indicator-secondary)');
-        if (part.endsWith('Circle'))
-          return (
-            <div
-              className="wx-ring"
-              style={{
-                width: token('progress-circle-' + size),
-                background:
-                  'conic-gradient(var(--progress-indicator-secondary) ' + pct + '%, var(--progress-track) 0)',
-              }}
-            >
-              <span>{show ? pct + '%' : v.Slot}</span>
-            </div>
-          );
-        return (
-          <div className="wx-progress" role="progressbar" aria-valuenow={pct}>
-            {show && t('Progress', 'Прогрес')} {flag('Value') && pct + '%'}
-            <div className="wx-inline">{repeatTrack(part.includes('Segmented') ? 5 : 1, pct, fill, size)}</div>
-          </div>
-        );
-      }
+      case 'progress': return <Progress part={part} v={v}/>;
       case 'spinner':
         return (
           <svg
@@ -465,28 +444,4 @@ export function Live({ id, part, values: v, change }: Props) {
       {draw()}
     </div>
   );
-}
-
-function repeatTrack(count: number, pct: number, fill: string, size: string) {
-  return Array.from({ length: count }, (_, i) => (
-    <span
-      key={i}
-      style={{
-        flex: 1,
-        height: token('progress-height-' + size),
-        background: 'var(--progress-track)',
-        borderRadius: 'var(--progress-border-radius)',
-        overflow: 'hidden',
-      }}
-    >
-      <span
-        style={{
-          display: 'block',
-          height: '100%',
-          background: fill,
-          width: Math.max(0, Math.min(100, pct * count - i * 100)) + '%',
-        }}
-      />
-    </span>
-  ));
 }

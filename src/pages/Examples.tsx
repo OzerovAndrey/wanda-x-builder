@@ -151,8 +151,14 @@ function presets(id: string): Preset[] {
     case 'progress':
       return [
         ['Show how much is complete', 'Частка виконаного завдання', 0, { Percent: '35' }],
+        [
+          'Compact secondary indicator',
+          'Компактний додатковий індикатор',
+          0,
+          { Size: 'sm', Variant: 'Secondary', Percent: '70' },
+        ],
         ['Fit a percentage into a compact space', 'Відсоток у компактному вигляді', 1, { Percent: '75' }],
-        ['Divide a task into steps', 'Поділ завдання на етапи', 2, { Percent: '60' }],
+        ['Divide a task into steps', 'Поділ завдання на етапи', 2, { Items: 'Primary, Primary, Track, Track' }],
       ];
     case 'notification':
       return [
