@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import index from '../generated/components.json';
+import { index, playgrounds } from '../lib/playgrounds';
 import { t } from '../lib/i18n';
 import { DocPage } from './DocPage';
 
@@ -31,7 +31,7 @@ const hints: Record<string,string> = {
 };
 
 const entries = new Map(index.map(entry => [entry.id, entry]));
-const playgrounds = new Set(['button', 'divider']);
+
 
 type Entry = typeof index[number];
 
@@ -59,7 +59,7 @@ export function Components() {
   }).filter(s => s.count);
   return <>
     <DocPage title={t('All components','Усі компоненти')} intro={<>
-      {t('Explore components by purpose. Try Button and Divider live.', 'Переглядайте компоненти за призначенням. Спробуйте Button і Divider в дії.')}
+      {t('Explore components by purpose. Choose Playground to try a component.', 'Переглядайте компоненти за призначенням. Щоб спробувати компонент, відкрийте пісочницю.')}
       <span className="catalog-search">
         <input type="search" aria-label={t('Search components','Пошук компонентів')} placeholder={t('Search by name or purpose','Пошук за назвою чи призначенням')} value={query} onChange={e => setQuery(lastQuery = e.target.value)} />
         <span role="status">{sections.reduce((n,s) => n+s.count,0)} / {index.length}</span>

@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "catalog": "node scripts/component-index.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "icons:sync": "node scripts/sync-icons.mjs",
-    "dev": "npm run tokens && node scripts/component-index.mjs && vite",
-    "build": "npm run tokens && node scripts/component-index.mjs && tsc --noEmit && vite build",
+    "dev": "npm run tokens && npm run catalog && vite",
+    "build": "npm run tokens && npm run catalog && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

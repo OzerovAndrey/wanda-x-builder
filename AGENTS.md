@@ -1,9 +1,16 @@
----
-name: wanda-x
-description: Wanda-X multi-brand design system and Wanda-X Builder. Use whenever drawing, coding, reviewing or documenting UI for Wanda-X (Figma file 3MbdWPLOGBjBj92Y3EnPYN, GitLab ys/design/wanda-x, GitHub wanda-x-builder) — components, tokens, brands MB/SC/BB/XON, layouts, page building.
----
+# Wanda-X Builder
 
-# Wanda-X — скіл
+Робочий репозиторій — GitHub OzerovAndrey/wanda-x-builder. GitLab і Figma тільки для читання.
+Після клонування виконай `npm ci`. Для розробки — `npm run dev`, для перевірки — `npm run build`.
+Працюй в окремій гілці й відкривай PR. Не редагуй `tokens/` вручну або результати збірки в `src/generated/` і `dist/`.
+
+## Де працювати
+
+- Новий компонент: перевір опис у `docs/components/`, Figma та доступні токени. Реалізація живе в `src/components/<Name>/`, пісочниця в `src/pages/<Name>Page.tsx`.
+- Підключи сторінку у `src/lib/playgrounds.ts`. Меню, статус і черга оновлюються з реєстру. Перевір перелік груп токенів у `scripts/build-tokens.mjs`.
+- Каталог: назви й описи беруться з `docs/components/README.md`, таблиці з файлів компонентів. Після змін Markdown запусти `npm run catalog`. Категорії й англійські підписи в `src/pages/Components.tsx`.
+- Оболонка: `src/App.tsx`, `src/app.css`, `src/lib/i18n.ts`. Ресурси: `docs/libraries.md` та `docs/icons.md`.
+- Перед PR перевір обидві мови, чотири бренди, обидві теми, клавіатуру й відповідність макету. Онови `CHANGELOG.md`.
 
 Спершу прочитай `RULES.md` у корені репозиторію. Деталі конкретного компонента лежать у `docs/components/<name>.md`. Завантажуй тільки потрібні файли.
 
