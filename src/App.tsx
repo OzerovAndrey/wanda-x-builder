@@ -23,11 +23,11 @@ const basics = [
 ];
 
 const PALETTES = [
-  { id: 'indigo', name: '1 · Indigo (now)' },
-  { id: 'graphite', name: '2 · Graphite' },
-  { id: 'ocean', name: '3 · Ocean' },
-  { id: 'sage', name: '4 · Sage' },
-  { id: 'sand', name: '5 · Sand' },
+  { id: 'indigo', name: 'Indigo' },
+  { id: 'graphite', name: 'Graphite' },
+  { id: 'ocean', name: 'Ocean' },
+  { id: 'sage', name: 'Sage' },
+  { id: 'sand', name: 'Sand' },
 ];
 
 const store = {
