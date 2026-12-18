@@ -3,7 +3,7 @@ name: Sync asset libraries from Figma
 # Actions → Sync asset libraries from Figma → Run workflow.
 # Only Static — Icons is stored in the repo (components use it). Other libraries are connected live from Figma in the Builder.
 # Needs repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
-# The result is pushed to branch libraries/sync; open a PR from it (or ask Claude to).
+# The result is pushed to branch libraries/sync; open a PR from it.
 on:
   workflow_dispatch:
     inputs:

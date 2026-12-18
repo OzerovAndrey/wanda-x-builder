@@ -66,7 +66,7 @@ _Дата: 2026-12-17 · Джерело: локальний клон `ys/design/
 
 ## 3. Проблеми в самому GitLab-репо (тільки для інформації дизайнерам, ми їх не правимо)
 - Невідстежуваний файл `tokens/default/component-1.json` (не в `tokenSetOrder`, не в git): старий експорт, де `table.position.*` замість `table.bullet.*` (коміт `cf43fea` «restore table.bullet tokens» якраз це повернув). Якщо його випадково закомітити, буде дубль.
-- `.claude/CLAUDE.md` і `.claude/docs/tokens-format.md` у GitLab застаріли: описують лише MB/XON і файли `{core,override}.json`, а зараз 4 бренди і `{core,map,custom}.json`.
+- Попередні інструкції та опис формату токенів у GitLab застаріли: описують лише MB/XON і файли `{core,override}.json`, а зараз 4 бренди і `{core,map,custom}.json`.
 - Друкарські/дубльовані групи: `achievements` і `achivments`, `notification` і `notifications`, `chip` і `chips`.
 - Багато deprecated, які ще не видалені: ~210 на бренд, 290 у Theme.
 

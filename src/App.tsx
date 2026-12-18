@@ -1,4 +1,4 @@
-import { DividerPage } from './pages/DividerPage';
+import { playgroundRoutes, pending } from './lib/playgrounds';
 import { Components } from './pages/Components';
 import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
@@ -7,7 +7,6 @@ import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
-import { ButtonPage } from './pages/ButtonPage';
 import { Images } from './pages/Images';
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 
@@ -22,7 +21,13 @@ const NAV = [
       { id: 'images', label: () => t('Images', 'Зображення'), el: Images },
     ],
   },
-  { group: 'components', items: [{ id: 'components', label: () => t('All components', 'Усі компоненти'), el: Components }, { id: 'button', label: () => 'Button', el: ButtonPage }, { id: 'divider', label: () => 'Divider', el: DividerPage }] },
+  {
+    group: 'components',
+    items: [
+      { id: 'components', label: () => t('All components', 'Усі компоненти'), el: Components },
+      ...playgroundRoutes,
+    ],
+  },
 ];
 const ALL = NAV.flatMap((g) => g.items);
 
@@ -80,10 +85,12 @@ export function App() {
             ))}
           </nav>
         ))}
-        <div className="shell__soon">
-          {t('Next: Input, Badge, Chip…', 'Далі: Input, Badge, Chip…')} <br />
-          {t('40 components in the queue.', '40 компонентів чекають своєї черги.')}
-        </div>
+        {pending.length > 0 && (
+          <div className="shell__soon">
+            {t('Next', 'Далі')} · {pending.slice(0, 3).map(x => x.name).join(', ')}<br />
+            {t('In queue', 'У черзі')} · {pending.length}
+          </div>
+        )}
         <LibraryPanel />
       </aside>
       <div className="shell__main">

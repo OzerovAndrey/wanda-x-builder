@@ -8,12 +8,13 @@
 >
 > Тестовий сайт: https://ozerovandrey.github.io/wanda-x-builder/
 >
-> Перший прототип: Foundations (кольори, типографіка, радіуси/тіні) і компонент **Button**.
+> Відкрити [каталог компонентів](https://ozerovandrey.github.io/wanda-x-builder/#components). За замовчуванням відкривається Button. Конструктор сторінок заплановано на наступний етап.
 
 ## Запуск локально
 
 ```bash
-npm install
+npm ci           # Node.js 22, версії з package-lock.json
+npm run catalog  # оновити лише довідник після змін Markdown
 npm run dev      # генерує токени і запускає Vite
 npm run build    # збірка в dist/
 ```
@@ -38,10 +39,11 @@ Wanda-X Builder складається з трьох шарів:
 | [docs/02-gitlab-tokens-reconciliation.md](docs/02-gitlab-tokens-reconciliation.md) | Звірка токенів Figma ↔ GitLab |
 | [docs/components/](docs/components/README.md) | Опис кожного компонента |
 | [docs/decisions/](docs/decisions/) | Журнал архітектурних рішень (ADR) |
-| [.claude/skills/wanda-x/SKILL.md](.claude/skills/wanda-x/SKILL.md) | Скіл для Claude: як працювати з ДС |
+| [AGENTS.md](AGENTS.md) | Карта коду й порядок роботи з компонентами |
+| [docs/ui-guidelines.md](docs/ui-guidelines.md) | Правила інтерфейсу Builder |
 | [CHANGELOG.md](CHANGELOG.md) | Хронологія змін |
 
-Документи в `docs/` нумеруються послідовно (`NN-тема.md`). Їх варто читати по порядку.
+Після деплою GitHub Pages може показувати попередню збірку до 10 хвилин. Для перевірки відкрийте `?v=<короткий SHA>#components` після завершення публікації Pages.
 
 ## Джерела
 
