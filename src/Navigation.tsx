@@ -77,7 +77,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
           setClosed((old) =>
             old.filter((group) => !groups.find((g) => g.en === group)?.items.some((i) => i.id === id)),
           );
-          window.scrollTo(0, 0);
+          document.querySelector('.shell__main')?.scrollTo(0, 0);
         }
       }}
     >

@@ -23,7 +23,7 @@ export function DocPage({ title, intro, sections }: { title: string; intro?: Rea
         const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (vis[0]) setActive(vis[0].target.id.replace('sec-', ''));
       },
-      { rootMargin: '-80px 0px -60% 0px' },
+      { root: document.querySelector('.shell__main'), rootMargin: '-80px 0px -60% 0px' },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

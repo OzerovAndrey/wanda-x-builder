@@ -232,7 +232,7 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
                 key={choice.id}
                 onClick={() => {
                   apply(choice, i);
-                  window.scrollTo(0, 0);
+                  document.querySelector('.shell__main')?.scrollTo(0, 0);
                 }}
               >
                 <Canvas className="fig-small">

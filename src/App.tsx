@@ -61,7 +61,7 @@ export function App() {
 
   const Current = basics.find(x => x.id === page)?.el ?? playgrounds.get(page);
   const entry = index.find(x => x.id === page);
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  useEffect(() => { document.querySelector('.shell__main')?.scrollTo(0, 0); }, [page]);
   return (
     <div className="shell">
       <Navigation page={page} basics={basics}/>

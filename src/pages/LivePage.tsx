@@ -192,7 +192,7 @@ export function LivePage({ entry }: { entry: Entry }) {
           document
             .querySelector<HTMLElement>('.play__controls select, .play__controls input')
             ?.focus({ preventScroll: true });
-          window.scrollTo({
+          document.querySelector('.shell__main')?.scrollTo({
             top: 0,
             behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
           });
