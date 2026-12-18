@@ -81,8 +81,6 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__logo { display: flex; align-items: center; gap: 10px; color: var(--ui-ink); font-weight: 700; font-size: 17px; text-decoration: none; margin: 0 0 36px; }
 .shell__logo img { flex: none; }
 .shell__logo span { color: var(--ui-primary); font-weight: 700; }
-.shell__nav nav + nav { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ui-line); }
-.shell__group { font-size: 12px; font-weight: 600; color: var(--ui-ink-3); margin: 18px 10px 6px; }
 .shell__nav a:not(.shell__logo) { display: block; color: var(--ui-ink-2); text-decoration: none; padding: 9px 12px; border-radius: 999px; font-weight: 500; transition: background 0.15s, color 0.15s; }
 .shell__nav a:not(.shell__logo):hover { background: var(--ui-field); color: var(--ui-ink); }
 .shell__nav a.is-active { background: var(--ui-primary-soft); color: var(--ui-strong); font-weight: 700; }
@@ -118,7 +116,6 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .lib-token { justify-self: start; border: 0; background: none; padding: 2px 0; font: inherit; font-size: 12px; color: var(--ui-ink-3); cursor: pointer; }
 .lib-token:hover { color: var(--ui-primary); }
 .live-img--wait { display: inline-block; border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); }
-.shell__soon { margin: 16px 0 0; padding: 16px; font-size: 14px; color: var(--ui-ink-2); background: var(--ui-mint); border-radius: var(--ui-radius); }
 .shell__main { min-width: 0; }
 .shell__bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 16px 16px 48px; background: var(--ui-bar); backdrop-filter: blur(12px); }
 .shell__content { padding: 0 16px 80px 48px; min-width: 0; }
@@ -334,7 +331,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .catalog-grid strong { font-size:16px; }
 .catalog-grid span { color:var(--ui-ink-2); }
 .catalog-grid b { margin-top:auto; padding-top:8px; color:var(--ui-strong); }
-.catalog-grid a b { background:var(--ui-mint); padding:4px 10px; border-radius:var(--ui-radius-sm); color:var(--ui-ink); }
+.catalog-grid a.live b { background:var(--ui-mint); padding:4px 10px; border-radius:var(--ui-radius-sm); color:var(--ui-ink); }
 .catalog-dialog { margin:12px 12px 12px auto; width:min(900px,calc(100% - 24px)); height:calc(100% - 24px); max-height:none; max-width:none; border:none; padding:0; background:var(--ui-bg); color:var(--ui-ink); border-radius:var(--ui-radius); }
 .catalog-dialog[open] { display:flex; flex-direction:column; }
 .catalog-dialog::backdrop { background:rgb(31 36 51 / 20%); backdrop-filter:blur(2px); }
@@ -349,3 +346,30 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 }
 .catalog-dialog .canvas { padding: 16px; }
 .catalog-dialog .canvas > div:first-child p { margin-top: 0; }
+
+.shell__group {
+  color: var(--ui-ink-2); font-size: 14px; font-weight: 500;
+  margin: 24px 12px 8px; padding-bottom: 12px; border-bottom: 1px solid var(--ui-line);
+}
+.shell__nav nav a:not(.shell__logo) {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 40px; margin-bottom: 3px; border-radius: var(--ui-radius-sm);
+  color: var(--ui-ink); font-weight: 400;
+}
+.shell__nav nav a.is-active:not(.shell__logo) { color: var(--ui-strong); font-weight: 700; background: var(--ui-primary-soft); }
+.nav-live { border-radius: 6px; padding: 2px 7px; background: var(--ui-mint); color: var(--ui-ink); font-size: 12px; }
+.nav-toggle.tool-btn { display: none; }
+.figma-source { color: var(--ui-strong); }
+.doc__main { min-width: 0; }
+.doc__toc { max-height: calc(100vh - 110px); overflow-y: auto; }
+@media (max-width:900px) {
+  .shell__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .shell__logo { margin: 0; }
+  .nav-toggle.tool-btn { display: flex; width: auto; gap: 6px; padding: 0 10px; }
+  #navigation { display: none; }
+  #navigation.is-open { display: block; width: 100%; max-height: 62vh; overflow-y: auto; margin-top: 16px; }
+}
+.catalog-table select, .catalog-table input:not([type="checkbox"]) {
+  width: 148px; padding: 10px 12px; border: 0; border-radius: var(--ui-radius-sm);
+  background: var(--ui-field); color: var(--ui-ink); font: inherit;
+}
