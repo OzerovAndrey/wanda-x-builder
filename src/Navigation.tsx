@@ -5,7 +5,7 @@ import { t } from './lib/i18n';
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 import './navigation.css';
 
-type Panel = 'search' | 'foundations' | 'components' | 'libraries';
+type Panel = 'foundations' | 'components' | 'libraries';
 type Item = { id: string; label: () => string };
 
 export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
@@ -21,12 +21,9 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     }
   });
   const [closed, setClosed] = useState<string[]>([]);
-  const [query, search] = useState('');
-  const input = useRef<HTMLInputElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const panels: [Panel, string, string][] = [
-    ['search', 'search', t('Search', 'Пошук')],
     ['foundations', 'diamond', t('Foundations', 'Основи')],
     ['components', 'plus-filled', t('Components', 'Компоненти')],
     ['libraries', 'bookmark', t('Libraries', 'Бібліотеки')],
@@ -46,7 +43,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     if (current) setClosed((old) => old.filter((x) => x !== current.en));
   }, [page, route]);
   useEffect(() => {
-    if (panel === 'search' && !collapsed) input.current?.focus();
     const id = requestAnimationFrame(() => {
       const list = body.current;
       if (!list) return;
@@ -67,7 +63,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     }
     setPanel(key);
     toggle(false);
-    if (key === 'search') search('');
   };
   const link = (id: string, label: string) => (
     <a
@@ -89,15 +84,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
       {label}
     </a>
   );
-  const term = query.trim().toLowerCase();
-  const hits = (s: string) => s.toLowerCase().includes(term);
-  const base = foundations.filter((i) => panel !== 'search' || hits(i.label() + ' ' + i.id));
-  const sections = groups
-    .map((g) => ({
-      ...g,
-      items: g.items.filter((i) => panel !== 'search' || hits(i.name + ' ' + i.id + ' ' + i.summary)),
-    }))
-    .filter((g) => g.items.length);
   const title = panels.find((x) => x[0] === panel)![2];
   const foldLabel = collapsed ? t('Expand sidebar', 'Розгорнути меню') : t('Collapse sidebar', 'Згорнути меню');
   return (
@@ -177,43 +163,28 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
             Wanda-X <span>Builder</span>
           </a>
           <nav aria-label={title}>
-            {panel === 'search' && (
-              <input
-                ref={input}
-                className="nav-search"
-                type="search"
-                aria-label={title}
-                placeholder={t('Find a page…', 'Знайти сторінку…')}
-                value={query}
-                onChange={(e) => search(e.target.value)}
-              />
-            )}
             {panel === 'components' && link('components', basics[0].label())}
-            {(panel === 'foundations' || panel === 'search') && base.length > 0 && (
+            {panel === 'foundations' && (
               <section>
-                <h2 className="shell__group">{panels[1][2]}</h2>
-                {base.map((i) => link(i.id, i.label()))}
+                <h2 className="shell__group">{title}</h2>
+                {foundations.map((i) => link(i.id, i.label()))}
               </section>
             )}
-            {(panel === 'components' || panel === 'search') &&
-              sections.map(({ en, uk, items }) => {
-                const show = panel === 'search' || !closed.includes(en);
+            {panel === 'components' &&
+              groups.map(({ en, uk, items }) => {
+                const show = !closed.includes(en);
                 const name = t(en, uk);
                 return (
                   <section key={en}>
                     <h2 className="shell__group">
-                      {panel === 'search' ? (
-                        name
-                      ) : (
-                        <button
-                          aria-expanded={show}
-                          aria-controls={'nav-' + en}
-                          onClick={() => setClosed((old) => (show ? [...old, en] : old.filter((x) => x !== en)))}
-                        >
-                          {name}
-                          <Icon name={show ? 'chevron-up' : 'chevron-down'} size={15} />
-                        </button>
-                      )}
+                      <button
+                        aria-expanded={show}
+                        aria-controls={'nav-' + en}
+                        onClick={() => setClosed((old) => (show ? [...old, en] : old.filter((x) => x !== en)))}
+                      >
+                        {name}
+                        <Icon name={show ? 'chevron-up' : 'chevron-down'} size={15} />
+                      </button>
                     </h2>
                     <div id={'nav-' + en} hidden={!show}>
                       {items.map((i) => link(i.id, i.name))}
@@ -221,9 +192,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
                   </section>
                 );
               })}
-            {panel === 'search' && !base.length && !sections.length && (
-              <p role="status">{t('No matching pages', 'Сторінок не знайдено')}</p>
-            )}
           </nav>
           <div hidden={panel !== 'libraries'}>
             <LibraryPanel />
