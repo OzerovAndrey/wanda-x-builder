@@ -8,10 +8,10 @@ import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
-import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
+import { Navigation } from './Navigation';
 
 import { LivePage } from './pages/LivePage';
-import { groups } from './lib/groups';
+
 
 const basics = [
   { id: 'components', label: () => t('Components Overview', 'Огляд компонентів'), el: Components },
@@ -61,61 +61,10 @@ export function App() {
 
   const Current = basics.find(x => x.id === page)?.el ?? playgrounds.get(page);
   const entry = index.find(x => x.id === page);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    const active = document.querySelector<HTMLElement>('.shell__nav [aria-current]');
-    const panel = document.querySelector<HTMLElement>('.shell__nav');
-    if (!active || !panel || window.innerWidth <= 900) return;
-    const reveal = () => {
-      const y = active.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-      if (y < 0 || y + active.offsetHeight > panel.clientHeight) {
-        panel.scrollTop += y - panel.clientHeight / 3;
-      }
-    };
-    reveal();
-    let frame = 0;
-    const onLoad = () => { frame = requestAnimationFrame(reveal); };
-    if (document.readyState === 'complete') onLoad();
-    else window.addEventListener('load', onLoad, { once: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('load', onLoad);
-    };
-  }, [page]);
-  const link = (id: string, label: string) => (
-    <a key={id} href={'#'+id} aria-current={page === id ? 'page' : undefined}
-      className={page === id ? 'is-active' : ''} onClick={() => setOpen(false)}>
-      {label}
-
-    </a>
-  );
-
+  useEffect(() => { window.scrollTo(0, 0); }, [page]);
   return (
     <div className="shell">
-      <aside className="shell__nav">
-        <a className="shell__logo" href="#components">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={30} height={30} />
-          Wanda-X <span>Builder</span>
-        </a>
-        <button className="nav-toggle tool-btn" aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}>
-          {open ? '✕' : '☰'} {t('Menu','Меню')}
-        </button>
-        <div id="navigation" className={open ? 'is-open' : ''}>
-          <nav aria-label={t('Components','Компоненти')}>
-            {link('components', basics[0].label())}
-            <section>
-              <h2 className="shell__group">{t('FOUNDATIONS', 'ОСНОВИ')}</h2>
-              {basics.slice(1).map(item => link(item.id, item.label()))}
-            </section>
-            {groups.map(({en, uk, items}) => <section key={en}>
-              <h2 className="shell__group">{t(en, uk)}</h2>
-              {items.map(item => link(item.id, item.name))}
-            </section>)}
-          </nav>
-          <LibraryPanel />
-        </div>
-      </aside>
+      <Navigation page={page} basics={basics}/>
       <div className="shell__main">
         <header className="shell__bar">
           <div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>

@@ -351,16 +351,11 @@ h3 { font-size: 14px; font-weight: 700; margin: 14px 0 10px; color: var(--ui-ink
 }
 .shell__nav nav a.is-active:not(.shell__logo) { color: var(--ui-strong); font-weight: 700; background: var(--ui-primary-soft); }
 .nav-live { border-radius: 6px; padding: 2px 7px; background: var(--ui-mint); color: var(--ui-ink); font-size: 12px; }
-.nav-toggle.tool-btn { display: none; }
 .figma-source { color: var(--ui-strong); }
 .doc__main { min-width: 0; }
 .doc__toc { max-height: calc(100vh - 110px); overflow-y: auto; }
 @media (max-width:900px) {
-  .shell__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .shell__logo { margin: 0; }
-  .nav-toggle.tool-btn { display: flex; width: auto; gap: 6px; padding: 0 10px; }
-  #navigation { display: none; }
-  #navigation.is-open { display: block; width: 100%; max-height: 62vh; overflow-y: auto; margin-top: 16px; }
 }
 .catalog-table select, .catalog-table input:not([type="checkbox"]) {
   width: 148px; padding: 10px 12px; border: 0; border-radius: var(--ui-radius-sm);
