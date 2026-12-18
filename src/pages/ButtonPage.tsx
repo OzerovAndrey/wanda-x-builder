@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from '../components/Button/Button';
 import { IconPicker } from '../components/IconPicker/IconPicker';
 import { Icon } from '../icons';
-import { BRANDS, tokensOf } from '../lib/tokens';
+import { tokensOf } from '../lib/tokens';
 import { Canvas, Section, TokenTable } from './parts';
 import { t } from '../lib/i18n';
 
@@ -293,29 +293,6 @@ export function ButtonPage() {
             </tbody>
           </table>
         </Canvas>
-      </Section>
-      <Section
-        title={t('All brands side by side', 'Усі бренди поруч')}
-        hint={t('Same code, different tokens.', 'Той самий код, різні токени.')}
-      >
-        <div className="brands">
-          {BRANDS.map((b) =>
-            (['default', 'inverse'] as const).map((t) => (
-              <Canvas key={b.id + t} className="canvas--pad brand-card" data-brand={b.id} data-theme={t}>
-                <div className="brand-card__title">
-                  {b.code} · {b.name} · <span>{t}</span>
-                </div>
-                <div className="row">
-                  {VARIANTS.map((v) => (
-                    <Button key={v.id} variant={v.id} size="sm">
-                      {cap(v.id)}
-                    </Button>
-                  ))}
-                </div>
-              </Canvas>
-            )),
-          )}
-        </div>
       </Section>
       <Section title={t('Properties (Figma → code)', 'Властивості (Figma → код)')}>
         <table className="ttable">

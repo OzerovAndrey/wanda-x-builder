@@ -20,7 +20,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
       return false;
     }
   });
-  const [closed, setClosed] = useState<string[]>([]);
+  const [closed, setClosed] = useState<string[]>(['MOLECULES', 'ORGANISMS']);
   const menu = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const panels: [Panel, string, string][] = [
@@ -39,15 +39,13 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
   useEffect(() => {
     setPanel(route);
     setMobile(false);
-    const current = groups.find((g) => g.items.some((i) => i.id === page));
-    if (current) setClosed((old) => old.filter((x) => x !== current.en));
   }, [page, route]);
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       const list = body.current;
       if (!list) return;
       const active = list.querySelector<HTMLElement>('[aria-current]');
-      if (!active) {
+      if (!active || active.closest('[hidden]')) {
         list.scrollTop = 0;
         return;
       }
@@ -74,9 +72,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
         setMobile(false);
         if (page === id) {
           setPanel(route);
-          setClosed((old) =>
-            old.filter((group) => !groups.find((g) => g.en === group)?.items.some((i) => i.id === id)),
-          );
           document.querySelector('.shell__main')?.scrollTo(0, 0);
         }
       }}

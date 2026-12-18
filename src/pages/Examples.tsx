@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { t } from '../lib/i18n';
-import { BRANDS, type TokenInfo } from '../lib/tokens';
+import { type TokenInfo } from '../lib/tokens';
 import { Canvas, TokenTable } from './parts';
 import { Live } from '../components/Live/Live';
 import { initial, choices, setsFor, type Entry, type SetInfo, type Values } from '../components/Live/model';
@@ -41,15 +41,7 @@ export function Examples({ children }: { children: ReactNode }) {
   );
 }
 
-export function ReferenceInfo({
-  set,
-  tokens,
-  children,
-}: {
-  set: SetInfo;
-  tokens: TokenInfo[];
-  children: ReactNode;
-}) {
+export function ReferenceInfo({ set, tokens }: { set: SetInfo; tokens: TokenInfo[] }) {
   const [expanded, toggle] = useState(false);
   return (
     <>
@@ -92,22 +84,6 @@ export function ReferenceInfo({
             {set.title} · Figma ↗
           </a>
         )}
-      </section>
-      <section className="demo-section">
-        <h2>{t('Brand comparison', 'Порівняння брендів')}</h2>
-        <div className="demo-brands">
-          {BRANDS.map((b) => (
-            <article key={b.id}>
-              <h3>{b.name}</h3>
-              {['default', 'inverse'].map((th) => (
-                <Canvas key={th} data-brand={b.id} data-theme={th} className="compare-preview">
-                  <small>{th === 'default' ? 'Default' : 'Inverse'}</small>
-                  {children}
-                </Canvas>
-              ))}
-            </article>
-          ))}
-        </div>
       </section>
       {tokens.length > 0 && (
         <details className="demo-tokens" onToggle={(e) => toggle(e.currentTarget.open)}>
