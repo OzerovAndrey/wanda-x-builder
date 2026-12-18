@@ -57,6 +57,7 @@ html[data-ui='dark'] {
 html, body { margin: 0; }
 /* Library icon default size; containers (Button, cards) override it. */
 .wx-icon { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: middle; }
+.wx-icon--raster { object-fit: contain; }
 body {
   font: 14px/1.6 Inter, system-ui, sans-serif;
   color: var(--ui-ink);
@@ -87,7 +88,20 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .shell__nav a.is-active { background: var(--ui-primary-soft); color: var(--ui-strong); font-weight: 700; }
 .shell__lib { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ui-line); font-size: 14px; color: var(--ui-ink-2); }
 .shell__lib select { appearance: none; -webkit-appearance: none; width: 100%; font: inherit; font-size: 14px; color: var(--ui-ink); padding: 8px 40px 8px 12px; border: 1px solid transparent; border-radius: var(--ui-radius-sm); cursor: pointer; background: var(--ui-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b6f85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 16px center / 12px; }
+.shell__lib > label { color: var(--ui-ink-2); }
+.shell__lib select:disabled { cursor: default; opacity: 0.6; }
 .shell__lib select:focus { outline: none; border-color: #c9c6ff; box-shadow: 0 0 0 4px var(--ui-primary-soft); }
+.lib-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.lib-list li { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: var(--ui-radius-sm); }
+.lib-list li:hover { background: var(--ui-field); }
+.lib-list__check { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--ui-mint); color: #1f8a5b; font-size: 14px; }
+.lib-list__text { display: grid; min-width: 0; flex: 1; line-height: 1.3; }
+.lib-list__name { color: var(--ui-ink); font-weight: 600; }
+.lib-list__meta { font-size: 12px; color: var(--ui-ink-3); }
+.lib-list__remove { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--ui-ink-3); font-size: 16px; cursor: pointer; opacity: 0; transition: opacity 0.15s, background 0.15s; }
+.lib-list li:hover .lib-list__remove, .lib-list__remove:focus-visible { opacity: 1; }
+.lib-list__remove:hover { background: var(--ui-surface); color: var(--ui-ink); }
+.lib-list__remove:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 0; }
 .shell__soon { margin: 16px 0 0; padding: 16px; font-size: 14px; color: var(--ui-ink-2); background: var(--ui-mint); border-radius: var(--ui-radius); }
 .shell__main { min-width: 0; }
 .shell__bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 16px 16px 48px; background: var(--ui-bar); backdrop-filter: blur(12px); }
@@ -286,3 +300,10 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 .pal__band:only-child { border-radius: 12px; }
 .space-row__label { flex: 0 0 220px; }
 .space-row__bar { flex: none; }
+.icon-card .wx-icon--raster.icon-card__glyph { width: 32px; height: 32px; margin: -4px 0; }
+.images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 4px; padding: 12px; }
+.image-card__frame { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; }
+.image-card__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.image-card__size { font-size: 12px; color: var(--wx-ink); opacity: 0.7; margin-top: -6px; }
+.doc .icon-card__name, .doc .icon-card.is-copied .icon-card__name { color: var(--ui-ink); }
+.doc .image-card__size { color: var(--ui-ink-3); opacity: 1; }

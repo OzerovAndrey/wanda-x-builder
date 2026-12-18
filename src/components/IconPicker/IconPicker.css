@@ -22,3 +22,4 @@
 .ipk__opt--none { width: 100%; font-size: 13px; color: var(--ui-ink-2); margin-top: 6px; }
 .ipk__empty { padding: 20px; text-align: center; color: var(--ui-ink-3); font-size: 13px; }
 .play__controls .ipk { grid-column: 1 / -1; }
+.ipk__opt .wx-icon--raster { width: 24px; height: 24px; }
