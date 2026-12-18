@@ -6,8 +6,8 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "icons:sync": "node scripts/sync-icons.mjs",
-    "dev": "npm run tokens && vite",
-    "build": "npm run tokens && tsc --noEmit && vite build",
+    "dev": "npm run tokens && node scripts/component-index.mjs && vite",
+    "build": "npm run tokens && node scripts/component-index.mjs && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
