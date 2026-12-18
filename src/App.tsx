@@ -1,5 +1,5 @@
 import { playgrounds, index } from './lib/playgrounds';
-import { Components, Reference } from './pages/Components';
+import { Components } from './pages/Components';
 import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
 import { setLang, t, type Lang } from './lib/i18n';
@@ -9,6 +9,7 @@ import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 
+import { LivePage } from './pages/LivePage';
 import { groups } from './lib/groups';
 
 const basics = [
@@ -85,7 +86,7 @@ export function App() {
     <a key={id} href={'#'+id} aria-current={page === id ? 'page' : undefined}
       className={page === id ? 'is-active' : ''} onClick={() => setOpen(false)}>
       {label}
-      {playgrounds.has(id) && <span className="nav-live">{t('Live','Демо')}</span>}
+
     </a>
   );
 
@@ -102,11 +103,15 @@ export function App() {
         <div id="navigation" className={open ? 'is-open' : ''}>
           <nav aria-label={t('Components','Компоненти')}>
             {link('components', basics[0].label())}
-            {groups.map(({en, uk, items}, i) => <section key={en}>
+            {groups.map(({en, uk, items}) => <section key={en}>
               <h2 className="shell__group">{t(en, uk)}</h2>
               {items.map(item => link(item.id, item.name))}
-              {i === 0 && basics.slice(1).map(item => link(item.id, item.label()))}
+
             </section>)}
+            <section>
+              <h2 className="shell__group">{t('FOUNDATIONS', 'ОСНОВИ')}</h2>
+              {basics.slice(1).map(item => link(item.id, item.label()))}
+            </section>
           </nav>
           <LibraryPanel />
         </div>
@@ -152,7 +157,7 @@ export function App() {
           </div>
         </header>
         <main className="shell__content" key={entry && !Current ? page : `${brand}-${theme}-${lang}`}>
-          {Current ? <Current /> : entry ? <Reference key={entry.id} entry={entry}/> : <Components />}
+          {Current ? <Current /> : entry ? <LivePage key={entry.id} entry={entry}/> : <Components />}
         </main>
       </div>
     </div>

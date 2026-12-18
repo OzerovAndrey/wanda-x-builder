@@ -6,7 +6,7 @@ import { DocPage } from './DocPage';
 
 import { groups } from '../lib/groups';
 
-const hints: Record<string,string> = {
+export const hints: Record<string,string> = {
   button:'Trigger an action', link:'Open a destination', dropdown:'Show a menu next to a control',
   input:'Enter a single line or longer text', checkbox:'Select one or more options', radio:'Choose one option',
   switch:'Turn a setting on or off', chip:'Filter or remove a selection', segmented:'Switch between related views',
@@ -23,7 +23,7 @@ const hints: Record<string,string> = {
   account:'Open the account panel', 'balance-details':'Break down available funds', 'quick-pay':'Deposit with a saved card',
 };
 
-type Entry = typeof groups[number]['items'][number];
+
 
 let lastQuery = '';
 
@@ -39,7 +39,7 @@ export function Components() {
       children: <div className="catalog-grid">{items.map(x =>
         <article key={x.id}>
           <a href={'#'+x.id} title={t(hints[x.id],x.summary)}>{x.name}</a>
-          <div className="thumbnail" inert aria-hidden="true"><Thumbnail id={x.id}/></div>
+          <div className="thumbnail" inert aria-hidden="true"><Thumbnail entry={x}/></div>
         </article>
       )}</div>,
     };
@@ -53,52 +53,5 @@ export function Components() {
       </span>
       {!sections.length && t('No matches. Try another word.', 'Збігів немає. Спробуйте інше слово.')}
     </>} sections={sections}/>
-  </>;
-}
-
-export function Reference({entry}: {entry: Entry}) {
-  const group = groups.find(g => g.items.includes(entry))!;
-  return <>
-    <a href="#components" className="crumbs">{t('Components','Компоненти')} · {t(group.en,group.uk)}</a>
-    <DocPage title={entry.name} intro={t(hints[entry.id],entry.summary)}
-      sections={entry.sets.length ? entry.sets.map((set,i) => ({
-        id: entry.id+'-'+i,
-        title: set.title === entry.name ? t('Properties','Властивості') : set.title,
-        children: <>
-          <PropertyTable rows={set.rows}/>
-          {set.node && <a className="figma-source" href={'https://www.figma.com/design/3MbdWPLOGBjBj92Y3EnPYN/WandaX?node-id='+set.node.replace(':','-')} target="_blank" rel="noreferrer">{t('Open in Figma','Відкрити у Figma')} ↗</a>}
-        </>,
-      })) : [{
-        id:'properties', title:t('Properties','Властивості'),
-        children:<p>{t('Single variant without configurable properties.', 'Один варіант без додаткових властивостей.')}</p>,
-      }]}/>
-  </>;
-}
-
-function PropertyTable({rows}: {rows: string[][]}) {
-  const [values, setValues] = useState<Record<number, string>>({});
-  const changed = rows.some((row,i) => (values[i] ?? row[3]) !== row[3]);
-  return <>
-    <div className="catalog-table"><table className="ttable">
-      <thead><tr>{[t('Property','Властивість'),t('Values','Значення'),t('Default','Типово'),t('Selection','Вибір')].map(h => <th key={h}>{h}</th>)}</tr></thead>
-      <tbody>{rows.map(([name,type,options,initial],i) => {
-        const value = values[i] ?? initial;
-        const update = (next: string) => setValues(old => ({...old, [i]:next}));
-        const choices = options.split(' · ');
-        return <tr key={i}>
-          <td><strong>{name}</strong><br/>{type}</td><td>{options || '—'}</td><td>{initial || '—'}</td>
-          <td>{type === 'boolean' ?
-            <label className="tgl"><input aria-label={name} type="checkbox" role="switch" checked={value.toLowerCase()==='true'} onChange={e=>update(String(e.target.checked))}/></label>
-            : type === 'variant' && choices.length > 1 ?
-              <select aria-label={name} value={value} onChange={e=>update(e.target.value)}>
-                {!choices.includes(initial) && <option value={initial}>{initial || '—'}</option>}
-                {choices.map((choice,j)=><option key={j}>{choice}</option>)}
-              </select>
-            : type === 'text' ? <input aria-label={name} value={value} onChange={e=>update(e.target.value)}/>
-            : initial || '—'}</td>
-        </tr>;
-      })}</tbody>
-    </table></div>
-    {changed && <button className="info-btn" onClick={()=>setValues({})}>{t('Reset selection','Скинути вибір')}</button>}
   </>;
 }

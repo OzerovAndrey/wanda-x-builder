@@ -20,8 +20,6 @@ StyleDictionary.registerTransform({
 
 const BRANDS = ['mb', 'sc', 'bb', 'xon'];
 const THEMES = ['default', 'inverse'];
-// For now the Builder only ships Foundations + these components.
-const COMPONENTS = ['btn', 'layout', 'badge', 'divider'];
 
 const isDeprecated = (t) => Boolean(t.$deprecated ?? t.original?.$deprecated);
 
@@ -30,7 +28,6 @@ const keep = (t) => {
   if (t.filePath.endsWith('/core.json')) return false; // source-only seeds
   const root = t.path[0];
   if (['core', 'override'].includes(root)) return false; // whole groups deprecated
-  if (t.filePath.endsWith('/component.json') && !COMPONENTS.includes(root)) return false;
   return true;
 };
 
