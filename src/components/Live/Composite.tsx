@@ -108,7 +108,6 @@ export function Composite({ id, part, values: v, change }: Props) {
           {flag('Button') && actions}
         </div>
       );
-    case 'image':
     case 'thumb':
       return (
         <button
@@ -123,8 +122,7 @@ export function Composite({ id, part, values: v, change }: Props) {
           {v.State !== 'Placeholder' && art}
           {flag('New') && 'NEW · '}
           {flag('Tournament') && '★ '}
-          {flag('Slot') ? v['↳ Container'] || 'Slot' : title}
-          {part.includes('Multi') && <Icon name="heart" />}
+          {title}
         </button>
       );
     case 'datepicker':

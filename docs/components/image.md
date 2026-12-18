@@ -6,7 +6,7 @@ _Рівень: **Atom** · Figma-сторінка: `Image` · Файл `3MbdWPLO
 
 ## `Image/Single`
 
-Node `77815:182` · варіантів: **4** · базовий розмір 160×160
+Node `77815:182` · варіантів: **4** · Default 160×160, only Shop 235×160
 
 | Властивість | Тип | Значення | За замовч. |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Node `77815:189` · варіантів: **4** · базовий розмір 207
 | Front | boolean | передній об'єкт | true |
 | ↳ Container | slot |  |  |
 
-**Анатомія:** Back · Front
+**Анатомія:** Back 207×88 · Front 88×88, по центру або праворуч. Slot=False показує заповнювач Figma. Slot=True використовує локальні файли для Back і Container. Порожні слоти прозорі.
 
 ## Використання
 
@@ -35,8 +35,8 @@ Node `77815:189` · варіантів: **4** · базовий розмір 207
 ## У коді (пропозиція API)
 
 ```tsx
-<Image src="..." ratio="1:1" />
-<ImageLayered back="..." front="..." position="right" />
+<Image kind="Single" type="Default" slot container={imageSrc} />
+<Image kind="Multi" slot back={backSrc} container={imageSrc} position="Right" front />
 ```
 
 ## Правила

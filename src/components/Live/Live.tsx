@@ -1,3 +1,4 @@
+import { Image, imageProps } from '../Image/Image';
 import { useState, type ReactNode } from 'react';
 import { Icon } from '../../icons';
 import { Button } from '../Button/Button';
@@ -41,6 +42,7 @@ export function Live({ id, part, values: v, change }: Props) {
   );
   function draw(): ReactNode {
     switch (id) {
+      case 'image': return <Image {...imageProps(part,v)}/>;
       case 'switch':
       case 'radio':
       case 'checkbox': {
