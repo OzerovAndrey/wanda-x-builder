@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { t } from '../lib/i18n';
 import { Icon } from '../icons';
-import { rasterUrl } from '../libraries/raster';
+import { LiveImage } from '../libraries/LiveImage';
 import { useLoadedLibraries, type AssetLibrary } from '../libraries';
 import { Canvas } from './parts';
 import { DocPage, type DocSection } from './DocPage';
@@ -38,15 +38,16 @@ export function LibraryPage({ kind }: { kind: AssetLibrary['kind'] }) {
             <Canvas className={isIcons ? 'icons-grid' : 'images-grid'}>
               {c.items.map((i) => (
                 <button key={i.ref} type="button" className={`icon-card ${copied === i.ref ? 'is-copied' : ''}`} onClick={() => copy(i.ref)} title={t('Copy code', 'Скопіювати код')}>
-                  {isIcons ? (
+                  {!l.live ? (
                     <Icon name={i.ref} className="icon-card__glyph" />
+                  ) : isIcons ? (
+                    <LiveImage assetRef={i.ref} quality="thumb" className="icon-card__glyph wx-icon--raster" />
                   ) : (
                     <span className="image-card__frame">
-                      <img src={rasterUrl(i.ref)} alt="" loading="lazy" decoding="async" width={i.w} height={i.h} />
+                      <LiveImage assetRef={i.ref} quality="thumb" />
                     </span>
                   )}
                   <span className="icon-card__name">{copied === i.ref ? t('Copied', 'Скопійовано') : isIcons ? i.slug : i.name}</span>
-                  {!isIcons && <span className="image-card__size">{i.w}×{i.h}</span>}
                 </button>
               ))}
             </Canvas>
@@ -79,7 +80,7 @@ export function LibraryPage({ kind }: { kind: AssetLibrary['kind'] }) {
               {t('Assets that differ per brand follow the brand switch at the top. Click one to copy its code.', 'Асети, що відрізняються між брендами, перемикаються разом із брендом угорі. Натисніть, щоб скопіювати код.')}
             </>
           ) : (
-            t('No library of this kind is loaded. Add one in the sidebar under Asset libraries.', 'Жодну таку бібліотеку не підвантажено. Додайте її в сайдбарі, у блоці «Бібліотеки асетів».')
+            t('No library of this kind is connected. Connect one in the sidebar under Asset libraries.', 'Жодну таку бібліотеку не підключено. Підключіть її в сайдбарі, у блоці «Бібліотеки асетів».')
           )}
           {libs.length > 0 && (
             <span className="icons-search">

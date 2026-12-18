@@ -1,6 +1,6 @@
 import { useEffect, useState, type SVGProps } from 'react';
 import manifest from './manifest.json';
-import { rasterAsset, rasterUrl } from '../libraries/raster';
+import { LiveImage } from '../libraries/LiveImage';
 
 /** Icons from the Figma library "Static — Icons", synced by scripts/sync-icons.mjs. */
 export interface IconMeta {
@@ -75,22 +75,9 @@ export function Icon(props: IconProps) {
   return props.name.includes(':') ? <RasterIcon {...props} /> : <VectorIcon {...props} />;
 }
 
-/** Icons from raster libraries (Dynamic — Icons 2.0): "<library>:<slug>", per-brand image. */
+/** Icons from live Figma libraries ("<fileKey>:<slug>"), rendered per brand through the Figma API. */
 function RasterIcon({ name, brand, size, className, style }: IconProps) {
-  const a = rasterAsset(name);
-  return (
-    <img
-      src={rasterUrl(name, brand)}
-      alt=""
-      width={size ?? a?.w}
-      height={size ?? a?.h}
-      data-icon={name}
-      className={className ? `wx-icon wx-icon--raster ${className}` : 'wx-icon wx-icon--raster'}
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
+  return <LiveImage assetRef={name} brand={brand} quality="full" width={size} height={size} className={className ? `wx-icon wx-icon--raster ${className}` : 'wx-icon wx-icon--raster'} style={style} />;
 }
 
 function VectorIcon({ name, brand, size, className, ...rest }: IconProps) {

@@ -1,6 +1,7 @@
 name: Sync asset libraries from Figma
 
-# Actions → Sync asset libraries from Figma → Run workflow, pick the library.
+# Actions → Sync asset libraries from Figma → Run workflow.
+# Only Static — Icons is stored in the repo (components use it). Other libraries are connected live from Figma in the Builder.
 # Needs repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
 # The result is pushed to branch libraries/sync; open a PR from it (or ask Claude to).
 on:
@@ -9,8 +10,8 @@ on:
       library:
         description: Library to sync
         type: choice
-        options: [all, static-icons, dynamic-icons, images]
-        default: all
+        options: [static-icons]
+        default: static-icons
 
 permissions:
   contents: write
@@ -27,27 +28,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Static — Icons
-        if: inputs.library == 'all' || inputs.library == 'static-icons'
+        if: inputs.library == 'static-icons'
         run: node scripts/sync-icons.mjs
-        env:
-          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-      - name: Dynamic — Icons 2.0
-        if: inputs.library == 'all' || inputs.library == 'dynamic-icons'
-        run: node scripts/sync-raster.mjs dynamic-icons
-        env:
-          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-      - name: Images — Library
-        if: inputs.library == 'all' || inputs.library == 'images'
-        run: node scripts/sync-raster.mjs images
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
       - name: Push to libraries/sync
         run: |
-          du -sh public/assets/* 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B libraries/sync
-          git add -A src/icons src/libraries public/assets
+          git add -A src/icons
           git diff --cached --quiet && { echo "Libraries are up to date"; exit 0; }
           git commit -m "chore(libraries): sync from Figma (${{ inputs.library }})"
           git push -f origin libraries/sync
