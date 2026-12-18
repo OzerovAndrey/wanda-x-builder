@@ -385,8 +385,8 @@ h3 { font-size: 14px; font-weight: 700; margin: 14px 0 10px; color: var(--ui-ink
 }
 .catalog-grid article:is(:hover,:focus-within) { outline: 2px solid var(--ui-primary); }
 .catalog-grid a {
-  display: block; padding: 12px 16px; border-bottom: 1px solid var(--ui-line);
-  color: var(--ui-ink); font-size: 14px; font-weight: 700; text-decoration: none;
+  display: block; padding: 12px 16px; border-bottom: 0.5px solid color-mix(in srgb, gray 11%, transparent);
+  color: var(--ui-ink); font-size: 14px; font-weight: 400; text-decoration: none;
 }
 .catalog-grid a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .thumbnail {
