@@ -35,6 +35,7 @@ Wanda-X Builder складається з трьох шарів:
 | [RULES.md](RULES.md) | Обов'язкові правила: токени, компоненти, лейаути, стиль, доступність, робота з репозиторіями |
 | [docs/00-glossary.md](docs/00-glossary.md) | Терміни |
 | [docs/01-figma-ds-audit.md](docs/01-figma-ds-audit.md) | Аудит Figma-файлу Wanda-X |
+| [docs/02-gitlab-tokens-reconciliation.md](docs/02-gitlab-tokens-reconciliation.md) | Звірка токенів Figma ↔ GitLab |
 | [docs/components/](docs/components/README.md) | Опис кожного компонента |
 | [docs/decisions/](docs/decisions/) | Журнал архітектурних рішень (ADR) |
 | [.claude/skills/wanda-x/SKILL.md](.claude/skills/wanda-x/SKILL.md) | Скіл для Claude: як працювати з ДС |

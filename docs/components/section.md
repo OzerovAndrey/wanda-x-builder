@@ -17,7 +17,7 @@ Node `78117:335001` · варіантів: **2** · базовий розмір 
 
 **Вкладені компоненти:** Heading, Navigator
 
-**Токени (Theme):** `section/gap/*`, `section/paddingV/*`, `layout/paddingH/*`, фон `core/brandPreset/forGradients/primary/start|end`
+**Токени (Theme):** `section/gap/*`, `section/paddingV/*`, `layout/paddingH/*`, фон ~~`core/brandPreset/forGradients/primary/start|end`~~ _(deprecated у GitLab)_ (потрібна заміна з `cstm/*`)
 
 ## Використання
 

@@ -26,8 +26,16 @@ _Дата: 2026-12-17 · Джерело: Figma-файл «WandaX» (`3MbdWPLOGBj
 | **Product** | 429 (365 color, 59 number, 5 string) | **MB, SC, BB, XON**: 4 бренди | Бренд-шар: примітиви (`core/brand60/30/10`, `core/grey`, `core/content`, `core/validation`), шрифти, розміри шрифтів і line-height, радіуси, семантика (`fg`, `bg`, `accent1-3`, `success/warning/danger/info`, у кожної є default та inverse) та `override/*` для окремих компонентів бренду |
 | **Theme** | 1279 (800 color, 478 number) | **Default, Inverse** | Компонентний шар: `btn/*`, `input/*`, `tabs/item/*`, `table/*`, `modal/*`, `spacing`, `layout/paddingH`, `section/gap`… Майже всі (823) значення є аліасами на Product |
 
-Ланцюжок: `Theme: text/default/primary` → `Product: core/content/a90` → своє значення в кожному бренді.
-Отже, **бренд = мод колекції Product**, а **світла/інверсна схема = мод колекції Theme**. У коді це добре лягає на CSS-змінні: `[data-brand="sc"]` × `[data-theme="inverse"]`.
+> **Оновлено після звірки з GitLab (2026-12-17).** Опис Product вище відповідає тому, що видно у Figma, але в джерелі правди (GitLab) архітектура інша. Актуальна картина:
+>
+> - `<brand>/core.json`: 13 «насінних» кольорів на мод (`default.{bg,fg,disabled,accent1-3,success,warning,danger,info,gold,silver,bronze}` + те саме для `inverse`).
+> - `<brand>/map.json`: шкали, згенеровані модифікаторами Tokens Studio (`bg.default.100…`, `accent1.default.200…600`, `…alpha.*`). **Усі `core/*` (brand60/30/10, grey, content, validation, brandPreset, white) — deprecated.**
+> - `<brand>/custom.json`: група `cstm/*`. **Усі `override/*` — deprecated.**
+> - Theme: новий семантичний шар `tt/*` (текст) поряд з `bg/*`, `br/*`, `fg/*`; старі `text/*`, `icon/*`, `background/*`, `fill/*` — deprecated.
+>
+> Актуальний ланцюжок: `tt/primary` → `fg/default/100` → модифікатор від `default.fg` бренду. Детально: [02-gitlab-tokens-reconciliation.md](02-gitlab-tokens-reconciliation.md).
+
+Отже, **бренд = мод колекції Product**, а **Default/Inverse = мод колекції Theme**. Що саме означає Default, залежить від бренду: MB і SC світлі, BB і XON темні (див. RULES §2). У коді це лягає на CSS-змінні: `[data-brand="sc"]` × `[data-theme="inverse"]`.
 
 Стилі: 22 текстові (`heading/3xl…xs`, `text/lg…` з варіантами Strong/Stronger), 33 ефекти (`boxShadow/*` і окремі тіні компонентів), 64 стилі заливки.
 
@@ -71,8 +79,8 @@ _Дата: 2026-12-17 · Джерело: Figma-файл «WandaX» (`3MbdWPLOGBj
 ## 6. Відкриті питання до команди
 
 - ~~Що означають MB, SC, BB, XON?~~ Відповідь: MB = Mr.Bet, SC = SpinCity, BB = Bruce Bet, XON = Xon (див. глосарій). Чи будуть нові бренди — відкрито.
-- Inverse: це світла тема чи інвертовані блоки всередині темної сторінки?
-- Чи використовується Token Studio, чи джерело правди саме Figma Variables?
+- ~~Inverse: світла тема чи інвертовані блоки?~~ Відповідь із GitLab: залежить від бренду (MB/SC: Default = Light, Inverse = Dark; BB/XON: обидва Dark).
+- ~~Token Studio чи Figma Variables?~~ Відповідь: Tokens Studio, джерело правди — GitLab `ys/design/wanda-x`.
 - Іконки (Static / Dynamic 2.0): чи є SVG-експорт, хто його підтримує?
 - Сторінки 💜 (Races, Strip): включати в перший реліз?
 - ~~Хто цільовий користувач конструктора?~~ Відповідь: поки що лише внутрішня команда.

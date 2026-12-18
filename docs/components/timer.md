@@ -19,7 +19,7 @@ Node `77857:445144` · варіантів: **24** · базовий розмір
 | Unit | boolean | підписи d/h/m/s | true |
 | Splitter | boolean | двокрапки | false |
 
-**Токени (Theme):** `timer/gap`, `timer/color/*`, `labelTimer`; label → `tt/secondary`, цифри → `tt/primary`
+**Токени (Theme):** `timer/gap`, ~~`timer/color/*`~~ _(deprecated у GitLab)_, `labelTimer`; label → `tt/secondary`, цифри → `tt/primary`
 
 **Типографіка:** text/md, text/mdStronger
 

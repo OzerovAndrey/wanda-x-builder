@@ -12,7 +12,8 @@ description: Wanda-X multi-brand design system and Wanda-X Builder. Use whenever
 ## Швидка карта
 
 - **Figma**: `3MbdWPLOGBjBj92Y3EnPYN`. Сторінки ATOMS (23), MOLECULES (10), ORGANISMS (9), PAGES (37). ~70 наборів, ~800 варіантів.
-- **Токени**: GitLab `git.slygods.com/ys/design/wanda-x`, ТІЛЬКИ ЧИТАННЯ. Колекції Figma: `Product` (моди-бренди MB/SC/BB/XON) і `Theme` (Default/Inverse, компонентні токени-аліаси).
+- **Токени**: GitLab `git.slygods.com/ys/design/wanda-x` (`origin/main`), ТІЛЬКИ ЧИТАННЯ. Product (бренди MB Mr.Bet / SC SpinCity / BB Bruce Bet / XON Xon): `core` seed → `map` шкали → `cstm`. Theme (Default/Inverse): `alias` (`tt/*`, `bg/*`, `br/*`, `fg/*`) → `component`. Default = Light у MB/SC, Dark у BB/XON.
+- **Deprecated** (`core/*`, `override/*`, `text/*`, `icon/*`, `background/*`, `fill/*`, ≈245 component) не використовувати. Перелік змін: `docs/02-gitlab-tokens-reconciliation.md`.
 - **Breakpoints**: 3xs 320 · 2xs 360 · xs 412 · sm 640 · md 768 · lg 1024 · xl 1096 · 2xl 1288 · 3xl 1920. Sidebar з xl, TabBar нижче.
 - **Збирання сторінки**: `Layout/<bp>` → слот `Main Area` → `Section` (Heading + Layout-слот + Navigator) → блоки (Thumb-каруселі, Cards, Slider, Table).
 
@@ -34,7 +35,9 @@ description: Wanda-X multi-brand design system and Wanda-X Builder. Use whenever
 - Новий компонент: новий файл і рядок у `docs/components/README.md`.
 
 ## Часті помилки
-- Посилатися на `core/*` з компонента замість Theme-токена.
+- Посилатися на `core/*`, `override/*` або інший deprecated-токен замість Theme/`tt/*`.
+- Вважати, що тема за замовчуванням темна (у MB і SC вона світла).
+- Називати стан `active` замість `selected`.
 - Робити Hover або Disabled пропсом.
 - Хардкодити відступи секцій замість `section/*` і `layout/paddingH/*`.
 - Писати в GitLab `wanda-x`. Він тільки для читання.

@@ -22,7 +22,7 @@ Node `46859:45827` · варіантів: **8** · базовий розмір 6
 
 **Вкладені компоненти:** Badge/Counter, Badge/Default, іконки (close, prize-wof)
 
-**Токени (Theme):** `chip/gap/*`, `chip/paddingH/*`, `chip/size/*`, `chip/borderRadius`, `chip/bg/<state>`, `chip/br/<state>`, `chip/color/<state>`, `chip/iconSize`, `chip/objectSize`, `chips/inverted/*`
+**Токени (Theme):** `chip/gap/*`, `chip/paddingH/*`, `chip/size/*`, `chip/borderRadius`, `chip/bg/<state>`, `chip/br/<state>`, `chip/color/<state>`, `chip/iconSize`, `chip/objectSize`; ~~`chips/inverted/*`~~ _(deprecated у GitLab)_
 
 **Типографіка:** text/md
 

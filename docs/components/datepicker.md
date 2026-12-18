@@ -12,7 +12,7 @@ Node `78766:266` · варіантів: **1** · базовий розмір 252
 
 **Вкладені компоненти:** Dropdown ×2, Datepicker/Item ×42, Button (Primary)
 
-**Токени (Theme):** `datepicker/*`, `datepicker/item/*`, `datepicker/weeks|months|selects`
+**Токени (Theme):** `datepicker/*`, `datepicker/item/*`, ~~`datepicker/weeks|months|selects`~~ _(deprecated у GitLab)_
 
 ## `Datepicker/Item`
 

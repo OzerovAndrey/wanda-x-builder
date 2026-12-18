@@ -16,7 +16,7 @@ Node `78298:354097 · 77897:519039 · 77897:519045 · 77897:519051 · 77897:5190
 
 **Анатомія:** 3xs–lg: TabBar + Header + Main Area + Footer (вертикально). xl–3xl: Sidebar/Desktop + Wrapper (Header + Main Area + Footer) горизонтально.
 
-**Токени (Theme):** `layout/bg`, `maxWidth/content`, `layout/paddingH/*`, `cstm/layout/*`
+**Токени (Theme):** `layout/bg`, `layout/paddingH/xs|md|lg`; ~~`maxWidth/content`~~ _(deprecated у GitLab)_, `cstm/layout/*`
 
 ## Використання
 
@@ -34,4 +34,5 @@ Node `78298:354097 · 77897:519039 · 77897:519045 · 77897:519051 · 77897:5190
 
 - Breakpoints: 3xs 320, 2xs 360, xs 412, sm 640, md 768, lg 1024, xl 1096, 2xl 1288, 3xl 1920.
 - Sidebar з'являється з xl; нижче — TabBar знизу.
-- Ширина контенту обмежена `maxWidth/content`.
+- Ширина контенту: у Figma `maxWidth/content`, у GitLab цей токен deprecated. Заміну треба уточнити в дизайнерів.
+- Відступи в токенах мають лише три розміри (`layout/paddingH` xs/md/lg, `section/*` xs/lg). Мапінг breakpoint → розмір див. у [RULES §4](../../RULES.md).

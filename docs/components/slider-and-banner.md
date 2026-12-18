@@ -16,7 +16,7 @@ Node `78127:161267` · варіантів: **2** · базовий розмір 
 
 **Вкладені компоненти:** Image/Multi, Image/Single, Button (Accent lg), Navigator
 
-**Токени (Theme):** `slider/*` (padding, minHeight, frontSize, textBlock, color), фон `override/slider/start|end`
+**Токени (Theme):** `slider/*` (padding, minHeight, frontSize, textBlock, color), фон ~~`override/slider/start|end`~~ _(deprecated у GitLab)_
 
 **Типографіка:** heading/2xl, text/lg
 

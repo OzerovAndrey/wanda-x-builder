@@ -15,7 +15,7 @@ Node `29703:172586` · варіантів: **14** · базовий розмір
 | State | variant | Default · Hover | Default |
 | Strong | variant | False · True | False |
 
-**Токени (Theme):** `link/neutral/*`, `link/accent/*`, `link/static/*`
+**Токени (Theme):** `link/neutral/*`, `link/accent/*`; ~~`link/static/*`~~ _(deprecated у GitLab)_
 
 **Типографіка:** text/md або text/sm (Strong → Strong-ваги)
 
