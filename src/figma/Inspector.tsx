@@ -5,7 +5,6 @@ import { t } from '../lib/i18n';
 import { Canvas } from '../pages/parts';
 import { hints } from '../pages/Components';
 import { groups } from '../lib/groups';
-import { BRANDS } from '../lib/tokens';
 import './inspector.css';
 
 const link = (id: string) =>
@@ -274,22 +273,6 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
           </div>
         </section>
       )}
-      <section className="demo-section">
-        <h2>{t('Brand comparison', 'Порівняння брендів')}</h2>
-        <div className="demo-brands">
-          {BRANDS.map((b) => (
-            <article key={b.id}>
-              <h3>{b.name}</h3>
-              {['default', 'inverse'].map((th) => (
-                <Canvas key={th} data-brand={b.id} data-theme={th} className="compare-preview fig-small">
-                  <small>{th === 'default' ? 'Default' : 'Inverse'}</small>
-                  <Scene brand={b.id} set={set} item={selected} changes={changes} compact />
-                </Canvas>
-              ))}
-            </article>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

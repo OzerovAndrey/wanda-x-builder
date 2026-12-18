@@ -198,9 +198,7 @@ export function LivePage({ entry }: { entry: Entry }) {
           });
         }}
       />
-      <ReferenceInfo set={set} tokens={tokens}>
-        <Live key={number + ':' + revision + JSON.stringify(values)} id={id} part={set.title} values={values} />
-      </ReferenceInfo>
+      <ReferenceInfo set={set} tokens={tokens} />
     </>
   );
 }

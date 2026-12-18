@@ -124,9 +124,7 @@ export function DividerPage() {
           ))}
         </Example>
       </Examples>
-      <ReferenceInfo set={index.find((e) => e.id === 'divider')!.sets[0]} tokens={tokensOf('divider')}>
-        <Divider {...{ variant, orientation, label }} />
-      </ReferenceInfo>
+      <ReferenceInfo set={index.find((e) => e.id === 'divider')!.sets[0]} tokens={tokensOf('divider')} />
     </>
   );
 }
