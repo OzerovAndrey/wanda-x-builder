@@ -393,3 +393,29 @@ h3 { font-size: 13px; font-weight: 600; margin: 14px 0 10px; color: var(--ui-ink
 :is(.canvas, .thumbnail) [data-image-fill="placeholder"] { background: #bbb; }
 .image-file { min-width: 0; display: grid; gap: 8px; }
 .image-file input { max-width: 100%; }
+
+/* Inline component documentation */
+.demo-section { margin: 36px 0; min-width: 0; }
+.demo-grid, .demo-brands { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-card, .demo-brands article, .demo-tokens { border-radius: var(--ui-radius); overflow: hidden; background:var(--ui-card); }
+.demo-surface, .compare-preview { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; min-height:144px; padding:24px 16px; overflow:auto; border-radius:0; }
+.demo-surface .wx-live { width:auto; max-width:100%; padding:0; }
+.demo-surface .wx-live:has(.wx-field,.wx-accordion,.wx-progress,.wx-stack,.wx-empty,.wx-table,.wx-between) { width:100%; }
+.demo-caption { padding:16px; border-top:1px solid var(--ui-line); }
+.demo-caption h3,.demo-brands h3 { margin:0; font-size:15px; color:var(--ui-ink); }
+.demo-caption p { margin:6px 0 0; color:var(--ui-ink-2); font-size:14px; }
+.demo-caption button { font:inherit; font-size:14px; color:var(--ui-strong); background:none; border:none; cursor:pointer; padding:0; margin-top:12px; }
+.demo-caption button:hover { text-decoration:underline; }
+.demo-brands { grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); }
+.demo-brands h3,.demo-tokens summary { padding:16px; font-size:16px; font-weight:700; }
+.compare-preview { position:relative; border-top:1px solid var(--ui-line); min-height:116px; padding:38px 16px 16px; }
+.compare-preview small {position:absolute; top:10px; left:16px; color:var(--tt-secondary); font:var(--text-sm);}
+.demo-tokens summary { cursor:pointer; }
+.demo-tokens { margin:24px 0; }
+.shell__content .play__stage { min-height:260px; }
+.live-play .play__stage { align-self:stretch; }
+@media(max-width:1050px) { .demo-grid { grid-template-columns:minmax(0,1fr); } }
+.component-intro { margin:8px 0 0; color:var(--ui-ink-2); font-size:14px; }
+.divider-demo { display:grid; gap:12px; justify-items:center; }
+.demo-section > h2 { margin-bottom:16px; }
+.sec:has(> .ttable) { overflow:auto; }
