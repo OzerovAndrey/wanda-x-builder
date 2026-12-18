@@ -7,7 +7,6 @@ import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
-import { Images } from './pages/Images';
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 
 const NAV = [
@@ -18,7 +17,6 @@ const NAV = [
       { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
       { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
       { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
-      { id: 'images', label: () => t('Images', 'Зображення'), el: Images },
     ],
   },
   {
