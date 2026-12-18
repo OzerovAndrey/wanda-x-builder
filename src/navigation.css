@@ -16,6 +16,10 @@
   display: none;
 }
 .rail {
+  --rail-bg: color-mix(in srgb, var(--ui-primary) 12%, var(--ui-surface));
+  --rail-ink: color-mix(in srgb, var(--ui-strong) 35%, var(--ui-ink-2));
+  --rail-hover: color-mix(in srgb, var(--ui-primary) 10%, var(--rail-bg));
+  --rail-selected: color-mix(in srgb, var(--ui-primary) 22%, var(--rail-bg));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,7 +27,10 @@
   gap: 8px;
   padding: 18px 4px 14px;
   overflow: auto;
-  background: color-mix(in srgb, var(--ui-primary-soft) 30%, var(--ui-surface));
+  background: var(--rail-bg);
+}
+html[data-ui='dark'] .rail {
+  --rail-bg: color-mix(in srgb, var(--ui-primary) 5%, var(--ui-bg));
 }
 .rail .shell__logo {
   margin: 0 0 13px;
@@ -45,7 +52,7 @@
   padding-block: 4px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--ui-ink-2);
+  color: var(--rail-ink);
 }
 .rail-item span,
 .rail .rail-toggle {
@@ -61,20 +68,20 @@
   font-weight: 700;
 }
 .rail-item[data-active='true'] span {
-  background: var(--ui-primary-soft);
+  background: var(--rail-selected);
 }
-.rail .rail-item:hover span,
+.rail .rail-item[data-active='false']:hover span,
 .rail .rail-toggle:hover {
-  background: var(--ui-line);
+  background: var(--rail-hover);
   color: var(--ui-strong);
 }
 .rail .rail-toggle {
   margin-top: auto;
-  border: 1px solid var(--ui-line);
+  border: 1px solid var(--rail-selected);
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  color: var(--ui-ink-2);
+  color: var(--rail-ink);
 }
 .wx-nav button:focus-visible {
   outline: 2px solid var(--ui-primary);
