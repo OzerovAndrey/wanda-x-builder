@@ -1,0 +1,94 @@
+/* TEMPORARY: alternative shell palettes for comparison (shell only, DS previews untouched).
+   Default (no data-palette) is the current indigo palette. Remove the unused ones once Andrew picks. */
+
+/* ---------- Graphite: neutral greys, no tint; blue only as a small accent ---------- */
+html[data-palette='graphite'] {
+  --ui-bg: #f4f4f5; --ui-surface: #ffffff; --ui-card: #ffffff;
+  --ui-ink: #18181b; --ui-ink-2: #52525b; --ui-ink-3: #a1a1aa;
+  --ui-line: #e4e4e7; --ui-hair: #e4e4e7; --ui-track: #d4d4d8;
+  --ui-primary: #2563eb; --ui-primary-soft: #ebebee; --ui-primary-soft-2: #dedee3; --ui-strong: #18181b;
+  --ui-field: #f4f4f5; --ui-hover: #fafafa; --ui-code: #f4f4f5;
+  --ui-bar: rgba(244, 244, 245, 0.85);
+  --ui-page: #e9e9ec; --ui-glow: transparent; --ui-focus: #a1a1aa;
+}
+html[data-palette='graphite'][data-ui='dark'] {
+  --ui-bg: #0f0f11; --ui-surface: #18181b; --ui-card: #18181b;
+  --ui-ink: #f4f4f5; --ui-ink-2: #a1a1aa; --ui-ink-3: #71717a;
+  --ui-line: #27272a; --ui-hair: #2e2e33; --ui-track: #3f3f46;
+  --ui-primary: #6b9bff; --ui-primary-soft: #2a2a2f; --ui-primary-soft-2: #3a3a40; --ui-strong: #fafafa;
+  --ui-field: #222226; --ui-hover: #1d1d20; --ui-code: #222226;
+  --ui-bar: rgba(15, 15, 17, 0.85);
+  --ui-page: #09090b; --ui-focus: #52525b;
+}
+html[data-palette='graphite'] .rail { --rail-bg: var(--ui-bg); --rail-ink: var(--ui-ink-2); --rail-hover: var(--ui-primary-soft); --rail-selected: var(--ui-primary-soft-2); }
+
+/* ---------- Ocean: cool slate greys + clear blue (Ant Design-like) ---------- */
+html[data-palette='ocean'] {
+  --ui-bg: #f3f6fa; --ui-surface: #ffffff; --ui-card: #ffffff;
+  --ui-ink: #0f172a; --ui-ink-2: #475569; --ui-ink-3: #94a3b8;
+  --ui-line: #e2e8f0; --ui-hair: #e2e8f0; --ui-track: #cbd5e1;
+  --ui-primary: #1677ff; --ui-primary-soft: #e6f4ff; --ui-primary-soft-2: #bae0ff; --ui-strong: #0958d9;
+  --ui-field: #f1f5f9; --ui-hover: #f8fafc; --ui-code: #eef5ff;
+  --ui-bar: rgba(243, 246, 250, 0.85);
+  --ui-page: #e9eef5; --ui-glow: color-mix(in srgb, #1677ff 7%, transparent); --ui-focus: #91caff;
+}
+html[data-palette='ocean'][data-ui='dark'] {
+  --ui-bg: #0b1220; --ui-surface: #111a2b; --ui-card: #111a2b;
+  --ui-ink: #e2e8f0; --ui-ink-2: #94a3b8; --ui-ink-3: #64748b;
+  --ui-line: #1e293b; --ui-hair: #22304a; --ui-track: #334155;
+  --ui-primary: #4096ff; --ui-primary-soft: #13243f; --ui-primary-soft-2: #1a3358; --ui-strong: #91caff;
+  --ui-field: #162236; --ui-hover: #142033; --ui-code: #12213a;
+  --ui-bar: rgba(11, 18, 32, 0.85);
+  --ui-page: #070c16; --ui-glow: color-mix(in srgb, #4096ff 8%, transparent); --ui-focus: #1f4a85;
+}
+html[data-palette='ocean'] .rail { --rail-bg: var(--ui-hover); --rail-ink: var(--ui-ink-2); --rail-hover: var(--ui-field); --rail-selected: var(--ui-primary-soft); }
+html[data-palette='ocean'][data-ui='dark'] .rail { --rail-bg: var(--ui-bg); }
+
+/* ---------- Sage: calm green-grey + deep teal ---------- */
+html[data-palette='sage'] {
+  --ui-bg: #f3f6f4; --ui-surface: #ffffff; --ui-card: #ffffff;
+  --ui-ink: #17201c; --ui-ink-2: #4f5d56; --ui-ink-3: #8a978f;
+  --ui-line: #e3e9e5; --ui-hair: #e1e7e3; --ui-track: #cfd9d4;
+  --ui-primary: #0f766e; --ui-primary-soft: #dff3ee; --ui-primary-soft-2: #c2e8df; --ui-strong: #0b5d56;
+  --ui-field: #eff3f1; --ui-hover: #f7faf8; --ui-code: #e6f4f0;
+  --ui-bar: rgba(243, 246, 244, 0.85);
+  --ui-page: #e8eeeb; --ui-glow: color-mix(in srgb, #0f766e 6%, transparent); --ui-focus: #8fd3c4;
+}
+html[data-palette='sage'][data-ui='dark'] {
+  --ui-bg: #0e1412; --ui-surface: #151d1a; --ui-card: #151d1a;
+  --ui-ink: #e6eeea; --ui-ink-2: #a3b3ab; --ui-ink-3: #74847c;
+  --ui-line: #24302b; --ui-hair: #2a3631; --ui-track: #34433c;
+  --ui-primary: #2dd4bf; --ui-primary-soft: #173a33; --ui-primary-soft-2: #1e4a41; --ui-strong: #99f6e4;
+  --ui-field: #1c2622; --ui-hover: #19221f; --ui-code: #15302a;
+  --ui-bar: rgba(14, 20, 18, 0.85);
+  --ui-page: #0a0f0d; --ui-glow: color-mix(in srgb, #2dd4bf 5%, transparent); --ui-focus: #1f5c50;
+}
+html[data-palette='sage'] .rail { --rail-bg: var(--ui-hover); --rail-ink: var(--ui-ink-2); --rail-hover: var(--ui-field); --rail-selected: var(--ui-primary-soft); }
+html[data-palette='sage'][data-ui='dark'] .rail { --rail-bg: var(--ui-bg); }
+
+/* ---------- Sand: warm stone neutrals + terracotta ---------- */
+html[data-palette='sand'] {
+  --ui-bg: #f7f5f2; --ui-surface: #ffffff; --ui-card: #ffffff;
+  --ui-ink: #231f1b; --ui-ink-2: #5f5850; --ui-ink-3: #9a9188;
+  --ui-line: #ebe6df; --ui-hair: #e8e2da; --ui-track: #ddd5cb;
+  --ui-primary: #c2562a; --ui-primary-soft: #fbe9df; --ui-primary-soft-2: #f5d3c0; --ui-strong: #9a3f1b;
+  --ui-field: #f3efe9; --ui-hover: #fbf9f6; --ui-code: #f8ece4;
+  --ui-bar: rgba(247, 245, 242, 0.85);
+  --ui-page: #eee9e2; --ui-glow: color-mix(in srgb, #c2562a 5%, transparent); --ui-focus: #eeb397;
+}
+html[data-palette='sand'][data-ui='dark'] {
+  --ui-bg: #14110f; --ui-surface: #1d1916; --ui-card: #1d1916;
+  --ui-ink: #f0ebe5; --ui-ink-2: #b3aaa0; --ui-ink-3: #847a70;
+  --ui-line: #2f2924; --ui-hair: #342d27; --ui-track: #463d36;
+  --ui-primary: #f08a5d; --ui-primary-soft: #3a2519; --ui-primary-soft-2: #4a2f20; --ui-strong: #ffc6a8;
+  --ui-field: #26211d; --ui-hover: #221d1a; --ui-code: #2e2119;
+  --ui-bar: rgba(20, 17, 15, 0.85);
+  --ui-page: #0d0b0a; --ui-glow: color-mix(in srgb, #f08a5d 5%, transparent); --ui-focus: #6b3a22;
+}
+html[data-palette='sand'] .rail { --rail-bg: var(--ui-hover); --rail-ink: var(--ui-ink-2); --rail-hover: var(--ui-field); --rail-selected: var(--ui-primary-soft); }
+html[data-palette='sand'][data-ui='dark'] .rail { --rail-bg: var(--ui-bg); }
+
+/* Temporary palette picker in the top bar. */
+.pal-pick { appearance: none; -webkit-appearance: none; height: 40px; padding: 0 36px 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ui-ink); cursor: pointer;
+  background: var(--ui-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 14px center / 12px; }
+.pal-pick:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }

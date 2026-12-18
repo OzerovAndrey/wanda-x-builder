@@ -9,6 +9,7 @@ import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { Navigation } from './Navigation';
+import './palettes.css';
 
 import { LivePage } from './pages/LivePage';
 
@@ -19,6 +20,14 @@ const basics = [
   { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
   { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
   { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
+];
+
+const PALETTES = [
+  { id: 'indigo', name: '1 · Indigo (now)' },
+  { id: 'graphite', name: '2 · Graphite' },
+  { id: 'ocean', name: '3 · Ocean' },
+  { id: 'sage', name: '4 · Sage' },
+  { id: 'sand', name: '5 · Sand' },
 ];
 
 const store = {
@@ -40,6 +49,8 @@ export function App() {
   const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
   const [lang, setLangState] = useState<Lang>(() => (store.get('wx-lang') as Lang) || 'en');
   const [ui, setUi] = useState<'light' | 'dark'>(() => (store.get('wx-ui') as 'light' | 'dark') || 'light');
+  // TEMPORARY palette comparison; ?palette=<id> in the URL also works.
+  const [palette, setPalette] = useState<string>(() => new URLSearchParams(window.location.search).get('palette') || store.get('wx-palette') || 'indigo');
 
   useEffect(() => {
     const on = () => setPage(readHash());
@@ -52,7 +63,9 @@ export function App() {
   document.documentElement.dataset.theme = theme;
   setLang(lang);
   document.documentElement.dataset.ui = ui;
+  document.documentElement.dataset.palette = palette;
   useEffect(() => store.set('wx-ui', ui), [ui]);
+  useEffect(() => store.set('wx-palette', palette), [palette]);
   useEffect(() => store.set('wx-lang', lang), [lang]);
   useEffect(() => {
     store.set('wx-brand', brand);
@@ -82,6 +95,9 @@ export function App() {
             ))}
           </div>
           <div className="shell__tools">
+            <select className="pal-pick" value={palette} onChange={(e) => setPalette(e.target.value)} aria-label={t('Shell palette (preview)', 'Палітра оболонки (тест)')} title={t('Shell palette (preview)', 'Палітра оболонки (тест)')}>
+              {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
             <button
               className="tool-btn"
               onClick={() => setUi(ui === 'light' ? 'dark' : 'light')}
