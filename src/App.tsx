@@ -1,3 +1,4 @@
+import {Inspector} from './figma/Inspector';
 import { playgrounds, index } from './lib/playgrounds';
 import { Components } from './pages/Components';
 import { useEffect, useState } from 'react';
@@ -155,8 +156,8 @@ export function App() {
             </button>
           </div>
         </header>
-        <main className="shell__content" key={entry && !Current ? page : `${brand}-${theme}-${lang}`}>
-          {Current ? <Current /> : entry ? <LivePage key={entry.id} entry={entry}/> : <Components />}
+        <main className="shell__content" key={entry ? page : `${brand}-${theme}-${lang}`}>
+          {entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
         </main>
       </div>
     </div>
