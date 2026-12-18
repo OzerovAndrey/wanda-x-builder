@@ -6,7 +6,9 @@ import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { ButtonPage } from './pages/ButtonPage';
-import { LIBRARIES, setLibrary, useLibrary } from './libraries';
+import { Images } from './pages/Images';
+import { Icon } from './icons';
+import { LIBRARIES, loadLibrary, unloadLibrary, useLoadedLibraries } from './libraries';
 
 const NAV = [
   {
@@ -16,6 +18,7 @@ const NAV = [
       { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
       { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
       { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
+      { id: 'images', label: () => t('Images', 'Зображення'), el: Images },
     ],
   },
   { group: 'components', items: [{ id: 'button', label: () => 'Button', el: ButtonPage }] },
@@ -33,20 +36,53 @@ const store = {
 
 const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'button';
 
-function LibrarySelect() {
-  const lib = useLibrary();
+function LibraryPanel() {
+  const loaded = useLoadedLibraries();
+  const rest = LIBRARIES.filter((l) => !loaded.includes(l));
+  const unit = (k: string) => (k === 'icons' ? t('icons', 'іконок') : t('images', 'зображень'));
   return (
-    <label className="shell__lib">
-      <span>{t('Asset library', 'Бібліотека асетів')}</span>
-      <select value={lib.id} onChange={(e) => setLibrary(e.target.value)}>
-        {LIBRARIES.map((l) => (
+    <div className="shell__lib">
+      <label htmlFor="lib-add">{t('Asset libraries', 'Бібліотеки асетів')}</label>
+      <select
+        id="lib-add"
+        value=""
+        disabled={!rest.length}
+        onChange={(e) => {
+          loadLibrary(e.target.value);
+          e.target.value = '';
+        }}
+      >
+        <option value="" disabled>
+          {rest.length ? t('Load a library…', 'Підвантажити бібліотеку…') : t('All libraries loaded', 'Усі бібліотеки підвантажено')}
+        </option>
+        {rest.map((l) => (
           <option key={l.id} value={l.id} disabled={!l.ready}>
             {l.name}
-            {l.ready ? '' : t(' (soon)', ' (скоро)')}
+            {l.ready ? '' : t(' (not synced yet)', ' (ще не синхронізовано)')}
           </option>
         ))}
       </select>
-    </label>
+      {loaded.length > 0 && (
+        <ul className="lib-list" aria-label={t('Loaded libraries', 'Підвантажені бібліотеки')}>
+          {loaded.map((l) => (
+            <li key={l.id}>
+              <span className="lib-list__check" aria-hidden>
+                <Icon name="check-mark" />
+              </span>
+              <span className="lib-list__text">
+                <span className="lib-list__name">{l.name}</span>
+                <span className="lib-list__meta">
+                  {l.count} {unit(l.kind)}
+                </span>
+              </span>
+              <button type="button" className="lib-list__remove" onClick={() => unloadLibrary(l.id)} aria-label={t(`Unload ${l.name}`, `Вивантажити ${l.name}`)} title={t('Unload', 'Вивантажити')}>
+                <Icon name="close" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -97,7 +133,7 @@ export function App() {
           {t('Next: Input, Badge, Chip…', 'Далі: Input, Badge, Chip…')} <br />
           {t('41 components in the queue.', '41 компонент чекає своєї черги.')}
         </div>
-        <LibrarySelect />
+        <LibraryPanel />
       </aside>
       <div className="shell__main">
         <header className="shell__bar">

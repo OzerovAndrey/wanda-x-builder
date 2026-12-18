@@ -1,5 +1,6 @@
 import { useEffect, useState, type SVGProps } from 'react';
 import manifest from './manifest.json';
+import { rasterAsset, rasterUrl } from '../libraries/raster';
 
 /** Icons from the Figma library "Static — Icons", synced by scripts/sync-icons.mjs. */
 export interface IconMeta {
@@ -70,7 +71,29 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
 }
 
 /** Renders a library icon as inline SVG in currentColor. Size defaults to 1em; containers like Button set it. */
-export function Icon({ name, brand, size, className, ...rest }: IconProps) {
+export function Icon(props: IconProps) {
+  return props.name.includes(':') ? <RasterIcon {...props} /> : <VectorIcon {...props} />;
+}
+
+/** Icons from raster libraries (Dynamic — Icons 2.0): "<library>:<slug>", per-brand image. */
+function RasterIcon({ name, brand, size, className, style }: IconProps) {
+  const a = rasterAsset(name);
+  return (
+    <img
+      src={rasterUrl(name, brand)}
+      alt=""
+      width={size ?? a?.w}
+      height={size ?? a?.h}
+      data-icon={name}
+      className={className ? `wx-icon wx-icon--raster ${className}` : 'wx-icon wx-icon--raster'}
+      style={style}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+function VectorIcon({ name, brand, size, className, ...rest }: IconProps) {
   const sources = useIconSources();
   const meta = iconBySlug.get(name);
   let key = name;

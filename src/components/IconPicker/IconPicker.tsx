@@ -1,19 +1,19 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { t } from '../../lib/i18n';
-import { Icon, iconBySlug } from '../../icons';
-import { useLibrary } from '../../libraries';
+import { Icon } from '../../icons';
+import { useLoadedLibraries } from '../../libraries';
 import './IconPicker.css';
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, '');
 
-/** Searchable picker over the icon library selected in the sidebar. Value is an icon slug or ''. */
+/** Searchable picker over every icon library loaded in the sidebar. Value is an icon ref or ''. */
 export function IconPicker({ value, onChange, label, allowNone = true }: { value: string; onChange: (slug: string) => void; label: string; allowNone?: boolean }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const root = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const id = useId();
-  const lib = useLibrary();
+  const libs = useLoadedLibraries('icons');
 
   useEffect(() => {
     if (!open) return;
@@ -25,9 +25,11 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
 
   const groups = useMemo(() => {
     const n = norm(q);
-    if (!n) return lib.categories;
-    return lib.categories.map((c) => ({ ...c, icons: c.icons.filter((i) => norm(i.slug).includes(n) || norm(c.category).includes(n)) })).filter((c) => c.icons.length);
-  }, [q, lib]);
+    return libs
+      .flatMap((l) => l.categories.map((c) => ({ key: l.id + c.category, title: libs.length > 1 ? `${l.name.split(' ')[0]} · ${c.category}` : c.category, items: c.items })))
+      .map((c) => (n ? { ...c, items: c.items.filter((i) => norm(i.slug).includes(n) || norm(c.title).includes(n)) } : c))
+      .filter((c) => c.items.length);
+  }, [q, libs]);
 
   const pick = (slug: string) => {
     onChange(slug);
@@ -42,7 +44,7 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
       </span>
       <button type="button" className="ipk__trigger" aria-labelledby={id} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {value ? <Icon name={value} className="ipk__cur" /> : <span className="ipk__none" />}
-        <span className="ipk__name">{value ? iconBySlug.get(value)?.slug ?? value : t('No icon', 'Без іконки')}</span>
+        <span className="ipk__name">{value ? value.split(':').pop() : t('No icon', 'Без іконки')}</span>
         <Icon name="chevron-down" className="ipk__chev" />
       </button>
       {open && (
@@ -58,18 +60,18 @@ export function IconPicker({ value, onChange, label, allowNone = true }: { value
               </button>
             )}
             {groups.map((c) => (
-              <div key={c.group + c.category}>
-                <div className="ipk__cat">{c.category}</div>
+              <div key={c.key}>
+                <div className="ipk__cat">{c.title}</div>
                 <div className="ipk__grid">
-                  {c.icons.map((i) => (
-                    <button type="button" key={i.slug} title={i.slug} aria-label={i.slug} className={`ipk__opt ${value === i.slug ? 'is-on' : ''}`} onClick={() => pick(i.slug)}>
-                      <Icon name={i.slug} />
+                  {c.items.map((i) => (
+                    <button type="button" key={i.ref} title={i.slug} aria-label={i.slug} className={`ipk__opt ${value === i.ref ? 'is-on' : ''}`} onClick={() => pick(i.ref)}>
+                      <Icon name={i.ref} />
                     </button>
                   ))}
                 </div>
               </div>
             ))}
-            {!groups.length && <div className="ipk__empty">{t('Nothing found', 'Нічого не знайдено')}</div>}
+            {!groups.length && <div className="ipk__empty">{libs.length ? t('Nothing found', 'Нічого не знайдено') : t('Load an icon library in the sidebar', 'Підвантажте бібліотеку іконок у сайдбарі')}</div>}
           </div>
         </div>
       )}
