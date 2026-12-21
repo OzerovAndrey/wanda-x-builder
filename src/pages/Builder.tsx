@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import { BRANDS } from '../lib/tokens';
 import { t } from '../lib/i18n';
 import { styles, type Design } from './product';
-import { MobileHome } from './MobileHome';
+import { HomePreview } from './HomePreview';
 import './builder.css';
 
 const storage='wanda-home-v1';
-const initial={...styles[0],name:'Orbit'};
+const initial={...styles[2],name:'Xon'};
 function restore():Design {
   try {
     const d=JSON.parse(localStorage.getItem(storage)||'null');
@@ -25,7 +25,14 @@ function Swatch({label,value,change}:{label:string;value:string;change:(v:string
       onBlur={()=>set(value)}/></label>
   </div>;
 }
-export function Builder(){
+export function Builder({full=false,desktop=false}:{full?:boolean;desktop?:boolean}){
+  const [wide,setWide]=useState(()=>full?desktop:new URLSearchParams(location.search).get('view')==='desktop');
+  const [tools,toggle]=useState(!full);
+  useEffect(()=>{
+    function sync(e:StorageEvent){if(e.key===storage)set(restore())}
+    window.addEventListener('storage',sync);
+    return ()=>window.removeEventListener('storage',sync);
+  },[]);
   const [d,set]=useState(restore);
   const [status,report]=useState('');
   const [busy,wait]=useState(false);
@@ -51,15 +58,25 @@ export function Builder(){
     finally{wait(false)}
   }
   const active=styles.find(s=>Object.keys(s).every(k=>s[k as keyof typeof s]===d[k as keyof Design]));
-  return <div className="studio">
+  const device=full?desktop:wide;
+  const target=device?'desktop':'mobile';
+  const back='?view='+target+'#builder';
+  return <div className={full?'studio studio-full':'studio'}>
     <div className="studio-head">
-      <div><h1>{t('Product builder','Конструктор продукту')}</h1>
-      <span>{t('Mobile home','Мобільна головна')} · {active?.title||t('Custom','Власний стиль')}</span></div>
+      {full ? <a href={back}>← Builder</a> : <div><h1>{t('Product builder','Конструктор продукту')}</h1>
+      <span>Home · LogIn · {active?.title||t('Custom','Власний стиль')}</span></div>}
+      <div className="seg">{['mobile','desktop'].map((v,i)=>
+        <button key={v} className={target===v?'is-on':''} aria-pressed={target===v} onClick={()=>{
+          if(full)location.hash='home-'+v;
+          else setWide(Boolean(i));
+        }}>{i?t('Desktop','Десктоп'):t('Mobile','Мобільний')}</button>)}</div>
+      {full ? <button aria-expanded={tools} onClick={()=>toggle(!tools)}>100% · {t('Tools','Інструменти')}</button>
+      : <a href={'#home-'+target} target="_blank" rel="noopener">100% ↗</a>}
       <button disabled={busy} onClick={download}>↓ {busy?'…':t('Export JSON','Експорт JSON')}</button>
     </div>
     <div className="studio-grid">
-      <MobileHome d={d}/>
-      <div className="studio-tools">
+      <HomePreview d={d} desktop={device} full={full} key={target}/>
+      <div className="studio-tools" hidden={!tools}>
         <section>
           <h2>{t('Choose a style','Виберіть стиль')}</h2>
           <div className="styles">{styles.map(s=>
