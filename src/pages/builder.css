@@ -93,3 +93,13 @@
 .wx-home [data-part="Slider"] [data-part="Image/Multi"]{background:linear-gradient(110deg,#090f20,transparent)}
 .wx-home [data-part="Slider"] [data-part="Image/Single"] .wx-art-slot{background:transparent}
 .home-frame .wx-home [data-part="Slider"] .wx-art-slot{background:transparent}
+.home-connect.lib-form{max-height:calc(100% - 68px);overflow:auto;display:block;max-width:560px;margin:auto;line-height:1.55}
+.home-connect strong{font-size:14px}
+.home-connect ol{padding-left:20px;margin:10px 0}
+.home-connect li+li{margin-top:6px}
+.home-connect a{color:inherit;text-decoration:underline}
+.home-connect label,.home-connect small{display:block;font-size:12px}
+.home-connect label{margin-top:14px;font-weight:600}
+.home-connect small{margin-bottom:10px}
+.home-connect button.lib-form__btn{margin-right:0}
+.home-connect button.lib-form__btn + button.lib-form__btn{margin-left:8px}

@@ -127,8 +127,17 @@ export function HomePreview({d,desktop,full}:{d:Design;desktop:boolean;full:bool
       input.value='';
       cache.clear();open(false);retry(i=>i+1);
     }}>
-      <label>{t('WandaX artwork · Figma token with file content read access. Saved in this browser for Libraries and Builder.','Графіка WandaX · Токен Figma з правом читання вмісту файлу. Зберігається в цьому браузері для бібліотек і білдера.')}
+      <strong>{t('How to load images from Figma','Як підключити зображення з Figma')}</strong>
+      <ol>
+        <li>{t('Sign in to ','Увійдіть у ')}<a href="https://www.figma.com/files" target="_blank" rel="noopener noreferrer">Figma</a>{t(' with an account that can open WandaX. From the top-left account menu, choose ',' з акаунта, що має доступ до WandaX. У меню акаунта вгорі ліворуч виберіть ')}<b>Settings → Security</b>.</li>
+        <li>{t('Under ','У розділі ')}<b>Personal access tokens</b>{t(' select ',' натисніть ')}<b>Generate new token</b>.</li>
+        <li>{t('Name it WandaX, set an expiry and enable only ','Вкажіть назву WandaX, виберіть термін дії та надайте лише дозвіл ')}<code>file_content:read</code>.</li>
+        <li>{t('Click ','Натисніть ')}<b>Generate token</b>{t(', copy the token immediately and paste it below. Select Save and connect to load the images.',', одразу скопіюйте токен і вставте його нижче. Натисніть «Зберегти й підключити», щоб завантажити зображення.')}</li>
+      </ol>
+      <a href="https://developers.figma.com/docs/rest-api/personal-access-tokens/" target="_blank" rel="noopener noreferrer">{t('Figma guide ↗','Інструкція Figma ↗')}</a>
+      <label>{t('Personal access token','Особистий токен доступу')}
       <input type="password" autoComplete="off" placeholder="figd_…" required/></label>
+      <small>{t('Saved in this browser for Builder and Libraries. Use a trusted device and keep your token private.','Токен зберігається в цьому браузері для білдера й бібліотек. Використовуйте довірений пристрій і нікому не передавайте токен.')}</small>
       <button className="lib-form__btn">{t('Save and connect','Зберегти й підключити')}</button>
       <button type="button" className="lib-form__btn" onClick={()=>open(false)}>{t('Cancel','Скасувати')}</button>
       {linked && <button type="button" className="lib-form__btn" onClick={()=>{setToken('');cache.clear();open(false);retry(i=>i+1)}}>{t('Disconnect','Відʼєднати')}</button>}
