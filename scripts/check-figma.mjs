@@ -13,6 +13,11 @@ try {
   const { catalog, Scene, box } = await server.ssrLoadModule('/src/figma/Scene.tsx');
   const index = JSON.parse(readFileSync('src/generated/components.json', 'utf8'));
   assert.deepEqual(Object.keys(catalog).sort(), index.map((e) => e.id).sort());
+  assert.deepEqual(catalog.table.map(s => [s.title, s.options.length]).sort(), [
+    ['Table/Cell', 21], ['Table/Cell/Background', 4], ['Table/Cell/Index', 4],
+  ]);
+  assert(catalog.banner.every(s => s.title.startsWith('Banner')));
+  assert(catalog.slider.every(s => s.title.startsWith('Slider')));
   let count = 0;
   for (const s of Object.values(catalog).flat()) {
     const seen = new Set([s.options[s.initial]]);

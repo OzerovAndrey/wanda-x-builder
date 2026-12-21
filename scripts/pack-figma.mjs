@@ -79,7 +79,13 @@ for (const file of readdirSync(dir)
 }
 const catalog = {};
 for (const { id, title, def, variants, node } of sets) {
-  const list = (catalog[id] ??= []);
+  // Reconcile the previous export with the current WandaX sections.
+  const page = id === 'slider-and-banner' ? (title.startsWith('Banner') ? 'banner' : 'slider') : id;
+  const list = (catalog[page] ??= []);
+  if (page === 'table' && [
+    '79220:4707', '79075:3926', '79075:3526', '79215:294208',
+    '79215:4246', '79056:3444', '79056:3449',
+  ].includes(node)) continue;
   const options = variants.map((v) => {
     const root = roots.get(v.node);
     if (root === undefined) throw Error('Missing variant ' + v.node + ' ' + title);
@@ -92,7 +98,7 @@ for (const { id, title, def, variants, node } of sets) {
     return { id: v.node, root, props };
   });
   const item = {
-    title,
+    title: node === '88635:10145' ? 'Table/Cell' : node === '30276:434400' ? 'Table/Cell/Index' : title,
     node,
     options,
     initial: Math.max(
@@ -100,8 +106,8 @@ for (const { id, title, def, variants, node } of sets) {
       variants.findIndex((v) => v.node === def),
     ),
   };
-  if (id === 'datepicker' && title === 'Datepicker') list.unshift(item);
+  if (node === '88635:10145' || (id === 'datepicker' && title === 'Datepicker')) list.unshift(item);
   else list.push(item);
 }
-console.log(Object.keys(catalog).length, sets.length, roots.size, layers.length);
+console.log(Object.keys(catalog).length, Object.values(catalog).flat().length, 'sets', layers.length, 'layers');
 writeFileSync('src/figma/catalog.json', JSON.stringify({ catalog, layers }) + '\n');

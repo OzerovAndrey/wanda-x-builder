@@ -13,7 +13,6 @@ const roots: Record<string, string[]> = {
   'quick-pay': ['quickPay'],
   'balance-details': ['balance'],
   account: ['profile', 'balance'],
-  'slider-and-banner': ['slider', 'banner'],
   tabbar: ['tabBar'],
   cards: ['card'],
   scrollbar: ['scroll'],
@@ -28,7 +27,11 @@ export function LivePage({ entry }: { entry: Entry }) {
   const [saved, save] = useState<Record<number, Values>>({});
   const values = { ...initial(set), ...saved[number] };
   const change = (key: string, value: string) =>
-    save((prev) => ({ ...prev, [number]: { ...prev[number], [key]: value } }));
+    save((prev) => ({ ...prev, [number]: {
+      ...prev[number], [key]: value,
+      ...(id === 'table' && value === 'Header' ? { Position: 'Center' } : {}),
+      ...(id === 'table' && value === 'Start' ? { Align: 'Left' } : {}),
+    } }));
   // Local object URLs never leave the browser. Release them on replacement or unmount.
   const urls = useRef(new Map<string, string>());
   useEffect(() => {
@@ -117,7 +120,9 @@ export function LivePage({ entry }: { entry: Entry }) {
                   </label>
                 );
               }
-              const options = choices(row);
+              const options = id === 'table' && key === 'Position' && values.Variant === 'Header'
+                ? ['Center'] : id === 'table' && key === 'Align' && values.Position === 'Start'
+                ? ['Left'] : choices(row);
               const toggle =
                 type === 'boolean' || (options.length === 2 && options.every((s) => /^(true|false)$/i.test(s)));
               return (

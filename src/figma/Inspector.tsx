@@ -56,7 +56,7 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
         }));
   const titles = controls.map((c) => c.key);
   const action =
-    controls.find((c) => ['Checked', 'Active', 'Selected', 'Expanded'].includes(c.key) && c.values.length === 2) ||
+    controls.find((c) => ['Checked', 'Active', 'Highlighted', 'Selected', 'Expanded'].includes(c.key) && c.values.length === 2) ||
     controls.find((c) => c.key === 'State' && c.values.includes('Opened') && c.values.includes('Closed'));
   const toggle =
     action && selected.props.State !== 'Disabled'
