@@ -81,7 +81,7 @@ export function App() {
       <Navigation page={page} basics={basics}/>
       <div className="shell__main">
         <header className="shell__bar">
-          <div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>
+          {page !== 'builder' && <><div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>
             {BRANDS.map((b) => (
               <button key={b.id} role="radio" aria-checked={brand === b.id} className={brand === b.id ? 'is-on' : ''} onClick={() => setBrand(b.id)} title={b.site}>
                 {b.name}
@@ -95,6 +95,7 @@ export function App() {
               </button>
             ))}
           </div>
+          </>}
           <div className="shell__tools">
             <select className="pal-pick" value={palette} onChange={(e) => setPalette(e.target.value)} aria-label={t('Shell palette (preview)', 'Палітра оболонки (тест)')} title={t('Shell palette (preview)', 'Палітра оболонки (тест)')}>
               {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
