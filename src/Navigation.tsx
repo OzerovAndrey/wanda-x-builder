@@ -126,7 +126,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
               className={'rail-item ' + key}
               aria-controls="nav-panel"
               aria-expanded={panel === key && (!collapsed || mobile)}
-              data-active={panel === key}
+              data-active={panel === key && page !== 'builder'}
               onClick={() => select(key)}
             >
               <span>
@@ -135,6 +135,14 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
               {label}
             </button>
           ))}
+          <button
+            className="rail-item"
+            data-active={page === 'builder'}
+            onClick={() => { setMobile(false); window.location.hash = 'builder'; }}
+          >
+            <span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="7" cy="12" r="2"/></svg></span>
+            {t('Builder','Білдер')}
+          </button>
           <button
             className="rail-toggle"
             title={foldLabel}

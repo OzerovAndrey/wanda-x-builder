@@ -1,3 +1,4 @@
+import { catalog, Scene } from '../../figma/Scene';
 import { Progress } from '../Progress/Progress';
 import { useState } from 'react';
 import { Icon } from '../../icons';
@@ -213,63 +214,25 @@ export function Composite({ id, part, values: v, change }: Props) {
           {flag('Footer') && actions}
         </div>
       );
-    case 'slider-and-banner':
+    case 'banner':
+    case 'slider':
       return (
         <div className="wx-stack wx-card" style={{ width: v.device === 'xs' ? '18em' : '30em' }}>
           {art}
           <div className="wx-between">
             <strong>{title}</strong>
-            <button onClick={next}>{active + 1} / 3 ›</button>
+            {id === 'slider' && <button onClick={next}>{active + 1} / 3 ›</button>}
           </div>
           {v.Discription}
         </div>
       );
-    case 'table':
-      if (part.endsWith('/Index'))
-        return (
-          <button
-            onClick={() => toggle('Active')}
-            style={{ color: flag('Active') ? 'var(--tt-link)' : undefined }}
-          >
-            01
-          </button>
-        );
-      if (part.includes('Cell'))
-        return (
-          <div className="wx-card wx-between" style={{ padding: '1em' }}>
-            <span>{variantName}</span>
-            {flag('Status') ? '●' : '€ 250.00'}
-          </div>
-        );
-      return (
-        <table
-          className="wx-table"
-          style={{ background: v.Variant === 'Filled' ? 'var(--table-filled-fill)' : undefined }}
-        >
-          {flag('Show head') && (
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>{t('Name', 'Ім’я')}</th>
-                <th>
-                  <button onClick={() => select(active ? 0 : 1)}>EUR {active ? '↑' : '↓'}</button>
-                </th>
-              </tr>
-            </thead>
-          )}
-          <tbody>
-            {(part.endsWith('/Row') ? ['Alex'] : active ? ['Alex', 'Mia', 'Leo'] : ['Leo', 'Mia', 'Alex']).map(
-              (name, i) => (
-                <tr key={name}>
-                  <td>{i + 1}</td>
-                  <td style={{ paddingBlock: token('table-row-padding-v-' + v.Size, '0.5em') }}>{name}</td>
-                  <td>{(active ? i + 1 : 3 - i) * 25}</td>
-                </tr>
-              ),
-            )}
-          </tbody>
-        </table>
-      );
+    case 'table': {
+      const set = catalog.table.find(s => s.title === part)!;
+      const score = (o: typeof set.options[number]) =>
+        Object.entries(o.props).filter(([k, value]) => v[k] === value).length;
+      const item = set.options.reduce((a,b) => score(b) > score(a) ? b : a);
+      return <Scene set={set} item={item} />;
+    }
     case 'account':
     case 'balance-details':
       if (part === 'Account/Balance')

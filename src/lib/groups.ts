@@ -10,7 +10,7 @@ const definitions = [
   [
     'MOLECULES',
     'МОЛЕКУЛИ',
-    'datepicker quick-pay heading navigation notification modal slider-and-banner table tabs thumb',
+    'banner datepicker heading navigation notification modal quick-pay slider table tabs thumb',
   ],
   ['ORGANISMS', 'ОРГАНІЗМИ', 'account balance-details cards footer header layout sidebar section tabbar'],
 ];

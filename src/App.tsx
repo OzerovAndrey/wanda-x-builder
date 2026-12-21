@@ -1,3 +1,4 @@
+import { Builder } from './pages/Builder';
 import {Inspector} from './figma/Inspector';
 import { playgrounds, index } from './lib/playgrounds';
 import { Components } from './pages/Components';
@@ -41,7 +42,7 @@ const store = {
 
 // The shell restores the active sidebar item and resets the document on route changes.
 window.history.scrollRestoration = "manual";
-const readHash = () => window.location.hash.replace(/^#\/?/, '') || 'components';
+const readHash = () => window.location.hash.replace(/^#\/?/, '').replace(/^slider-and-banner$/, 'slider') || 'components';
 
 export function App() {
   const [page, setPage] = useState(readHash);
@@ -122,7 +123,7 @@ export function App() {
           </div>
         </header>
         <main className="shell__content" key={entry ? page : `${brand}-${theme}-${lang}`}>
-          {entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
+          {page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
         </main>
       </div>
     </div>

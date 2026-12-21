@@ -40,7 +40,7 @@ export const sample: Values = {
   notification: 'Changes saved',
   modal: 'Your details',
   empty: 'No results',
-  'slider-and-banner': 'Welcome bonus',
+  slider: 'Welcome bonus', banner: 'Welcome bonus',
   cards: 'Welcome bonus',
   timer: '01:45:20',
   list: 'Favorites',
