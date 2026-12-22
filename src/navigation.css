@@ -184,3 +184,5 @@
   width: 15px;
   height: 15px;
 }
+.libraries-page { max-width: 640px; }
+.libraries-page .shell__lib { padding: 20px; border: 0; border-radius: var(--ui-radius); background: var(--ui-surface); }
