@@ -71,7 +71,7 @@ export function Builder({full=false,desktop=false}:{full?:boolean;desktop?:boole
           else setWide(Boolean(i));
         }}>{i?t('Desktop','Десктоп'):t('Mobile','Мобільний')}</button>)}</div>
       {full ? <button aria-expanded={tools} onClick={()=>toggle(!tools)}>100% · {t('Tools','Інструменти')}</button>
-      : <a href={'#home-'+target} target="_blank" rel="noopener">100% ↗</a>}
+      : <a href={'#home-'+target} target="_blank" rel="noopener">Live preview ↗</a>}
       <button disabled={busy} onClick={download}>↓ {busy?'…':t('Export JSON','Експорт JSON')}</button>
     </div>
     <div className="studio-grid">
