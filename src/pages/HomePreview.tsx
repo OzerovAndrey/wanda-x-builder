@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';
 import {Dimensions,Rulers,type Size} from './Viewport';
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
@@ -88,13 +89,13 @@ function theme(d:Design){
   vars['--product-shadow']='0 4px 12px '+p.shade;
   return vars as CSSProperties;
 }
-export function HomePreview({d,size,change,full}:{d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
+export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
   const stage=useRef<HTMLDivElement>(null);
   const [room,resize]=useState({w:0,h:0});
-  const width=size.w||room.w;
+  const width=full?room.w:size.w||room.w;
   const fitWidth=full||!room.w?1:Math.min(1,room.w/width);
-  const height=size.h||Math.floor(room.h/fitWidth);
-  const desktop=width>=900;
+  const height=full?room.h:size.h||Math.floor(room.h/fitWidth);
+  const desktop=width>=1024;
   const scale=full||!room.w?1:Math.min(fitWidth,room.h/height);
   const [revision,retry]=useState(0);
 
@@ -112,6 +113,12 @@ export function HomePreview({d,size,change,full}:{d:Design;size:Size;change:(s:S
     window.addEventListener('storage',refresh);
     return ()=>{obs.disconnect();window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh)};
   },[full,linked]);
+  const info=<div className="home-info">
+      <span>{width} × {height} px · {Math.round(scale*100)}%</span>
+      <span className="home-error">{t('Some artwork is unavailable','Частина графіки недоступна')}</span>
+      {linked && <button onClick={()=>{cache.clear();retry(i=>i+1)}}>{t('Retry','Повторити')}</button>}
+      <button onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
+    </div>;
   return <div className="home-stage">
     {!full && <Dimensions size={size} actual={{w:width,h:height}} change={change}/>}
     <div className="home-viewport" ref={stage}>
@@ -124,12 +131,7 @@ export function HomePreview({d,size,change,full}:{d:Design;size:Size;change:(s:S
         </div>
       </div>}
     </div>
-    <div className="home-info">
-      <span>{width} × {height} px · {Math.round(scale*100)}%</span>
-      <span className="home-error">{t('Some artwork is unavailable','Частина графіки недоступна')}</span>
-      {linked && <button onClick={()=>{cache.clear();retry(i=>i+1)}}>{t('Retry','Повторити')}</button>}
-      <button onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
-    </div>
+    {full ? dock && createPortal(info,dock) : info}
     {connect && <form className="home-connect lib-form" onSubmit={e=>{
       e.preventDefault();
       const input=e.currentTarget.querySelector('input')!;
