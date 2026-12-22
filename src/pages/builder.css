@@ -51,7 +51,7 @@
 .wx-home{height:100%;width:100%;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;font:14px/1.4 var(--font-family-default);color:var(--home-tt-primary);background:var(--home-layout-bg)}
 .wx-home *{box-sizing:border-box;border-width:0}
 .wx-home>.wh0{height:auto;min-height:100%}
-.wx-home-mobile>.wh0{padding-bottom:84px}
+
 .wx-home-mobile [data-part="TabBar"]{position:sticky;bottom:0;top:calc(100% - 84px);height:84px;margin-bottom:-84px;align-self:start;flex-shrink:0}
 .wx-home [data-part^="Header/"]:is([data-part="Header/2xs"],[data-part="Header/2xl"]){position:sticky;top:0}
 .wx-home [data-part="Sidebar/Desktop"]{position:sticky;top:0;height:100%;align-self:flex-start;max-height:var(--view-height,1080px);overflow:auto;scrollbar-width:none}
@@ -121,7 +121,7 @@
 .sized-preview .resize-w{left:100%;width:20px;height:100%;cursor:ew-resize}
 .sized-preview .resize-h{top:100%;height:20px;width:100%;cursor:ns-resize}
 .sized-preview .resize-both{left:100%;top:100%;width:20px;height:20px;cursor:nwse-resize}
-.home-frame{container-type:size}
+.home-frame{container:preview / size}
 .home-frame .wx-home{--view-height:100cqh}
 .wx-home-mobile [data-part="TabBar"],.wx-home-mobile .wh37>.wh38,.wx-home-mobile .wh37>.wh81,.wx-home-mobile .wh295{width:100%;max-width:none}
 .studio-full .demo-toggle{position:absolute;z-index:11;right:16px;bottom:16px;background:var(--ui-surface);color:var(--ui-strong);font:inherit;font-weight:700;border-radius:24px;padding:10px 16px;border:1px solid var(--ui-line);box-shadow:0 4px 20px #0003}
@@ -139,7 +139,7 @@
   .wx-home-mobile .wh38{height:320px}
 }
 .wx-home-desktop{--rail:80px;--gutter:40px;--content:100%}
-.wx-home-desktop [data-part="Sidebar/Desktop"]{width:var(--rail);padding:24px 12px;height:100cqh;overflow-x:hidden}
+.wx-home-desktop [data-part="Sidebar/Desktop"]{width:var(--rail);padding:16px;height:100cqh;overflow-x:hidden}
 .wx-home-desktop .wh41{width:100%}
 .wx-home-desktop .wh58,.wx-home-desktop .wh95,.wx-home-desktop .wh397{padding-inline:var(--gutter)}
 .wx-home-desktop .wh95,.wx-home-desktop .wh397{max-width:var(--content)}
@@ -150,10 +150,10 @@
   .wx-home-desktop .wh44{padding-inline:16px}
 }
 @container (width >= 1280px){
-  .wx-home-desktop{--rail:336px;--gutter:36px;--content:1200px}
+  .wx-home-desktop{--rail:240px;--gutter:32px;--content:1200px}
 }
 @container (width >= 1440px){
-  .wx-home-desktop{--content:1296px}
+  .wx-home-desktop{--content:1200px}
 }
 
 .wx-home :is([data-part="Items"],[data-part="Cards"],[data-part="wrap"],[data-part="Layout"],[data-part="Game row"]),
@@ -166,7 +166,10 @@
 .wx-home [data-part="Grid"]{grid-template-rows:none;grid-auto-rows:auto;column-gap:16px}
 .wx-home-mobile .wh246{min-width:0;width:100%;max-width:none}
 .wx-home-mobile .wh309{max-width:100%;white-space:normal}
-.wx-home-mobile .wh308,.wx-home-mobile [data-part="Footer/App banner"]{height:auto;min-height:192px}
+.wx-home-mobile [data-part="Footer/App banner"]{height:auto;min-height:192px}
+@container (width >= 360px){
+  .wx-home [data-part="Grid"] [data-part="Link"]{height:16px}
+}
 @container (width < 380px){
   .wx-home-mobile .wh302{gap:4px}
   .wx-home-mobile .wh305{flex-basis:146px}
@@ -190,15 +193,14 @@
 .wx-home-mobile .wh225,.wx-home-desktop .wh322{width:100%;height:100%}
 .wx-home-mobile .wh87{left:auto;right:0;max-width:100%}
 .wx-home-mobile .wh154{gap:min(240px,55%)}
-.wx-home [data-part="Gradient/Welcome"]{background:radial-gradient(78% 102% at 50% 0%,#233c83,#1c2f67 50%,#14224a)}
+
 .wx-home [data-part="Mask group"]>*{overflow:hidden}
 .wx-home .wx-art-slot[data-failed]{outline:1px dashed currentColor;outline-offset:-1px}
-.wx-home details[data-part="Accordion"]{display:block;max-height:none;min-height:0}
+.wx-home details[data-part="Accordion"]{display:block;min-height:0;overflow:auto;scrollbar-width:thin}
 .wx-home details summary{list-style:none;cursor:pointer}
 .wx-home details summary::-webkit-details-marker{display:none}
 .wx-home details[open] summary{margin-bottom:8px}
 .wx-home details:not([open]) summary [data-part="Icon ➡️"]{rotate:180deg}
-.wx-home-desktop .wh145{height:auto;min-height:48px;gap:2px;padding-bottom:0}
 .wx-home-desktop .wh137{--home-tt-primary:var(--widget-ink);--home-tt-secondary:var(--widget-ink);--progress-color:var(--widget-ink)}
 .wx-home-desktop .wh137 :is(.wh140,.wh143,.wh144,.wh147,.wh149){color:var(--widget-ink)}
 .wx-home-desktop .wh137 .wx-progress{--progress-track:color-mix(in srgb,var(--widget-ink) 18%,transparent);--progress-indicator-primary:var(--widget-ink)}
@@ -215,8 +217,8 @@
   max-width: 46%;
 }
 .wx-home [data-part="Slider"] > [data-part="Image/Single"] img { object-fit: contain; }
-.wx-home [data-part="Logo"] > .brand-logo { height: 28px; width: 88px; object-fit: contain; object-position: left center; }
-.wx-home-mobile [data-part="Logo"] > .brand-logo { width: 28px; }
+.wx-home [data-part="Logo"] > .brand-logo { height: 40px; width: 120px; object-fit: contain; object-position: left center; }
+.wx-home-mobile [data-part="Logo"] > .brand-logo { width: 34px; }
 
 /* Fit whole tiles at rest, keeping all games accessible by scrolling. */
 .wx-home [data-part="1 row"] {
@@ -236,3 +238,25 @@
 @container (min-width: 1076px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 8; } }
 @container (min-width: 1212px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 9; } }
 .wx-home .brand-composite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+.wx-home [data-part="1 row"] {width:100%}
+@container (width <= 411px) {
+  .wx-home-mobile [data-part="1 row"] > [data-part="Thumb/Default"] {width:136px}
+}
+
+/* Reference frames use inside strokes, without extra space in the flow. */
+.wx-home :is([data-part="Card / Lottery-tournament"],[data-part="Card / Winning-now"] > .wh328,[data-part="Card / Winning-now"] > .wh231),
+.wx-home-mobile .wh81,.wx-home-desktop .wh187 {
+  outline:1px solid;outline-color:var(--home-br-primary);outline-offset:-1px;border-width:0;
+}
+.wx-home[data-border=false] * {outline-color:transparent}
+.wx-home-mobile[data-brand="sc"] .wh296,.wx-home-mobile[data-brand="bb"] .wh296 {min-height:172px}
+.wx-home[data-brand="bb"] [data-part="Card / Welcome bonus"] > :first-child {min-height:327px}
+/* The BB 2xs frame leaves 20px below its shorter footer. */
+@container preview (width:360px) {
+  .wx-home-mobile[data-brand="bb"]>.wh0 {padding-bottom:20px}
+}
+@container preview (width >= 1920px) {
+  .wx-home-desktop .wh96 {width:1138px}
+  .wx-home-desktop [data-part="1 row"] > [data-part="Thumb/Default"] {width:136px}
+}

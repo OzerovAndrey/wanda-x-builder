@@ -1,4 +1,4 @@
-"""Pack the two WandaX LogIn design contexts without copying any image data."""
+"""Pack WandaX Home contexts without image data. Pass mobile then desktop for MB, SC, BB, XON in order."""
 import json,re,sys
 from pathlib import Path
 from html.parser import HTMLParser
@@ -112,15 +112,21 @@ class Home(HTMLParser):
         self.assets={}
         self.tree=[]
         self.stack=[]
-        s=Path(path).read_text().split('export default function')[1].split('return (',1)[1].split('\n  );')[0]
+        s=Path(path).read_text().split('export default function')[1].split('return (',1)[1].split('\n);')[0].split('\n  );')[0]
         s=re.sub(r'src=\{(\w+)\}',r'src="\1"',s)
         s=re.sub(r'\{`([^`]*)`\}',r'\1',s)
         def inline(m):
             value=m[1]
+            if 'radialGradient' in value:
+                stops=re.findall("stop-color='([^']+)' offset='([^']+)'",value)
+                colors=','.join(c+' '+str(float(offset)*100)+'%' for c,offset in stops)
+                return 'gradient="radial-gradient(77.64% 101.38% at 50% -1.38%,'+colors+')"'
             if 'linear-gradient' in value:
                 return 'gradient="'+value.split('"')[1].replace('\\\\/','-').replace('--','--home-')+'"'
             return 'container="size"' if 'containerType' in value else ''
         s=re.sub(r'style=\{\{ (.*?) \}\}',inline,s)
+        s=re.sub('<(Button|Divider|Navigator) ',r'<div data-name="\1" ',s)
+        self.frame=re.search('data-node-id="([^"]+)',s)[1]
         self.feed(s)
         assert not self.stack and len(self.tree)==1
     def handle_starttag(self,tag,attrs):
@@ -134,6 +140,8 @@ class Home(HTMLParser):
             node=next(i for _,i in reversed(self.stack) if i)
             node=self.assets.setdefault(a['src'],node)
             name='@'+node
+        if len(sys.argv)==9 and name in ('Logo','prize_global_open','welcome_bonus_bottom_chip','welcome_bonus_top_chip'):
+            name+='@'+a['data-node-id']
         style=self.styles.setdefault(code,len(self.styles))
         row=[style,name,[]]
         (self.stack[-1][0][2] if self.stack else self.tree).append(row)
@@ -141,6 +149,51 @@ class Home(HTMLParser):
     def handle_data(self,data):
         if data.strip():self.stack[-1][0][2].append(data.strip())
     def handle_endtag(self,tag):self.stack.pop()
+# Pack per-product contexts, keeping responsive hooks from the reference layouts.
+import difflib
+def flat(t):
+    if isinstance(t,str):return
+    yield t
+    for child in t[2]:yield from flat(child)
+def norm(t):return '@' if t[1].startswith('@') else t[1].split('@')[0]
+def products(files):
+    folder=Path('src/figma')
+    ruleset={}
+    result={}
+    for i,path in enumerate(files):
+        device=['mobile','desktop'][i%2]
+        brand=['mb','sc','bb','xon'][i//2]
+        original=json.loads((folder/('home-'+device+'.json')).read_text())
+        original_css=(folder/('home-'+device+'.css')).read_text().splitlines()
+        h=Home(path)
+        root=h.tree[0]
+        a,b=list(flat(original)),list(flat(root))
+        aliases={}
+        matcher=difflib.SequenceMatcher(None,list(map(norm,a)),list(map(norm,b)),autojunk=False)
+        for start,end,count in matcher.get_matching_blocks():
+            for n in range(count):
+                aliases[id(b[end+n])]=a[start+n]
+        styles=list(h.styles)
+        for node in b:
+            old=aliases.get(id(node))
+            if node[1] in ('Button','Divider','Navigator') and not node[2]:
+                assert old and old[1]==node[1],node
+                node[2]=old[2]
+                if node[1]=='Divider':node[2][0][2]=[]
+                for sub in list(flat(node))[1:]:
+                    code=original_css[sub[0]].split('{',1)[1][:-1]
+                    sub.append(ruleset.setdefault(code,len(ruleset)))
+            if node[1]=='Button':assert old and old[1]=='Button'
+            code=styles[node[0]]
+            node[0]=old[0] if old else -1
+            node.append(ruleset.setdefault(code,len(ruleset)))
+        result.setdefault(brand,{})[device]=dict(frame=h.frame,tree=root)
+        print(brand,device,h.frame,len(b))
+    (folder/'product-homes.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
+    (folder/'product-homes.css').write_text(''.join('.wx-home .ph'+str(n)+'{'+s+'}\n' for s,n in ruleset.items()))
+if len(sys.argv)==9:
+    products(sys.argv[1:])
+    sys.exit()
 for file,kind in zip(sys.argv[1:],['mobile','desktop']):
     h=Home(file)
     print(kind,len(h.styles),len(h.assets))

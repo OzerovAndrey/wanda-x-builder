@@ -7,22 +7,13 @@ import {Dimensions,Rulers,type Size} from './Viewport';
 import { createContext, useContext, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
-import artwork from '../figma/home-artwork.json';
+import homes from '../figma/product-homes.json';
 import { ink, mix, paint, product, type Design } from './product';
-import mobile from '../figma/home-mobile.json';
-import desktopHome from '../figma/home-desktop.json';
-import '../figma/home-mobile.css';
-import '../figma/home-desktop.css';
+import '../figma/product-homes.css';
 
-type Layer = [number,string,(string|Layer)[]];
+type Layer = [number,string,(string|Layer)[],number];
 const LoadAll=createContext(false);
-const ArtworkBrand=createContext<Design['brand']>('xon');
-const slots:Record<string,string>=artwork.slots;
-const assets:Record<string,{src:string}&Record<Design['brand'],string>>=artwork.assets;
-function resolveArt(slot:string,brand:Design['brand']){
-  const asset=assets[slots[slot]];
-  return asset ? asset.src+'/'+asset[brand] : 'home/'+slot;
-}
+const Region=createContext<{brand:Design['brand'];style:CSSProperties}|null>(null);
 const cache = new Map<string,string>();
 const pending = new Map<string,Set<(url:string)=>void>>();
 let timer=0, fetching=false;
@@ -48,7 +39,7 @@ async function flush(){
   }finally{fetching=false; if(pending.size)timer=window.setTimeout(flush,150)}
 }
 function Artwork({id:slot,css}:{id:string;css:string}){
-  const id=resolveArt(slot,useContext(ArtworkBrand));
+  const id='home/'+slot;
   const eager=useContext(LoadAll);
   const [requested,start]=useState(false);
   const [loaded,ready]=useState(false);
@@ -81,14 +72,18 @@ function label(node:string|Layer):string{
   return typeof node==='string'?node:node[2].map(label).join('');
 }
 function Instance({layer,device}:{layer:Layer;device:Device}){
-  const [style,name,children]=layer;
-  const css='wh'+style;
-  if(name.startsWith('@'))return <Artwork css={css} id={name.slice(1)}/>;
+  const [style,raw,children,rule]=layer;
+  const region=useContext(Region);
+  const [name,artId]=raw.split('@');
+  const css='wh'+style+' ph'+rule;
+  if(!name && artId)return <Artwork css={css} id={artId}/>;
   const parts=children.filter((child):child is Layer=>Array.isArray(child));
-  const attrs={'data-part':name||undefined,'data-component':pages[name]};
+  const inverse=region && ['Header/2xs','Header/2xl','Sidebar/Desktop','Footer/3xs','Footer/xl','TabBar'].includes(name);
+  const attrs={'data-part':name||undefined,'data-component':pages[name],
+    ...(inverse?{'data-brand':region.brand,'data-theme':'inverse',style:region.style}:{})};
   if(name==='Logo'||name==='prize_global_open'||name==='welcome_bonus_bottom_chip'||name==='welcome_bonus_top_chip'){
     const logo=name==='Logo';
-    return <div {...attrs} className={css}><Artwork css={logo?'brand-logo':'brand-composite'} id={logo?device+'Logo':name}/></div>;
+    return <div {...attrs} className={css}><Artwork css={logo?'brand-logo':'brand-composite'} id={artId}/></div>;
   }
   if(name==='Accordion')return <details {...attrs} className={css} open>
     <summary><Instance layer={parts[0]} device={device}/></summary>
@@ -130,15 +125,20 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
     {visible.map((child,i)=>typeof child==='string'?child:<Instance key={i} layer={child} device={device}/>)}
   </div>;
 }
-const Home=memo(function Home({desktop}:{desktop:boolean}){
-  return <Instance device={desktop?'desktop':'mobile'} layer={(desktop?desktopHome:mobile) as Layer}/>;
+const Home=memo(function Home({desktop,brand}:{desktop:boolean;brand:Design['brand']}){
+  const device=desktop?'desktop':'mobile';
+  const page=homes[brand][device];
+  return <Instance device={device} layer={page.tree as unknown as Layer}/>;
 });
-function theme(d:Design){
+function theme(d:Design,chrome=false){
   const p=paint(d,d.primary);
   const vars:Record<string,string>={};
   const apply=(names:string,value:string)=>names.split(' ').forEach(k=>vars['--home-'+k]=value);
   for(const [key,token] of Object.entries(bindings.tokens))vars['--home-'+key]='var(--'+token+')';
   const preset=product(d.brand,d.theme);
+  vars['--home-thumb-borderradius']='var(--thumb-general-border-radius)';
+  if(!chrome && (d.brand==='mb'||d.brand==='sc') && d.surface===preset.surface)
+    vars['--home-sidebar-bg']='var(--cstm-sidebar-bg-inverse)';
   if(d.heading!==preset.heading)vars['--font-family-heading']=d.heading+', sans-serif';
   if(d.font!==preset.font)vars['--font-family-default']=d.font+', sans-serif';
   if(d.pill!==preset.pill)for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
@@ -180,6 +180,8 @@ function theme(d:Design){
   return vars as CSSProperties;
 }
 export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
+  const region=(d.brand==='mb'||d.brand==='sc') && d.theme==='default'
+    ?{brand:d.brand,style:theme(d,true)}:null;
   const stage=useRef<HTMLDivElement>(null);
   const [room,resize]=useState({w:0,h:0});
   const width=full?room.w:size.w||room.w;
@@ -240,8 +242,8 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
         {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
         <div className="home-frame" style={{zoom:scale,width,height}}>
-        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme={d.theme} style={theme(d)}>
-          <LoadAll.Provider value={audit}><ArtworkBrand.Provider value={d.brand}><Home desktop={desktop}/></ArtworkBrand.Provider></LoadAll.Provider>
+        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-frame={homes[d.brand][desktop?'desktop':'mobile'].frame} data-brand={d.brand} data-theme={d.theme} style={theme(d)}>
+          <LoadAll.Provider value={audit}><Region.Provider value={region}><Home desktop={desktop} brand={d.brand}/></Region.Provider></LoadAll.Provider>
         </div>
         </div>
       </div>}
