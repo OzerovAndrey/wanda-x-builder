@@ -1,3 +1,4 @@
+import './home-bindings.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 for(const [device,id,layout,header,footer] of [

@@ -1,6 +1,10 @@
+import {Button,type ButtonProps} from '../components/Button/Button';
+import {Divider} from '../components/Divider/Divider';
+import {Progress} from '../components/Progress/Progress';
+import bindings from '../figma/home-bindings.json';
 import {createPortal} from 'react-dom';
 import {Dimensions,Rulers,type Size} from './Viewport';
-import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createContext, useContext, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
 import { ink, mix, paint, type Design } from './product';
@@ -10,15 +14,18 @@ import '../figma/home-mobile.css';
 import '../figma/home-desktop.css';
 
 type Layer = [number,string,(string|Layer)[]];
+const LoadAll=createContext(false);
 const cache = new Map<string,string>();
 const pending = new Map<string,Set<(url:string)=>void>>();
 let timer=0, fetching=false;
 async function flush(){
   if(fetching || !pending.size || !getToken())return;
+  const token=getToken();
   fetching=true;
   const ids=[...pending.keys()].slice(0,42);
   try{
     const urls=await homeArtwork(ids);
+    if(token!==getToken())return;
     for(const id of ids){
       const url=urls[id];
       if(url)cache.set(id,url);
@@ -26,47 +33,105 @@ async function flush(){
       pending.delete(id);
     }
   }catch{
-    pending.forEach(list=>list.forEach(f=>f('')));
-    pending.clear();
+    if(token!==getToken())return;
+    for(const id of ids){pending.get(id)?.forEach(f=>f(''));pending.delete(id)}
   }finally{fetching=false; if(pending.size)timer=window.setTimeout(flush,150)}
 }
 function Artwork({id,css}:{id:string;css:string}){
+  const eager=useContext(LoadAll);
+  const [loaded,ready]=useState(false);
   const [url,set]=useState(cache.get(id));
   const el=useRef<HTMLSpanElement>(null);
   useEffect(()=>{
     if(url!==undefined || !el.current || !getToken())return;
-    const obs=new IntersectionObserver(entries=>{
-      if(!entries.some(x=>x.isIntersecting))return;
-      obs.disconnect();
+    function request(){
       const hit=cache.get(id);
       if(hit)return set(hit);
       if(!pending.has(id))pending.set(id,new Set());
       pending.get(id)!.add(set);
       clearTimeout(timer);
       timer=window.setTimeout(flush,60);
+    }
+    const obs=new IntersectionObserver(entries=>{
+      if(entries.some(x=>x.isIntersecting)){obs.disconnect();request()}
     },{rootMargin:'350px'});
-    obs.observe(el.current);
+    if(eager)request();else obs.observe(el.current);
     return ()=>{obs.disconnect();pending.get(id)?.delete(set);if(!pending.get(id)?.size)pending.delete(id)};
-  },[id,url]);
-  return url?<img className={css} alt="" src={url} onError={()=>{cache.delete(id);set('')}}/>:
-    <span ref={el} className={css+' wx-art-slot'} data-failed={url===''||undefined}/>;
+  },[id,url,eager]);
+  return url?<img data-art={loaded?"loaded":"pending"} onLoad={()=>ready(true)} className={css} alt="" src={url} onError={()=>{cache.delete(id);set('')}}/>:
+    <span data-art={url===''?"failed":"pending"} ref={el} className={css+' wx-art-slot'} data-failed={url===''||undefined}/>;
 }
 
-function Instance({layer}:{layer:Layer}){
+const pages:Record<string,string>=bindings.pages;
+type Device='mobile'|'desktop';
+function label(node:string|Layer):string{
+  return typeof node==='string'?node:node[2].map(label).join('');
+}
+function Instance({layer,device}:{layer:Layer;device:Device}){
   const [style,name,children]=layer;
   const css='wh'+style;
   if(name.startsWith('@'))return <Artwork css={css} id={name.slice(1)}/>;
-  return <div className={css} data-part={name||undefined}>
-    {children.map((child,i)=>typeof child==='string'?child:<Instance key={i} layer={child}/>)}
+  const parts=children.filter((child):child is Layer=>Array.isArray(child));
+  const attrs={'data-part':name||undefined,'data-component':pages[name]};
+  if(name==='Accordion')return <details {...attrs} className={css} open>
+    <summary><Instance layer={parts[0]} device={device}/></summary>
+    {parts.slice(1).map((child,i)=><Instance key={i} layer={child} device={device}/>)}
+  </details>;
+  if(name==='Button'){
+    const spec=(bindings[device] as Record<number,Pick<ButtonProps,'size'|'variant'|'disabled'>&{layout:CSSProperties}>)[style];
+    const {layout,...props}=spec;
+    const wrapped=parts[0]?.[1]==='Wrapper';
+    const contents=wrapped?parts[0][2]:parts;
+    const icon=(match:string)=>{
+      const part=contents.find((x):x is Layer=>Array.isArray(x)&&x[1]===match);
+      return part?<Instance layer={part} device={device}/>:undefined;
+    };
+    const badge=parts.find(x=>x[1]==='Badge/Counter');
+    return <Button {...attrs} {...props} style={layout} iconOnly={!wrapped}
+      startIcon={icon('⬅️ Icon')} endIcon={icon('Icon ➡️')} badge={badge?Number(label(badge)):undefined}
+      aria-label={wrapped?undefined:parts[0][1]}>
+      {wrapped?label(parts[0]):<Instance layer={parts[0]} device={device}/>}
+    </Button>;
+  }
+  if(name==='Divider')return <div {...attrs} className={css}>
+    <Divider orientation={parts[0][1].includes('⬆')?'vertical':'horizontal'}/>
+  </div>;
+  if(pages[name]==='progress'){
+    const amount=parts.find(x=>x[1]===''&&label(x).includes('/'));
+    const [done,total]=amount?label(amount).split('/').map(Number):[];
+    const caption=parts.find(x=>!x[1]&&x!==amount);
+    return <div {...attrs} className={css}><Progress part="Progress/Default" v={{
+      Size:'sm',Variant:'Primary',Label:String(!!caption),Caption:caption?label(caption):'',
+      Value:String(!!amount),Amount:amount?label(amount):'',
+      ...(total?{Percent:String(done*100/total)}:{})
+    }}/></div>;
+  }
+  // Figma's render endpoint composites all fills of one node.
+  const visible=children.filter((child,i)=>typeof child==='string'||!child[1].startsWith('@')||
+    children.findIndex(x=>Array.isArray(x)&&x[1]===child[1])===i);
+  return <div className={css} {...attrs}>
+    {visible.map((child,i)=>typeof child==='string'?child:<Instance key={i} layer={child} device={device}/>)}
   </div>;
 }
 const Home=memo(function Home({desktop}:{desktop:boolean}){
-  return <Instance layer={(desktop?desktopHome:mobile) as Layer}/>;
+  return <Instance device={desktop?'desktop':'mobile'} layer={(desktop?desktopHome:mobile) as Layer}/>;
 });
 function theme(d:Design){
   const p=paint(d,d.primary);
   const vars:Record<string,string>={'--font-family-heading':d.heading+', sans-serif','--font-family-default':d.font+', sans-serif'};
   const apply=(names:string,value:string)=>names.split(' ').forEach(k=>vars['--home-'+k]=value);
+  for(const [key,token] of Object.entries(bindings.tokens))vars['--home-'+key]='var(--'+token+')';
+  for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
+  for(const state of ['default','hover','active']){
+    const fill=paint(d,state==='default'?d.primary:mix(d.primary,state==='hover'?'#ffffff':'#000000',.09));
+    const secondary=mix(d.surface,d.secondary,state==='default'?.23:state==='hover'?.32:.4);
+    vars['--btn-accent-bg-'+state]=fill.fill;
+    vars['--btn-accent-br-'+state]=fill.line;
+    vars['--btn-accent-color-'+state]=fill.text;
+    vars['--btn-accent-box-shadow-'+state]='0 4px 12px '+fill.shade;
+    vars['--btn-secondary-bg-'+state]=secondary;
+    vars['--btn-secondary-color-'+state]=ink(secondary);
+  }
   vars['--draft-name']=JSON.stringify(d.name);
   apply('layout-bg',d.background);
   apply('header-bg sidebar-bg footer-bg tabbar-fill bg-neutral-100 accordion-bg navigation-item-bg-default',d.surface);
@@ -83,10 +148,11 @@ function theme(d:Design){
   apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
   apply('btn-secondary-color-default',ink(mix(d.surface,d.secondary,.23)));
   apply('cstm-card-bg-gradientaccent-start',paint(d,d.secondary).start);
+  vars['--widget-ink']=ink(d.secondary);
   apply('cstm-card-bg-gradientaccent-end',paint(d,d.secondary).end);
   apply('thumb-borderradius card-borderradius borderradius-lg lotterytournament-general-borderradius',d.radius+'px');
   apply('btn-borderradius-md btn-borderradius-sm btn-borderradius-lg',d.pill+'px');
-  vars['--product-shadow']='0 4px 12px '+p.shade;
+
   return vars as CSSProperties;
 }
 export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
@@ -99,8 +165,24 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
   const scale=full||!room.w?1:Math.min(fitWidth,room.h/height);
   const [revision,retry]=useState(0);
 
-  const [connect,open]=useState(false);
   const linked=!!getToken();
+  const [audit,inspect]=useState(false);
+  const [counts,count]=useState({total:0,loaded:0,failed:0});
+  useEffect(()=>{
+    if(!linked)return;
+    const root=stage.current!;
+    const update=()=>{
+      const slots=[...root.querySelectorAll<HTMLElement>('[data-art]')];
+      count({total:slots.length,loaded:slots.filter(x=>x.dataset.art==='loaded').length,
+        failed:slots.filter(x=>x.dataset.art==='failed').length});
+    };
+    const observer=new MutationObserver(update);
+    observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['data-art']});
+    update();
+    return ()=>observer.disconnect();
+  },[linked]);
+  const [connect,open]=useState(false);
+
   useEffect(()=>{
     const target=stage.current!;
     const obs=new ResizeObserver(()=>{
@@ -108,15 +190,19 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       resize({w:Math.max(1,target.clientWidth-inset),h:Math.max(1,target.clientHeight-inset)});
     });
     obs.observe(target);
-    const refresh=()=>{if(linked!==!!getToken())retry(i=>i+1)};
+    const refresh=()=>{if(linked!==!!getToken()){cache.clear();inspect(false);retry(i=>i+1)}};
     window.addEventListener('focus',refresh);
     window.addEventListener('storage',refresh);
     return ()=>{obs.disconnect();window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh)};
   },[full,linked]);
   const info=<div className="home-info">
       <span>{width} × {height} px · {Math.round(scale*100)}%</span>
-      <span className="home-error">{t('Some artwork is unavailable','Частина графіки недоступна')}</span>
-      {linked && <button onClick={()=>{cache.clear();retry(i=>i+1)}}>{t('Retry','Повторити')}</button>}
+      {linked && audit && <span role="status">{t('Images','Зображення')} {counts.loaded}/{counts.total}</span>}
+      {linked && !audit && <button onClick={()=>inspect(true)}>{t('Check all images','Перевірити всі зображення')}</button>}
+      {linked && counts.failed>0 && <>
+        <span role="alert">{t('Unavailable','Недоступно')} · {counts.failed}</span>
+        <button onClick={()=>{retry(i=>i+1)}}>{t('Retry','Повторити')}</button>
+      </>}
       <button onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
     </div>;
   return <div className="home-stage">
@@ -125,8 +211,8 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
         {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
         <div className="home-frame" style={{zoom:scale,width,height}}>
-        <div key={revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
-          <Home desktop={desktop}/>
+        <div key={String(desktop)+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
+          <LoadAll.Provider value={audit}><Home desktop={desktop}/></LoadAll.Provider>
         </div>
         </div>
       </div>}
@@ -138,7 +224,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       if(!input.value.trim())return;
       setToken(input.value);
       input.value='';
-      cache.clear();open(false);retry(i=>i+1);
+      cache.clear();inspect(false);open(false);retry(i=>i+1);
     }}>
       <strong>{t('How to load images from Figma','Як підключити зображення з Figma')}</strong>
       <ol>
@@ -153,7 +239,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       <small>{t('Saved in this browser for Builder and Libraries. Use a trusted device and keep your token private.','Токен зберігається в цьому браузері для білдера й бібліотек. Використовуйте довірений пристрій і нікому не передавайте токен.')}</small>
       <button className="lib-form__btn">{t('Save and connect','Зберегти й підключити')}</button>
       <button type="button" className="lib-form__btn" onClick={()=>open(false)}>{t('Cancel','Скасувати')}</button>
-      {linked && <button type="button" className="lib-form__btn" onClick={()=>{setToken('');cache.clear();open(false);retry(i=>i+1)}}>{t('Disconnect','Відʼєднати')}</button>}
+      {linked && <button type="button" className="lib-form__btn" onClick={()=>{setToken('');cache.clear();inspect(false);open(false);retry(i=>i+1)}}>{t('Disconnect','Відʼєднати')}</button>}
     </form>}
   </div>
 }
