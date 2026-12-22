@@ -2,14 +2,14 @@
    Everything inside .canvas is painted with Wanda-X tokens. */
 * { box-sizing: border-box; }
 :root {
-  --ui-bg: #f5f6fb;
+  --ui-bg: #f4f4f5;
   --ui-surface: #ffffff;
-  --ui-ink: #1f2433;
-  --ui-ink-2: #5a6075;
-  --ui-ink-3: #8a90a3;
-  --ui-line: #eceef5;
-  --ui-primary: #5b5bd6;
-  --ui-primary-soft: #ecebff;
+  --ui-ink: #18181b;
+  --ui-ink-2: #52525b;
+  --ui-ink-3: #a1a1aa;
+  --ui-line: #e4e4e7;
+  --ui-primary: #2563eb;
+  --ui-primary-soft: #ebebee;
   --ui-mint: #e3f6ef;
   --ui-peach: #fff0e6;
   --ui-sky: #e6f1ff;
@@ -17,47 +17,48 @@
   --ui-radius-sm: 12px;
   --ui-shadow: none;
   --ui-shadow-sm: none;
-  --ui-strong: #3d3a9e;
-  --ui-field: #f3f4f9;
-  --ui-hover: #fafaff;
-  --ui-bar: rgba(245, 246, 251, 0.85);
-  --ui-code: #f0efff;
-  --ui-primary-soft-2: #dedcff;
+  --ui-strong: #18181b;
+  --ui-field: #f4f4f5;
+  --ui-hover: #fafafa;
+  --ui-bar: rgba(244, 244, 245, 0.85);
+  --ui-code: #f4f4f5;
+  --ui-primary-soft-2: #dedee3;
   --ui-card: #ffffff;
-  --ui-track: #dcdfea;
-  --ui-hair: #e6e8ef;
+  --ui-track: #d4d4d8;
+  --ui-hair: #e4e4e7;
   --ui-note-ink: #7a4a1f;
   --wx-ink: #000;
-  /* Page around the frame, its glow and focus ring. Palettes override these. */
-  --ui-page: color-mix(in srgb, var(--ui-primary) 8%, var(--ui-bg));
-  --ui-glow: color-mix(in srgb, var(--ui-primary) 16%, transparent);
-  --ui-focus: #c9c6ff;
+  /* Page around the frame, its glow and focus ring. */
+  --ui-page: #e9e9ec;
+  --ui-glow: transparent;
+  --ui-focus: #a1a1aa;
   color-scheme: light;
 }
 /* Builder's own dark theme (shell only; DS previews keep their brand/theme colours). */
 html[data-ui='dark'] {
-  --ui-bg: #111319;
-  --ui-surface: #1a1d26;
-  --ui-card: #1a1d26;
-  --ui-ink: #eceef5;
-  --ui-ink-2: #a8adbf;
-  --ui-ink-3: #7c8296;
-  --ui-line: #2a2e3b;
-  --ui-primary: #8b8bf5;
-  --ui-primary-soft: #2a2950;
-  --ui-primary-soft-2: #34336a;
-  --ui-strong: #c9c8ff;
-  --ui-field: #242836;
-  --ui-hover: #20232e;
-  --ui-bar: rgba(17, 19, 25, 0.85);
-  --ui-code: #1f1e3a;
+  --ui-bg: #0f0f11;
+  --ui-surface: #18181b;
+  --ui-card: #18181b;
+  --ui-ink: #f4f4f5;
+  --ui-ink-2: #a1a1aa;
+  --ui-ink-3: #71717a;
+  --ui-line: #27272a;
+  --ui-primary: #6b9bff;
+  --ui-primary-soft: #2a2a2f;
+  --ui-primary-soft-2: #3a3a40;
+  --ui-strong: #fafafa;
+  --ui-field: #222226;
+  --ui-hover: #1d1d20;
+  --ui-bar: rgba(15, 15, 17, 0.85);
+  --ui-code: #222226;
   --ui-mint: #1b2e2a;
   --ui-peach: #33261c;
   --ui-note-ink: #f3c7a2;
-  --ui-track: #3a3f50;
-  --ui-hair: #2f3342;
-  --ui-focus: #4b4a8f;
+  --ui-track: #3f3f46;
+  --ui-hair: #2e2e33;
+  --ui-focus: #52525b;
   color-scheme: dark;
+  --ui-page: #09090b;
 }
 html, body { margin: 0; }
 /* Library icon default size; containers (Button, cards) override it. */
