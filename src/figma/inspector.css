@@ -52,9 +52,11 @@
   max-width: none;
 }
 .fig-meta {
-  display: flex;
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 12px;
   align-items: center;
-  justify-content: space-between;
+  justify-items: start;
   font: var(--text-sm);
   color: var(--ui-ink-2);
 }
