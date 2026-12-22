@@ -39,12 +39,14 @@ async function flush(){
 }
 function Artwork({id,css}:{id:string;css:string}){
   const eager=useContext(LoadAll);
+  const [requested,start]=useState(false);
   const [loaded,ready]=useState(false);
   const [url,set]=useState(cache.get(id));
   const el=useRef<HTMLSpanElement>(null);
   useEffect(()=>{
     if(url!==undefined || !el.current || !getToken())return;
     function request(){
+      start(true);
       const hit=cache.get(id);
       if(hit)return set(hit);
       if(!pending.has(id))pending.set(id,new Set());
@@ -59,7 +61,7 @@ function Artwork({id,css}:{id:string;css:string}){
     return ()=>{obs.disconnect();pending.get(id)?.delete(set);if(!pending.get(id)?.size)pending.delete(id)};
   },[id,url,eager]);
   return url?<img data-art={loaded?"loaded":"pending"} onLoad={()=>ready(true)} className={css} alt="" src={url} onError={()=>{cache.delete(id);set('')}}/>:
-    <span data-art={url===''?"failed":"pending"} ref={el} className={css+' wx-art-slot'} data-failed={url===''||undefined}/>;
+    <span data-art={url===''?"failed":requested?"pending":"idle"} ref={el} className={css+' wx-art-slot'} data-failed={url===''||undefined}/>;
 }
 
 const pages:Record<string,string>=bindings.pages;
@@ -167,13 +169,13 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
 
   const linked=!!getToken();
   const [audit,inspect]=useState(false);
-  const [counts,count]=useState({total:0,loaded:0,failed:0});
+  const [counts,count]=useState({total:0,active:0,loaded:0,failed:0});
   useEffect(()=>{
     if(!linked)return;
     const root=stage.current!;
     const update=()=>{
       const slots=[...root.querySelectorAll<HTMLElement>('[data-art]')];
-      count({total:slots.length,loaded:slots.filter(x=>x.dataset.art==='loaded').length,
+      count({total:slots.length,active:slots.filter(x=>x.dataset.art==='pending').length,loaded:slots.filter(x=>x.dataset.art==='loaded').length,
         failed:slots.filter(x=>x.dataset.art==='failed').length});
     };
     const observer=new MutationObserver(update);
@@ -195,17 +197,22 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
     window.addEventListener('storage',refresh);
     return ()=>{obs.disconnect();window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh)};
   },[full,linked]);
+  const loading=linked && (counts.active>0 || (audit && counts.loaded+counts.failed<counts.total));
   const info=<div className="home-info">
       <span>{width} × {height} px · {Math.round(scale*100)}%</span>
-      {linked && audit && <span role="status">{t('Images','Зображення')} {counts.loaded}/{counts.total}</span>}
-      {linked && !audit && <button onClick={()=>inspect(true)}>{t('Check all images','Перевірити всі зображення')}</button>}
+      {linked && <span role="status" className="art-status">
+        {loading && <><i aria-hidden="true"/>{t('Loading images…','Завантаження зображень…')}</>}
+        {audit && <span>{!loading && t('Images ','Зображення ')}{counts.loaded}/{counts.total}</span>}
+      </span>}
+      {linked && !audit && <button type="button" onClick={()=>inspect(true)}>{t('Check all images','Перевірити всі зображення')}</button>}
       {linked && counts.failed>0 && <>
         <span role="alert">{t('Unavailable','Недоступно')} · {counts.failed}</span>
         <button onClick={()=>{retry(i=>i+1)}}>{t('Retry','Повторити')}</button>
       </>}
-      <button onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
+      <button type="button" aria-expanded={connect} onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
     </div>;
   return <div className="home-stage">
+    {full ? dock && createPortal(info,dock) : info}
     {!full && <Dimensions size={size} actual={{w:width,h:height}} change={change}/>}
     <div className="home-viewport" ref={stage}>
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
@@ -217,7 +224,6 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
         </div>
       </div>}
     </div>
-    {full ? dock && createPortal(info,dock) : info}
     {connect && <form className="home-connect lib-form" onSubmit={e=>{
       e.preventDefault();
       const input=e.currentTarget.querySelector('input')!;

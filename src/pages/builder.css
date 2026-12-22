@@ -37,7 +37,14 @@
 .home-viewport{min-width:0;overflow:auto;display:flex}
 .home-frame{position:relative;margin:auto;flex:none;outline:1px solid var(--ui-line);overflow:hidden}
 .home-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;color:var(--ui-ink-2);background:var(--ui-surface)}
-.home-info button{padding:3px 8px}
+.home-info{position:relative;z-index:2}
+.home-info button{padding:6px 12px;cursor:pointer}
+.home-info button:hover,.home-info button[aria-expanded=true]{background:var(--ui-strong);color:var(--ui-surface)}
+.art-status{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.art-status:empty{display:none}
+.art-status i{width:14px;height:14px;border:2px solid var(--ui-line);border-top-color:var(--ui-strong);border-radius:50%;animation:art-spin .8s linear infinite}
+@keyframes art-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.art-status i{animation:none}}
 .wx-home{height:100%;width:100%;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;font:14px/1.4 var(--font-family-default);color:var(--home-tt-primary);background:var(--home-layout-bg)}
 .wx-home *{box-sizing:border-box;border-width:0}
 .wx-home>.wh0{height:auto;min-height:100%}
@@ -62,7 +69,7 @@
 @media(max-width:640px){.studio-head h1{font-size:20px}.studio-head>button{padding:10px}.studio-tools section{padding:12px}.studio-head .seg button{padding:7px}}
 .wx-home [data-part="Footer/3xs"],.wx-home [data-part="Footer/xl"]{border-top-width:0}
 .wx-home-desktop>.wh0{background:linear-gradient(to right,var(--home-sidebar-bg) var(--rail),var(--home-layout-bg) var(--rail))}
-.home-connect {position:absolute;inset:auto 10px 54px;background:var(--ui-surface);padding:16px;border-radius:16px;box-shadow:0 6px 30px #0002;z-index:6}
+.home-connect {position:absolute;inset:54px 10px auto;background:var(--ui-surface);padding:16px;border-radius:16px;box-shadow:0 6px 30px #0002;z-index:6}
 .home-connect input {margin:10px 0}
 .home-connect button{margin-right:12px}
 .wx-home [data-part="Game thumbs - EXAMPLE"]:has(.wx-art-slot){background:linear-gradient(130deg,var(--home-bg-neutral-100),color-mix(in srgb,var(--home-core-brand30-400) 14%,var(--home-bg-neutral-100)))}
@@ -89,7 +96,7 @@
 .seed label{flex:1;grid-template-columns:1fr 78px;align-items:center}
 .seed label input{text-align:right}
 @media(max-width:1000px){.studio:not(.studio-full) .studio-head>div:first-child{width:100%}.studio:not(.studio-full) .studio-head{justify-content:flex-start}}
-.studio:not(.studio-full) .home-stage{grid-template-rows:auto minmax(0,1fr) auto}
+.studio:not(.studio-full) .home-stage{grid-template-rows:auto auto minmax(0,1fr)}
 .viewport-controls,.viewport-size{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .viewport-controls{padding:8px 12px;color:var(--ui-ink-2)}
 .viewport-controls button,.viewport-size input,.sized-preview>button{color:inherit;font:inherit;background:transparent;border:0;border-radius:8px;padding:6px}
@@ -114,7 +121,7 @@
 .wx-home-mobile [data-part="TabBar"],.wx-home-mobile .wh37>.wh38,.wx-home-mobile .wh37>.wh81,.wx-home-mobile .wh295{width:100%;max-width:none}
 .studio-full .demo-toggle{position:absolute;z-index:11;right:16px;bottom:16px;background:var(--ui-surface);color:var(--ui-strong);font:inherit;font-weight:700;border-radius:24px;padding:10px 16px;border:1px solid var(--ui-line);box-shadow:0 4px 20px #0003}
 .studio-full .home-info{padding:0}
-.studio-full .home-info span:first-child{width:100%}
+.studio-full .home-info>span:first-child{width:100%}
 .studio-full .home-connect{z-index:12;inset:0;margin:auto;height:fit-content;max-width:min(560px,96%)}
 .studio-full .home-viewport{overflow:hidden}
 @media(max-width:1023px){
