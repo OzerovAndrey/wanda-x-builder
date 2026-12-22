@@ -1,0 +1,643 @@
+{
+  "pages": {
+    "Layout/2xs": "layout",
+    "TabBar": "tabbar",
+    "TabBar/Item": "tabbar",
+    "Button": "button",
+    "Header/2xs": "header",
+    "Header/Balance": "header",
+    "Header/Welcome bonus": "header",
+    "Badge/Default": "badge",
+    "Timer": "timer",
+    "Badge/Counter": "badge",
+    "Slider": "slider",
+    "Image/Multi": "image",
+    "Image/Single": "image",
+    "Navigator": "navigator",
+    "Navigation": "navigation",
+    "Navigation/Item": "navigation",
+    "Section": "section",
+    "Heading": "heading",
+    "Thumb/Default": "thumb",
+    "Card / Welcome bonus": "cards",
+    "Gradient/Welcome": "cards",
+    "Segmented": "segmented",
+    "Segmented/Item": "segmented",
+    "Divider": "divider",
+    "Status": "status",
+    "Card / Welcome bonus / Arrow": "cards",
+    "Card / Bonus": "cards",
+    "Progress/Linear": "progress",
+    "Progress/Default": "progress",
+    "Card / Winning-now": "cards",
+    "Card / Sport": "cards",
+    "Card / Game previev": "cards",
+    "Card / Lottery-tournament": "cards",
+    "Card \\Thumb collection": "cards",
+    "Back/Special": "cards",
+    "Footer/3xs": "footer",
+    "Footer/App banner": "footer",
+    "Footer/Help banner": "footer",
+    "Link": "link",
+    "Accordion": "accordion",
+    "List": "list",
+    "Layout/3xl": "layout",
+    "Sidebar/Desktop": "sidebar",
+    "Banner/BonusMini": "banner",
+    "Menu": "menu",
+    "Dropdown": "dropdown",
+    "Header/2xl": "header",
+    "Tabs": "tabs",
+    "Tabs/Item/Navigation": "tabs",
+    "Footer/xl": "footer"
+  },
+  "tokens": {
+    "layout-bg": "layout-bg",
+    "tabbar-fill": "tab-bar-fill",
+    "tabbar-border": "tab-bar-border",
+    "tabbar-general-borderradius": "tab-bar-general-border-radius",
+    "fontweight-default": "font-weight-default",
+    "lineheight-textxs": "line-height-text-xs",
+    "tabbar-text-default": "tab-bar-text-default",
+    "header-bg": "header-bg",
+    "bg-neutral-alpha-100": "bg-neutral-alpha-100",
+    "header-balance-borderradius": "header-balance-border-radius",
+    "fontweight-strong": "font-weight-strong",
+    "lineheight-textmd": "line-height-text-md",
+    "tt-primary": "tt-primary",
+    "fontsize-textmd": "font-size-text-md",
+    "btn-accent-br-default": "btn-accent-br-default",
+    "accent1-default-alpha-200": "accent1-default-alpha-200",
+    "btn-height-md": "btn-height-md",
+    "btn-borderradius-md": "btn-border-radius-md",
+    "btn-accent-bg-start-default": "btn-accent-bg-start-default",
+    "btn-accent-bg-end-default": "btn-accent-bg-end-default",
+    "badge-gap-xs": "badge-gap-xs",
+    "badge-paddingh-xs": "badge-padding-h-xs",
+    "badge-borderradius": "badge-border-radius",
+    "badge-important-bgstart": "badge-important-bg-start",
+    "badge-important-bgend": "badge-important-bg-end",
+    "fontweight-stronger": "font-weight-stronger",
+    "fontsize-textxs": "font-size-text-xs",
+    "tt-secondary": "tt-secondary",
+    "btn-secondary-bg-default": "btn-secondary-bg-default",
+    "btn-secondary-br-default": "btn-secondary-br-default",
+    "badge-counter-important-bg": "badge-counter-important-bg",
+    "badge-counter-paddingh-md": "badge-counter-padding-h-md",
+    "badge-counter-important-color": "badge-counter-important-color",
+    "slider-paddingb-xs": "slider-padding-b-xs",
+    "slider-paddingl-xs": "slider-padding-l-xs",
+    "slider-paddingr-xs": "slider-padding-r-xs",
+    "slider-paddingt-xs": "slider-padding-t-xs",
+    "lineheight-headinglg": "line-height-heading-lg",
+    "fontsize-headinglg": "font-size-heading-lg",
+    "btn-paddingh-lg": "btn-padding-h-lg",
+    "btn-borderradius-lg": "btn-border-radius-lg",
+    "btn-gap-lg": "btn-gap-lg",
+    "fontweight-btn": "font-weight-btn",
+    "lineheight-textlg": "line-height-text-lg",
+    "btn-accent-color-default": "btn-accent-color-default",
+    "fontsize-textlg": "font-size-text-lg",
+    "navigator-gap": "navigator-gap",
+    "navigator-item-bg-default": "navigator-item-bg-default",
+    "navigator-item-borderradius": "navigator-item-border-radius",
+    "navigator-item-bg-active": "navigator-item-bg-active",
+    "layout-paddingh-xs": "layout-padding-h-xs",
+    "navigation-item-bg-default": "navigation-item-bg-default",
+    "navigation-item-borderradius": "navigation-item-border-radius",
+    "navigation-item-color-default": "navigation-item-color-default",
+    "heading-secondary-gap-3xs": "heading-secondary-gap-3xs",
+    "lineheight-headingmd": "line-height-heading-md",
+    "fontsize-headingmd": "font-size-heading-md",
+    "btn-paddingh-sm": "btn-padding-h-sm",
+    "btn-borderradius-sm": "btn-border-radius-sm",
+    "btn-gap-sm": "btn-gap-sm",
+    "btn-secondary-color-default": "btn-secondary-color-default",
+    "br-primary": "br-primary",
+    "timer-bg": "timer-bg",
+    "timer-gap": "timer-gap",
+    "timer-paddingh": "timer-padding-h",
+    "timer-borderradius": "timer-border-radius",
+    "cstm-card-bg-gradientdefault-start": "cstm-card-bg-gradient-default-start",
+    "cstm-card-bg-gradientdefault-end": "cstm-card-bg-gradient-default-end",
+    "deals-welcomecard-default-borderwidth": "deals-welcome-card-default-border-width",
+    "deals-welcomebonuscard-border-default": "deals-welcome-bonus-card-border-default",
+    "deals-welcomebonuscard-paddingh": "deals-welcome-bonus-card-padding-h",
+    "deals-welcomebonuscard-paddingv": "deals-welcome-bonus-card-padding-v",
+    "card-borderradius": "card-border-radius",
+    "deals-welcomebonuscard-color-primary": "deals-welcome-bonus-card-color-primary",
+    "lineheight-textsm": "line-height-text-sm",
+    "deals-welcomebonuscard-color-secondary": "deals-welcome-bonus-card-color-secondary",
+    "fontsize-textsm": "font-size-text-sm",
+    "segmented-bg": "segmented-bg",
+    "segmented-paddingh": "segmented-padding-h",
+    "segmented-paddingv": "segmented-padding-v",
+    "segmented-borderradius": "segmented-border-radius",
+    "segmented-item-bg-active": "segmented-item-bg-active",
+    "segmented-item-paddingh-sm": "segmented-item-padding-h-sm",
+    "segmented-item-borderradius": "segmented-item-border-radius",
+    "segmented-item-color-active": "segmented-item-color-active",
+    "segmented-item-color-default": "segmented-item-color-default",
+    "btn-accent-bg-disabled": "btn-accent-bg-disabled",
+    "btn-accent-br-disabled": "btn-accent-br-disabled",
+    "btn-paddingh-md": "btn-padding-h-md",
+    "btn-gap-md": "btn-gap-md",
+    "btn-accent-color-disabled": "btn-accent-color-disabled",
+    "status-success-bg-strong": "status-success-bg-strong",
+    "status-gap-sm": "status-gap-sm",
+    "status-paddingh-sm": "status-padding-h-sm",
+    "status-borderradius": "status-border-radius",
+    "status-success-color-strong": "status-success-color-strong",
+    "bg-neutral-100": "bg-neutral-100",
+    "borderwidth-default": "border-width-default",
+    "borderradius-lg": "border-radius-lg",
+    "deals-welcomebonuscard-border-active": "deals-welcome-bonus-card-border-active",
+    "status-warning-bg-strong": "status-warning-bg-strong",
+    "status-warning-color-strong": "status-warning-color-strong",
+    "status-default-bg-strong": "status-default-bg-strong",
+    "status-default-color-strong": "status-default-color-strong",
+    "deals-bonuscard-default-borderwidth": "deals-bonus-card-default-border-width",
+    "deals-bonuscard-border-default": "deals-bonus-card-border-default",
+    "deals-bonuscard-paddingl": "deals-bonus-card-padding-l",
+    "deals-bonuscard-paddingr": "deals-bonus-card-padding-r",
+    "deals-bonuscard-paddingv": "deals-bonus-card-padding-v",
+    "cstm-card-bg-gradientaccent-start": "cstm-card-bg-gradient-accent-start",
+    "cstm-card-bg-gradientaccent-end": "cstm-card-bg-gradient-accent-end",
+    "lineheight-headingsm": "line-height-heading-sm",
+    "deals-bonuscard-color-primary": "deals-bonus-card-color-primary",
+    "deals-bonuscard-contentblock-fill": "deals-bonus-card-content-block-fill",
+    "deals-bonuscard-contentblock-gap": "deals-bonus-card-content-block-gap",
+    "deals-bonuscard-contentblock-paddingh": "deals-bonus-card-content-block-padding-h",
+    "deals-bonuscard-contentblock-paddingv": "deals-bonus-card-content-block-padding-v",
+    "borderradius-md": "border-radius-md",
+    "deals-bonuscard-contentblock-color-secondary": "deals-bonus-card-content-block-color-secondary",
+    "deals-bonuscard-contentblock-color-primary": "deals-bonus-card-content-block-color-primary",
+    "deals-bonuscard-color-secondary": "deals-bonus-card-color-secondary",
+    "progress-borderradius": "progress-border-radius",
+    "cstm-progress-primarystart-default": "cstm-progress-primary-start-default",
+    "cstm-progress-end": "cstm-progress-end",
+    "progress-track": "progress-track",
+    "progress-indicator-primarystart": "progress-indicator-primary-start",
+    "progress-indicator-primaryend": "progress-indicator-primary-end",
+    "deals-bonuscard-contentblock-borderwidth": "deals-bonus-card-content-block-border-width",
+    "deals-bonuscard-contentblock-border": "deals-bonus-card-content-block-border",
+    "section-gap-xs": "section-gap-xs",
+    "section-paddingv-xs": "section-padding-v-xs",
+    "homepage-winningnow-default-borderwidth": "homepage-winning-now-default-border-width",
+    "homepage-winningnow-item-border": "homepage-winning-now-item-border",
+    "homepage-winningnow-paddingb": "homepage-winning-now-padding-b",
+    "homepage-winningnow-paddingt": "homepage-winning-now-padding-t",
+    "homepage-winningnow-paddingh": "homepage-winning-now-padding-h",
+    "homepage-winningnow-item-color-primary": "homepage-winning-now-item-color-primary",
+    "homepage-winningnow-item-color-secondary": "homepage-winning-now-item-color-secondary",
+    "homepage-winningnow-item-color-accent": "homepage-winning-now-item-color-accent",
+    "progress-indicator-secondary": "progress-indicator-secondary",
+    "card-borderwidth": "card-border-width",
+    "sport-card-border": "sport-card-border",
+    "sport-card-paddingh-lg": "sport-card-padding-h-lg",
+    "sport-card-paddingv-lg": "sport-card-padding-v-lg",
+    "sport-card-color": "sport-card-color",
+    "sport-card-imgsize-lg": "sport-card-img-size-lg",
+    "btn-accent-contrast-bg-default": "btn-accent-contrast-bg-default",
+    "btn-accent-contrast-br-default": "btn-accent-contrast-br-default",
+    "lotterytournament-card-fill": "lottery-tournament-card-fill",
+    "lotterytournament-default-borderwidth": "lottery-tournament-default-border-width",
+    "lotterytournament-card-border": "lottery-tournament-card-border",
+    "lotterytournament-general-borderradius": "lottery-tournament-general-border-radius",
+    "lotterytournament-gap": "lottery-tournament-gap",
+    "lotterytournament-paddingb": "lottery-tournament-padding-b",
+    "lotterytournament-paddingt": "lottery-tournament-padding-t",
+    "lotterytournament-paddingh": "lottery-tournament-padding-h",
+    "lotterytournament-content-gap": "lottery-tournament-content-gap",
+    "lotterytournament-card-color": "lottery-tournament-card-color",
+    "lineheight-heading2xl": "line-height-heading2-xl",
+    "fontsize-heading2xl": "font-size-heading2-xl",
+    "tt-accent1": "tt-accent1",
+    "thumbcollection-gap": "thumb-collection-gap",
+    "thumbcollection-paddingh": "thumb-collection-padding-h",
+    "thumbcollection-paddingv": "thumb-collection-padding-v",
+    "card-special-1-border": "card-special-1-border",
+    "cstm-card-bg-gradientspecial-1-start": "cstm-card-bg-gradient-special-1-start",
+    "cstm-card-bg-gradientspecial-1-end": "cstm-card-bg-gradient-special-1-end",
+    "thumbcollection-content-gap": "thumb-collection-content-gap",
+    "thumbcollection-color-primary": "thumb-collection-color-primary",
+    "thumbcollection-color-secondary": "thumb-collection-color-secondary",
+    "footer-bg": "footer-bg",
+    "footer-border": "footer-border",
+    "footer-top-borderwidth": "footer-top-border-width",
+    "lineheight-headingxs": "line-height-heading-xs",
+    "fontsize-headingxs": "font-size-heading-xs",
+    "btn-accent-contrast-color-default": "btn-accent-contrast-color-default",
+    "link-neutral-default": "link-neutral-default",
+    "footer-color-primary": "footer-color-primary",
+    "footer-blocklogo": "footer-block-logo",
+    "footer-color-secondary": "footer-color-secondary",
+    "accordion-bg": "accordion-bg",
+    "accordion-borderwidth": "accordion-border-width",
+    "accordion-br": "accordion-br",
+    "accordion-paddingh": "accordion-padding-h",
+    "accordion-paddingv": "accordion-padding-v",
+    "accordion-borderradius": "accordion-border-radius",
+    "accordion-gap": "accordion-gap",
+    "accordion-title": "accordion-title",
+    "accordion-description": "accordion-description",
+    "sidebar-bg": "sidebar-bg",
+    "tt-white": "tt-white",
+    "tt-accent3": "tt-accent3",
+    "menu-item-borderradius": "menu-item-border-radius",
+    "menu-item-label-default": "menu-item-label-default",
+    "btn-text-color-default": "btn-text-color-default",
+    "tabs-item-navigation-bg-selected": "tabs-item-navigation-bg-selected",
+    "tabs-item-gap": "tabs-item-gap",
+    "tabs-item-navigation-paddingh-md": "tabs-item-navigation-padding-h-md",
+    "tabs-item-color-selected": "tabs-item-color-selected",
+    "tabs-item-color-default": "tabs-item-color-default",
+    "slider-paddingb-lg": "slider-padding-b-lg",
+    "slider-paddingl-lg": "slider-padding-l-lg",
+    "slider-paddingr-lg": "slider-padding-r-lg",
+    "slider-paddingt-lg": "slider-padding-t-lg",
+    "slider-frontsize-lg": "slider-front-size-lg",
+    "radio-card-borderradius": "radio-card-border-radius",
+    "progress-gap": "progress-gap",
+    "progress-color": "progress-color",
+    "heading-secondary-gap-xl": "heading-secondary-gap-xl",
+    "btn-secondary-bg-disabled": "btn-secondary-bg-disabled",
+    "btn-secondary-br-disabled": "btn-secondary-br-disabled",
+    "lineheight-headingxl": "line-height-heading-xl",
+    "fontsize-headingxl": "font-size-heading-xl",
+    "section-gap-lg": "section-gap-lg",
+    "layout-paddingh-lg": "layout-padding-h-lg",
+    "section-paddingv-lg": "section-padding-v-lg",
+    "card-special-2-border": "card-special-2-border",
+    "cstm-card-bg-gradientspecial-2-start": "cstm-card-bg-gradient-special-2-start",
+    "cstm-card-bg-gradientspecial-2-end": "cstm-card-bg-gradient-special-2-end",
+    "card-special-3-border": "card-special-3-border",
+    "cstm-card-bg-gradientspecial-3-start": "cstm-card-bg-gradient-special-3-start",
+    "cstm-card-bg-gradientspecial-3-end": "cstm-card-bg-gradient-special-3-end",
+    "card-special-4-border": "card-special-4-border",
+    "cstm-card-bg-gradientspecial-4-start": "cstm-card-bg-gradient-special-4-start",
+    "cstm-card-bg-gradientspecial-4-end": "cstm-card-bg-gradient-special-4-end"
+  },
+  "mobile": {
+    "11": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "48px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30567"
+    },
+    "21": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "position": "absolute",
+        "right": "0",
+        "top": "50%",
+        "width": "40px",
+        "translate": "0 -50%"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30555"
+    },
+    "33": {
+      "size": "md",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "40px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31659"
+    },
+    "51": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30462"
+    },
+    "71": {
+      "size": "sm",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319598"
+    },
+    "131": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": true,
+      "data-variant-id": "77745:319298"
+    },
+    "144": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319213"
+    },
+    "220": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319213"
+    },
+    "222": {
+      "size": "sm",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "32px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31657"
+    },
+    "245": {
+      "size": "sm",
+      "variant": "static",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "32px"
+      },
+      "disabled": false,
+      "data-variant-id": "46549:482149"
+    },
+    "257": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "48px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30567"
+    },
+    "277": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": true,
+      "data-variant-id": "27592:30468"
+    },
+    "278": {
+      "size": "lg",
+      "variant": "secondary",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31649"
+    },
+    "293": {
+      "size": "md",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319238"
+    },
+    "306": {
+      "size": "md",
+      "variant": "static",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319248"
+    }
+  },
+  "desktop": {
+    "3": {
+      "size": "md",
+      "variant": "text",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "40px"
+      },
+      "disabled": false,
+      "data-variant-id": "79646:370722"
+    },
+    "50": {
+      "size": "md",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "208px"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319238"
+    },
+    "55": {
+      "size": "md",
+      "variant": "text",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "79646:370670"
+    },
+    "76": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30462"
+    },
+    "90": {
+      "size": "lg",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "48px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31661"
+    },
+    "125": {
+      "size": "sm",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319598"
+    },
+    "178": {
+      "size": "sm",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "32px"
+      },
+      "disabled": true,
+      "data-variant-id": "27592:31819"
+    },
+    "180": {
+      "size": "sm",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "32px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31657"
+    },
+    "231": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": true,
+      "data-variant-id": "77745:319298"
+    },
+    "242": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319213"
+    },
+    "316": {
+      "size": "md",
+      "variant": "accent",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319213"
+    },
+    "317": {
+      "size": "md",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "40px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31659"
+    },
+    "341": {
+      "size": "sm",
+      "variant": "static",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "32px"
+      },
+      "disabled": false,
+      "data-variant-id": "46549:482149"
+    },
+    "353": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "48px"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:30567"
+    },
+    "376": {
+      "size": "lg",
+      "variant": "accent",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": true,
+      "data-variant-id": "27592:30468"
+    },
+    "377": {
+      "size": "lg",
+      "variant": "secondary",
+      "layout": {
+        "flex": "1 0 0",
+        "minWidth": "1px",
+        "position": "relative"
+      },
+      "disabled": false,
+      "data-variant-id": "27592:31649"
+    },
+    "392": {
+      "size": "md",
+      "variant": "secondary",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0",
+        "width": "100%"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319238"
+    },
+    "410": {
+      "size": "md",
+      "variant": "static",
+      "layout": {
+        "position": "relative",
+        "flexShrink": "0"
+      },
+      "disabled": false,
+      "data-variant-id": "77745:319248"
+    }
+  }
+}
