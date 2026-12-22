@@ -1,3 +1,6 @@
+@media (min-width: 901px) {
+  .shell:has(.studio) { width: calc(100% - 96px); }
+}
 .studio {width:100%;min-width:0}
 .studio-head,.studio-line,.effects {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .studio-head {margin:0 0 16px}
