@@ -11,7 +11,19 @@ const initial={...styles[2],name:'Xon'};
 function restore():Design {
   try {
     const d=JSON.parse(localStorage.getItem(storage)||'null');
-    if(d && styles.some(s=>s.brand===d.brand)) return {...initial,...d};
+    const preset=styles.find(s=>s.brand===d?.brand);
+    if(preset){
+      // Upgrade only unchanged settings from the previous palettes.
+      const legacy={
+        mb:{primary:'#215dda',secondary:'#7044cb',pill:10,gradient:false,shadow:false},
+        sc:{primary:'#ff4800',secondary:'#2669e8',pill:24,gradient:true,shadow:true},
+        bb:{primary:'#b32870',secondary:'#7643e8',pill:30,gradient:true,shadow:true},
+        xon:null
+      }[preset.brand];
+      if(legacy && Object.entries(legacy).every(([k,v])=>d[k]===v))
+        return {...d,primary:preset.primary,secondary:preset.secondary,pill:preset.pill,gradient:true,shadow:true};
+      return {...initial,...d};
+    }
   } catch { /* Local storage is optional. */ }
   return initial;
 }

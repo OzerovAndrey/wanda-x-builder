@@ -181,7 +181,7 @@
 }
 .wx-home-desktop .wh96,.wx-home-desktop .wh335{width:100%}
 .wx-home-desktop .wh97{padding-right:min(30%,var(--home-slider-paddingr-lg,300px))}
-.wx-home-desktop .wh100{min-width:100%}
+
 .wx-home-mobile .wh225,.wx-home-desktop .wh322{width:100%;height:100%}
 .wx-home-mobile .wh87{left:auto;right:0;max-width:100%}
 .wx-home-mobile .wh154{gap:min(240px,55%)}
@@ -197,3 +197,37 @@
 .wx-home-desktop .wh137{--home-tt-primary:var(--widget-ink);--home-tt-secondary:var(--widget-ink);--progress-color:var(--widget-ink)}
 .wx-home-desktop .wh137 :is(.wh140,.wh143,.wh144,.wh147,.wh149){color:var(--widget-ink)}
 .wx-home-desktop .wh137 .wx-progress{--progress-track:color-mix(in srgb,var(--widget-ink) 18%,transparent);--progress-indicator-primary:var(--widget-ink)}
+
+/* Fill the slider independently of the foreground illustration. */
+.wx-home [data-part="Slider"] [data-part="Back"] > div {
+  width: 100%;
+  aspect-ratio: auto;
+}
+.wx-home [data-part="Slider"] > [data-part="Image/Single"] {
+  width: clamp(158px, 30cqw, 258px);
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 46%;
+}
+.wx-home [data-part="Slider"] > [data-part="Image/Single"] img { object-fit: contain; }
+.wx-home [data-part="Logo"] > .brand-logo { height: 28px; width: 88px; object-fit: contain; object-position: left center; }
+.wx-home-mobile [data-part="Logo"] > .brand-logo { width: 28px; }
+
+/* Fit whole tiles at rest, keeping all games accessible by scrolling. */
+.wx-home [data-part="1 row"] {
+  container-type: inline-size;
+  scroll-snap-type: x mandatory;
+}
+.wx-home [data-part="1 row"] > [data-part="Thumb/Default"] {
+  scroll-snap-align: start;
+  --columns: 2;
+  width: calc((100cqw + 12px) / var(--columns) - 12px);
+}
+@container (min-width: 396px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 3; } }
+@container (min-width: 532px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 4; } }
+@container (min-width: 668px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 5; } }
+@container (min-width: 804px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 6; } }
+@container (min-width: 940px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 7; } }
+@container (min-width: 1076px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 8; } }
+@container (min-width: 1212px) { .wx-home [data-part="1 row"] > [data-part="Thumb/Default"] { --columns: 9; } }
+.wx-home .brand-composite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }

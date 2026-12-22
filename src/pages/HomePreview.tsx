@@ -7,7 +7,8 @@ import {Dimensions,Rulers,type Size} from './Viewport';
 import { createContext, useContext, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
-import { ink, mix, paint, type Design } from './product';
+import artwork from '../figma/home-artwork.json';
+import { ink, mix, paint, styles, type Design } from './product';
 import mobile from '../figma/home-mobile.json';
 import desktopHome from '../figma/home-desktop.json';
 import '../figma/home-mobile.css';
@@ -15,6 +16,13 @@ import '../figma/home-desktop.css';
 
 type Layer = [number,string,(string|Layer)[]];
 const LoadAll=createContext(false);
+const ArtworkBrand=createContext<Design['brand']>('xon');
+const slots:Record<string,string>=artwork.slots;
+const assets:Record<string,{src:string}&Record<Design['brand'],string>>=artwork.assets;
+function resolveArt(slot:string,brand:Design['brand']){
+  const asset=assets[slots[slot]];
+  return asset ? asset.src+'/'+asset[brand] : 'home/'+slot;
+}
 const cache = new Map<string,string>();
 const pending = new Map<string,Set<(url:string)=>void>>();
 let timer=0, fetching=false;
@@ -22,12 +30,14 @@ async function flush(){
   if(fetching || !pending.size || !getToken())return;
   const token=getToken();
   fetching=true;
-  const ids=[...pending.keys()].slice(0,42);
+  const keys=[...pending.keys()];
+  const prefix=keys[0].split('/')[0]+'/';
+  const ids=keys.filter(k=>k.startsWith(prefix)).slice(0,42);
   try{
-    const urls=await homeArtwork(ids);
+    const urls=await homeArtwork(ids.map(k=>k.slice(prefix.length)),prefix.slice(0,-1));
     if(token!==getToken())return;
     for(const id of ids){
-      const url=urls[id];
+      const url=urls[id.slice(prefix.length)];
       if(url)cache.set(id,url);
       pending.get(id)?.forEach(f=>f(url||''));
       pending.delete(id);
@@ -37,7 +47,8 @@ async function flush(){
     for(const id of ids){pending.get(id)?.forEach(f=>f(''));pending.delete(id)}
   }finally{fetching=false; if(pending.size)timer=window.setTimeout(flush,150)}
 }
-function Artwork({id,css}:{id:string;css:string}){
+function Artwork({id:slot,css}:{id:string;css:string}){
+  const id=resolveArt(slot,useContext(ArtworkBrand));
   const eager=useContext(LoadAll);
   const [requested,start]=useState(false);
   const [loaded,ready]=useState(false);
@@ -75,6 +86,10 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
   if(name.startsWith('@'))return <Artwork css={css} id={name.slice(1)}/>;
   const parts=children.filter((child):child is Layer=>Array.isArray(child));
   const attrs={'data-part':name||undefined,'data-component':pages[name]};
+  if(name==='Logo'||name==='prize_global_open'||name==='welcome_bonus_bottom_chip'||name==='welcome_bonus_top_chip'){
+    const logo=name==='Logo';
+    return <div {...attrs} className={css}><Artwork css={logo?'brand-logo':'brand-composite'} id={logo?device+'Logo':name}/></div>;
+  }
   if(name==='Accordion')return <details {...attrs} className={css} open>
     <summary><Instance layer={parts[0]} device={device}/></summary>
     {parts.slice(1).map((child,i)=><Instance key={i} layer={child} device={device}/>)}
@@ -123,16 +138,21 @@ function theme(d:Design){
   const vars:Record<string,string>={'--font-family-heading':d.heading+', sans-serif','--font-family-default':d.font+', sans-serif'};
   const apply=(names:string,value:string)=>names.split(' ').forEach(k=>vars['--home-'+k]=value);
   for(const [key,token] of Object.entries(bindings.tokens))vars['--home-'+key]='var(--'+token+')';
-  for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
+  const preset=styles.find(s=>s.brand===d.brand)!;
+  if(d.pill!==preset.pill)for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
   for(const state of ['default','hover','active']){
     const fill=paint(d,state==='default'?d.primary:mix(d.primary,state==='hover'?'#ffffff':'#000000',.09));
     const secondary=mix(d.surface,d.secondary,state==='default'?.23:state==='hover'?.32:.4);
-    vars['--btn-accent-bg-'+state]=fill.fill;
-    vars['--btn-accent-br-'+state]=fill.line;
-    vars['--btn-accent-color-'+state]=fill.text;
-    vars['--btn-accent-box-shadow-'+state]='0 4px 12px '+fill.shade;
-    vars['--btn-secondary-bg-'+state]=secondary;
-    vars['--btn-secondary-color-'+state]=ink(secondary);
+    if(d.primary!==preset.primary || d.gradient!==preset.gradient){
+      vars['--btn-accent-bg-'+state]=fill.fill;
+      vars['--btn-accent-br-'+state]=fill.line;
+      vars['--btn-accent-color-'+state]=fill.text;
+      vars['--btn-accent-box-shadow-'+state]='0 4px 12px '+fill.shade;
+    }
+    if(d.secondary!==preset.secondary || d.surface!==preset.surface){
+      vars['--btn-secondary-bg-'+state]=secondary;
+      vars['--btn-secondary-color-'+state]=ink(secondary);
+    }
   }
   vars['--draft-name']=JSON.stringify(d.name);
   apply('layout-bg',d.background);
@@ -218,8 +238,8 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
         {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
         <div className="home-frame" style={{zoom:scale,width,height}}>
-        <div key={String(desktop)+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
-          <LoadAll.Provider value={audit}><Home desktop={desktop}/></LoadAll.Provider>
+        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
+          <LoadAll.Provider value={audit}><ArtworkBrand.Provider value={d.brand}><Home desktop={desktop}/></ArtworkBrand.Provider></LoadAll.Provider>
         </div>
         </div>
       </div>}
@@ -234,7 +254,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
     }}>
       <strong>{t('How to load images from Figma','Як підключити зображення з Figma')}</strong>
       <ol>
-        <li>{t('Sign in to ','Увійдіть у ')}<a href="https://www.figma.com/files" target="_blank" rel="noopener noreferrer">Figma</a>{t(' with an account that can open WandaX. From the top-left account menu, choose ',' з акаунта, що має доступ до WandaX. У меню акаунта вгорі ліворуч виберіть ')}<b>Settings → Security</b>.</li>
+        <li>{t('Sign in to ','Увійдіть у ')}<a href="https://www.figma.com/files" target="_blank" rel="noopener noreferrer">Figma</a>{t(' with an account that can open WandaX, Images — Library and Dynamic — Icons 2.0. From the top-left account menu, choose ',' з акаунта, що має доступ до WandaX, Images — Library і Dynamic — Icons 2.0. У меню акаунта вгорі ліворуч виберіть ')}<b>Settings → Security</b>.</li>
         <li>{t('Under ','У розділі ')}<b>Personal access tokens</b>{t(' select ',' натисніть ')}<b>Generate new token</b>.</li>
         <li>{t('Name it WandaX, set an expiry and enable only ','Вкажіть назву WandaX, виберіть термін дії та надайте лише дозвіл ')}<code>file_content:read</code>.</li>
         <li>{t('Click ','Натисніть ')}<b>Generate token</b>{t(', copy the token immediately and paste it below. Select Save and connect to load the images.',', одразу скопіюйте токен і вставте його нижче. Натисніть «Зберегти й підключити», щоб завантажити зображення.')}</li>

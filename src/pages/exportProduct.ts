@@ -1,9 +1,10 @@
 /// <reference types="vite/client" />
-import { ink, mix, paint, type Design } from './product';
+import { styles, ink, mix, paint, type Design } from './product';
 
 const files = import.meta.glob('../../tokens/*/*.json',{import:'default'});
 type Node = { [name:string]: Node };
 export async function makeProduct(d:Design) {
+  const preset=styles.find(s=>s.brand===d.brand)!;
   const slug='product-'+(d.name.trim().toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/giu,'-').replace(/^-|-$/g,'') || 'custom');
   const keys=[d.brand+'/core',d.brand+'/map',d.brand+'/custom','default/alias','default/component','inverse/alias','inverse/component'];
   const names=keys.map(k=>slug+'/'+(k.startsWith(d.brand+'/')?k.split('/')[1]:k));
@@ -37,9 +38,10 @@ export async function makeProduct(d:Design) {
     put(2,'cstm.header.bg.'+(inverse?'inverse':'default'),surface);
     put(a,'tt.primary',ink(bg));
     put(a,'tt.secondary',mix(ink(bg),bg,.3));
-    put(a,'tt.onAccent1.strong',ink(d.primary));
+    if(d.primary!==preset.primary || d.gradient!==preset.gradient)put(a,'tt.onAccent1.strong',ink(d.primary));
     put(a,'tt.onAccent2.strong',ink(d.secondary));
     for (const [variant,color] of [['accent',d.primary],['primary',d.secondary]]) {
+      if(variant==='accent' && color===preset.primary && d.gradient===preset.gradient && d.shadow===preset.shadow && d.border===preset.border)continue;
       const prefix='btn.'+variant+'.';
       for(const state of ['default','hover','active']){
         const base=state==='default'?color:mix(color,state==='hover'?'#ffffff':'#000000',.09);

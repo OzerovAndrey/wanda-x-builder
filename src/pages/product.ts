@@ -1,10 +1,10 @@
 import type { BrandId } from '../lib/tokens';
 
 export const styles: Array<{title:string;brand:BrandId;primary:string;secondary:string;background:string;surface:string;font:string;heading:string;radius:number;pill:number;gradient:boolean;shadow:boolean;border:boolean}> = [
-  { title:'Porcelain', brand:'mb', primary:'#215dda', secondary:'#7044cb', background:'#f5f7fc', surface:'#ffffff', font:'Inter', heading:'Inter', radius:10, pill:10, gradient:false, shadow:false, border:true },
-  { title:'City Lights', brand:'sc', primary:'#ff4800', secondary:'#2669e8', background:'#edf3ff', surface:'#ffffff', font:'Fira Sans', heading:'Fira Sans', radius:16, pill:24, gradient:true, shadow:true, border:false },
+  { title:'Porcelain', brand:'mb', primary:'#e0440f', secondary:'#0a84ff', background:'#f5f7fc', surface:'#ffffff', font:'Inter', heading:'Inter', radius:10, pill:24, gradient:true, shadow:true, border:true },
+  { title:'City Lights', brand:'sc', primary:'#ff4800', secondary:'#4c8afa', background:'#edf3ff', surface:'#ffffff', font:'Fira Sans', heading:'Fira Sans', radius:16, pill:24, gradient:true, shadow:true, border:false },
   { title:'Neon Noir', brand:'xon', primary:'#f40084', secondary:'#17e1ff', background:'#0b1021', surface:'#161e36', font:'Inter', heading:'Inter', radius:12, pill:12, gradient:true, shadow:true, border:true },
-  { title:'Candy Club', brand:'bb', primary:'#b32870', secondary:'#7643e8', background:'#fff1df', surface:'#fffaf3', font:'Open Sans', heading:'Fira Sans', radius:24, pill:30, gradient:true, shadow:true, border:true },
+  { title:'Candy Club', brand:'bb', primary:'#f65f71', secondary:'#467eeb', background:'#fff1df', surface:'#fffaf3', font:'Open Sans', heading:'Fira Sans', radius:24, pill:24, gradient:true, shadow:true, border:true },
 ];
 export type Design = typeof styles[number] & {name:string};
 export function mix(a:string,b:string,f:number) {
