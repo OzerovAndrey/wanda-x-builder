@@ -44,3 +44,38 @@ for(const name of ['mobileLogo','desktopLogo','slider-back-01-EXAMPLE','slider-f
   assert(Object.values(slots).includes(name),name);
 }
 console.log(Object.keys(assets).length,'artwork sets with four brand variants');
+
+// Fail if a product accidentally points at a different brand's Home.
+const homes=JSON.parse(readFileSync('src/figma/product-homes.json','utf8'));
+const rules=readFileSync('src/figma/product-homes.css','utf8').trim().split('\n');
+const bindings=JSON.parse(readFileSync('src/figma/home-bindings.json','utf8'));
+const frames={mb:[92256,92257],sc:[141445,141446],bb:[145208,145209],xon:[150090,150091]};
+for(const [brand,ids] of Object.entries(frames)){
+  for(const [index,device] of ['mobile','desktop'].entries()){
+    const {frame,tree}=homes[brand][device];
+    assert.equal(frame,'89669:'+ids[index]);
+    const art=new Set(),parts=[];
+    function check([hook,name,children,rule]){
+      assert(rules[rule]?.startsWith('.wx-home .ph'+rule+'{'),name+' style '+rule);
+      const [part,node]=name.split('@');
+      if(node){
+        assert(node.startsWith('I'+frame+';'),node);
+        art.add(node);
+      }
+      if(part==='Button')assert(bindings[device][hook]?.['data-variant-id']);
+      if(part)parts.push(part);
+      for(const child of children)if(Array.isArray(child))check(child);
+    }
+    check(tree);
+    const sequence=index?['Layout/3xl','Sidebar/Desktop','Header/2xl','Main Area','Main Banner','Slider','Navigation','Thumb/Default','Card / Welcome bonus','Card Carousel','Footer/xl']:
+      ['Layout/2xs','TabBar','Header/2xs','Main Area','Slider','Navigation','Thumb/Default','Card / Welcome bonus','Card Carousel','Footer/3xs'];
+    let cursor=-1;
+    for(const part of sequence){
+      cursor=parts.indexOf(part,cursor+1);
+      assert(cursor>=0,brand+' '+device+' '+part);
+    }
+    assert(art.size>=(index?180:120));
+    assert(!/data:image|https?:|figd_/.test(JSON.stringify(tree)+rules.join('')));
+    console.log(brand,device,frame,art.size,'artwork nodes');
+  }
+}

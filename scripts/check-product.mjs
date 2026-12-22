@@ -1,16 +1,25 @@
+import {readFileSync} from 'node:fs';
 import {createServer} from 'vite';
 import assert from 'node:assert/strict';
 const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
 try{
  const {makeProduct}=await vite.ssrLoadModule('/src/pages/exportProduct.ts');
- const {styles,paint}=await vite.ssrLoadModule('/src/pages/product.ts');
+ const {styles,paint,product}=await vite.ssrLoadModule('/src/pages/product.ts');
  for(const preset of styles){
    const data=JSON.parse(JSON.stringify(await makeProduct({...preset,name:'Test'})));
    const names=data.$metadata.tokenSetOrder;
    assert.equal(names.length,7);
-   assert.equal(data[names[0]].default.accent1.value,preset.primary);
-   assert.equal(data[names[4]].btn.accent.bg.default.value,paint(preset,preset.primary).fill);
-   assert.equal(data[names[4]].thumb.general.borderRadius.value,String(preset.radius));
+   const sources=[preset.brand+'/core',preset.brand+'/map',preset.brand+'/custom','default/alias','default/component','inverse/alias','inverse/component'];
+   sources.forEach((source,i)=>assert.deepEqual(data[names[i]],JSON.parse(readFileSync('tokens/'+source+'.json','utf8'))));
+   for(const mode of ['default','inverse']){
+     const draft={...product(preset.brand,mode),primary:'#123456',name:'Draft'};
+     const copy=await makeProduct(draft);
+     const core=copy[copy.$metadata.tokenSetOrder[0]];
+     assert.equal(core[mode].accent1.value,draft.primary);
+     const other=mode==='default'?'inverse':'default';
+     assert.deepEqual(core[other],data[names[0]][other]);
+     if(mode==='default')assert.equal(copy[copy.$metadata.tokenSetOrder[4]].btn.accent.bg.default.value,paint(draft,draft.primary).fill);
+   }
    for(const theme of data.$themes.slice(1)){
      const tokens=new Map();
      function collect(tree,path=[]){
