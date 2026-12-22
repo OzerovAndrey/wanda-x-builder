@@ -29,6 +29,7 @@ function Swatch({label,value,change}:{label:string;value:string;change:(v:string
 export function Builder({full=false}:{full?:boolean}){
   const [size,change]=useState(readSize);
   const query='?w='+size.w+'&h='+size.h;
+  const [dock,setDock]=useState<HTMLDivElement|null>(null);
   const [tools,toggle]=useState(!full);
   useEffect(()=>{
     function sync(e:StorageEvent){if(e.key===storage)set(restore())}
@@ -61,16 +62,24 @@ export function Builder({full=false}:{full?:boolean}){
   }
   const active=styles.find(s=>Object.keys(s).every(k=>s[k as keyof typeof s]===d[k as keyof Design]));
   return <div className={full?'studio studio-full':'studio'}>
-    <div className="studio-head">
-      {full ? <a href={query+'#builder'}>← Builder</a> : <div><h1>{t('Product builder','Конструктор продукту')}</h1>
-      <span>Home · LogIn · {active?.title||t('Custom','Власний стиль')}</span></div>}
-      {full ? <button aria-expanded={tools} onClick={()=>toggle(!tools)}>100% · {t('Tools','Інструменти')}</button>
-      : <a href={query+'#demo'} target="_blank" rel="noopener">Live Demo ↗</a>}
+    {full ? <button className="demo-toggle" aria-expanded={tools} onClick={()=>toggle(!tools)}>
+      {tools?t('Close ×','Закрити ×'):t('Tools','Інструменти')}
+    </button> : <div className="studio-head">
+      <div><h1>{t('Product builder','Конструктор продукту')}</h1>
+      <span>Home · LogIn · {active?.title||t('Custom','Власний стиль')}</span></div>
+      <a href={query+'#demo'} target="_blank" rel="noopener">Live Demo ↗</a>
       <button disabled={busy} onClick={download}>↓ {busy?'…':t('Export JSON','Експорт JSON')}</button>
-    </div>
+    </div>}
     <div className="studio-grid">
-      <HomePreview d={d} size={size} change={change} full={full}/>
+      <HomePreview d={d} dock={dock} size={size} change={change} full={full}/>
       <div className="studio-tools" hidden={!tools}>
+        {full && <section>
+          <div className="studio-line">
+            <a href={query+'#builder'}>← Builder</a>
+            <button disabled={busy} onClick={download}>↓ {busy?'…':t('Export JSON','Експорт JSON')}</button>
+          </div>
+          <div ref={setDock}/>
+        </section>}
         <section>
           <h2>{t('Choose a style','Виберіть стиль')}</h2>
           <div className="styles">{styles.map(s=>
