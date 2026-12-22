@@ -262,8 +262,10 @@ export function clearRenderCache() {
 }
 
 // Resolve only the artwork in the two WandaX Home frames. URLs stay in memory.
-export async function homeArtwork(ids: string[]) {
+export async function homeArtwork(ids: string[], source = 'home') {
+  const file = source === 'images' ? '9Pp8g8zwll0en8ymuogOnH'
+    : source === 'icons' ? 'xLqv6Ivl9TtRuJYdKRJ502' : '3MbdWPLOGBjBj92Y3EnPYN';
   const params = new URLSearchParams({ids: ids.join(','), format:'png', scale:'2', use_absolute_bounds:'true'});
-  const data = await api<{images:Record<string,string|null>}>('images/3MbdWPLOGBjBj92Y3EnPYN?' + params);
+  const data = await api<{images:Record<string,string|null>}>('images/' + file + '?' + params);
   return data.images;
 }
