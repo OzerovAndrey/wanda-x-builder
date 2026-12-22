@@ -8,7 +8,7 @@ import { createContext, useContext, memo, useEffect, useRef, useState, type CSSP
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
 import artwork from '../figma/home-artwork.json';
-import { ink, mix, paint, styles, type Design } from './product';
+import { ink, mix, paint, product, type Design } from './product';
 import mobile from '../figma/home-mobile.json';
 import desktopHome from '../figma/home-desktop.json';
 import '../figma/home-mobile.css';
@@ -135,10 +135,12 @@ const Home=memo(function Home({desktop}:{desktop:boolean}){
 });
 function theme(d:Design){
   const p=paint(d,d.primary);
-  const vars:Record<string,string>={'--font-family-heading':d.heading+', sans-serif','--font-family-default':d.font+', sans-serif'};
+  const vars:Record<string,string>={};
   const apply=(names:string,value:string)=>names.split(' ').forEach(k=>vars['--home-'+k]=value);
   for(const [key,token] of Object.entries(bindings.tokens))vars['--home-'+key]='var(--'+token+')';
-  const preset=styles.find(s=>s.brand===d.brand)!;
+  const preset=product(d.brand,d.theme);
+  if(d.heading!==preset.heading)vars['--font-family-heading']=d.heading+', sans-serif';
+  if(d.font!==preset.font)vars['--font-family-default']=d.font+', sans-serif';
   if(d.pill!==preset.pill)for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
   for(const state of ['default','hover','active']){
     const fill=paint(d,state==='default'?d.primary:mix(d.primary,state==='hover'?'#ffffff':'#000000',.09));
@@ -155,25 +157,25 @@ function theme(d:Design){
     }
   }
   vars['--draft-name']=JSON.stringify(d.name);
-  apply('layout-bg',d.background);
-  apply('header-bg sidebar-bg footer-bg tabbar-fill bg-neutral-100 accordion-bg navigation-item-bg-default',d.surface);
-  apply('tt-primary text-default-heading',ink(d.background));
-  apply('tt-secondary text-default-secondary',mix(ink(d.background),d.background,.3));
-  apply('footer-color-primary link-neutral-default accordion-title navigation-item-color-default tabbar-text-default tabs-item-color-default',ink(d.surface));
-  apply('footer-color-secondary',mix(ink(d.surface),d.surface,.3));
-  apply('btn-accent-bg-start-default core-brand10-300',p.start);
-  apply('btn-accent-bg-end-default core-brand10-600',p.end);
-  apply('btn-accent-br-default',p.line);
-  apply('btn-accent-color-default',p.text);
-  apply('tt-accent1 core-brand10-500 text-brand-primary navigator-item-bg-active',d.primary);
-  apply('text-brand-secondary core-brand30-400 tabs-item-color-selected',d.secondary);
-  apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
-  apply('btn-secondary-color-default',ink(mix(d.surface,d.secondary,.23)));
-  apply('cstm-card-bg-gradientaccent-start',paint(d,d.secondary).start);
+  if(d.background!==preset.background)apply('layout-bg',d.background);
+  if(d.surface!==preset.surface)apply('header-bg sidebar-bg footer-bg tabbar-fill bg-neutral-100 accordion-bg navigation-item-bg-default',d.surface);
+  if(d.background!==preset.background)apply('tt-primary text-default-heading',ink(d.background));
+  if(d.background!==preset.background)apply('tt-secondary text-default-secondary',mix(ink(d.background),d.background,.3));
+  if(d.surface!==preset.surface)apply('footer-color-primary link-neutral-default accordion-title navigation-item-color-default tabbar-text-default tabs-item-color-default',ink(d.surface));
+  if(d.surface!==preset.surface)apply('footer-color-secondary',mix(ink(d.surface),d.surface,.3));
+  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-bg-start-default core-brand10-300',p.start);
+  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-bg-end-default core-brand10-600',p.end);
+  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-br-default',p.line);
+  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-color-default',p.text);
+  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('tt-accent1 core-brand10-500 text-brand-primary navigator-item-bg-active',d.primary);
+  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('text-brand-secondary core-brand30-400 tabs-item-color-selected',d.secondary);
+  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
+  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-color-default',ink(mix(d.surface,d.secondary,.23)));
+  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-start',paint(d,d.secondary).start);
   vars['--widget-ink']=ink(d.secondary);
-  apply('cstm-card-bg-gradientaccent-end',paint(d,d.secondary).end);
-  apply('thumb-borderradius card-borderradius borderradius-lg lotterytournament-general-borderradius',d.radius+'px');
-  apply('btn-borderradius-md btn-borderradius-sm btn-borderradius-lg',d.pill+'px');
+  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-end',paint(d,d.secondary).end);
+  if(d.radius!==preset.radius)apply('thumb-borderradius card-borderradius borderradius-lg lotterytournament-general-borderradius',d.radius+'px');
+  if(d.pill!==preset.pill)apply('btn-borderradius-md btn-borderradius-sm btn-borderradius-lg',d.pill+'px');
 
   return vars as CSSProperties;
 }
@@ -238,7 +240,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
         {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
         <div className="home-frame" style={{zoom:scale,width,height}}>
-        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
+        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme={d.theme} style={theme(d)}>
           <LoadAll.Provider value={audit}><ArtworkBrand.Provider value={d.brand}><Home desktop={desktop}/></ArtworkBrand.Provider></LoadAll.Provider>
         </div>
         </div>
