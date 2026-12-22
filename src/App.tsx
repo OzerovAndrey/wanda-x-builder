@@ -1,3 +1,4 @@
+import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 import { Builder } from './pages/Builder';
 import {Inspector} from './figma/Inspector';
 import { playgrounds, index } from './lib/playgrounds';
@@ -71,7 +72,7 @@ export function App() {
       <Navigation page={page} basics={basics}/>
       <div className="shell__main">
         <header className="shell__bar">
-          {page !== 'builder' && <><div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>
+          {page !== 'builder' && page !== 'libraries' && <><div className="seg" role="radiogroup" aria-label={t('Brand', 'Бренд')}>
             {BRANDS.map((b) => (
               <button key={b.id} role="radio" aria-checked={brand === b.id} className={brand === b.id ? 'is-on' : ''} onClick={() => setBrand(b.id)} title={b.site}>
                 {b.name}
@@ -111,7 +112,10 @@ export function App() {
           </div>
         </header>
         <main className="shell__content" key={entry ? page : `${brand}-${theme}-${lang}`}>
-          {page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
+          {page === 'libraries' ? <section className="libraries-page">
+            <h1>{t('Libraries', 'Бібліотеки')}</h1>
+            <LibraryPanel />
+          </section> : page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
         </main>
       </div>
     </div>

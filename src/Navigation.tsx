@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
 import { groups } from './lib/groups';
 import { t } from './lib/i18n';
-import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 import './navigation.css';
 
 type Panel = 'foundations' | 'components' | 'libraries';
@@ -10,8 +9,9 @@ type Item = { id: string; label: () => string };
 
 export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
   const foundations = basics.slice(1);
-  const route: Panel = foundations.some((b) => b.id === page) ? 'foundations' : 'components';
-  const [panel, setPanel] = useState<Panel>(route);
+  const panel = page === 'builder' || page === 'libraries' ? page
+    : foundations.some(b => b.id === page) ? 'foundations' : 'components';
+  const hasMenu = panel === 'foundations' || panel === 'components';
   const [mobile, setMobile] = useState(false);
   const [collapsed, fold] = useState(() => {
     try {
@@ -37,9 +37,8 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     }
   };
   useEffect(() => {
-    setPanel(route);
     setMobile(false);
-  }, [page, route]);
+  }, [page]);
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       const list = body.current;
@@ -54,13 +53,12 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     });
     return () => cancelAnimationFrame(id);
   }, [panel, page, collapsed, mobile]);
-  const select = (key: Panel) => {
-    if (key === panel && !collapsed && window.matchMedia('(min-width:901px)').matches) {
-      toggle(true);
-      return;
-    }
-    setPanel(key);
-    toggle(false);
+  const select = (key: Panel | 'builder') => {
+    const target = key === 'foundations' ? foundations[0].id : key;
+    if (key === 'foundations' || key === 'components') toggle(false);
+    setMobile(false);
+    if (page === target) document.querySelector('.shell__main')?.scrollTo(0, 0);
+    else window.location.hash = target;
   };
   const link = (id: string, label: string) => (
     <a
@@ -71,7 +69,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
       onClick={() => {
         setMobile(false);
         if (page === id) {
-          setPanel(route);
           document.querySelector('.shell__main')?.scrollTo(0, 0);
         }
       }}
@@ -79,7 +76,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
       {label}
     </a>
   );
-  const title = panels.find((x) => x[0] === panel)![2];
+  const title = panels.find((x) => x[0] === panel)?.[2];
   const foldLabel = collapsed ? t('Expand sidebar', 'Розгорнути меню') : t('Collapse sidebar', 'Згорнути меню');
   return (
     <aside
@@ -114,7 +111,6 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
             aria-label="Wanda-X Builder"
             className="shell__logo"
             onClick={() => {
-              setPanel('components');
               toggle(false);
             }}
           >
@@ -124,9 +120,8 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
             <button
               key={key}
               className={'rail-item ' + key}
-              aria-controls="nav-panel"
-              aria-expanded={panel === key && (!collapsed || mobile)}
-              data-active={panel === key && page !== 'builder'}
+              aria-current={panel === key ? 'page' : undefined}
+              data-active={panel === key}
               onClick={() => select(key)}
             >
               <span>
@@ -138,12 +133,13 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
           <button
             className="rail-item"
             data-active={page === 'builder'}
-            onClick={() => { setMobile(false); window.location.hash = 'builder'; }}
+            aria-current={panel === 'builder' ? 'page' : undefined}
+            onClick={() => select('builder')}
           >
             <span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="7" cy="12" r="2"/></svg></span>
             {t('Builder','Білдер')}
           </button>
-          <button
+          {hasMenu && <button
             className="rail-toggle"
             title={foldLabel}
             aria-label={foldLabel}
@@ -152,14 +148,13 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
             onClick={() => toggle(!collapsed)}
           >
             <Icon name="sidebar" size={20} />
-          </button>
+          </button>}
         </div>
-        <div id="nav-panel" ref={body}>
+        {hasMenu && <div id="nav-panel" ref={body}>
           <a
             className="shell__logo"
             href="#components"
             onClick={() => {
-              setPanel('components');
               setMobile(false);
             }}
           >
@@ -196,10 +191,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
                 );
               })}
           </nav>
-          <div hidden={panel !== 'libraries'}>
-            <LibraryPanel />
-          </div>
-        </div>
+        </div>}
       </div>
     </aside>
   );
