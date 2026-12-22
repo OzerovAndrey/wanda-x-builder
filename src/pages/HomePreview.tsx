@@ -1,3 +1,4 @@
+import {Dimensions,Rulers,type Size} from './Viewport';
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
@@ -87,34 +88,44 @@ function theme(d:Design){
   vars['--product-shadow']='0 4px 12px '+p.shade;
   return vars as CSSProperties;
 }
-export function HomePreview({d,desktop,full}:{d:Design;desktop:boolean;full:boolean}){
+export function HomePreview({d,size,change,full}:{d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
   const stage=useRef<HTMLDivElement>(null);
-  const [scale,resize]=useState(1);
+  const [room,resize]=useState({w:0,h:0});
+  const width=size.w||room.w;
+  const fitWidth=full||!room.w?1:Math.min(1,room.w/width);
+  const height=size.h||Math.floor(room.h/fitWidth);
+  const desktop=width>=900;
+  const scale=full||!room.w?1:Math.min(fitWidth,room.h/height);
   const [revision,retry]=useState(0);
-  const width=desktop?1920:360;
+
   const [connect,open]=useState(false);
   const linked=!!getToken();
   useEffect(()=>{
     const target=stage.current!;
     const obs=new ResizeObserver(()=>{
-      resize(full?1:Math.min(1,(target.clientWidth-24)/width,desktop?1:(target.clientHeight-24)/780));
+      const inset=full?0:40;
+      resize({w:Math.max(1,target.clientWidth-inset),h:Math.max(1,target.clientHeight-inset)});
     });
     obs.observe(target);
     const refresh=()=>{if(linked!==!!getToken())retry(i=>i+1)};
     window.addEventListener('focus',refresh);
     window.addEventListener('storage',refresh);
     return ()=>{obs.disconnect();window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh)};
-  },[full,width,desktop,linked]);
+  },[full,linked]);
   return <div className="home-stage">
+    {!full && <Dimensions size={size} actual={{w:width,h:height}} change={change}/>}
     <div className="home-viewport" ref={stage}>
-      <div className={'home-frame '+(desktop?'wide':'compact')} style={{zoom:scale,width}}>
+      {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
+        {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
+        <div className="home-frame" style={{zoom:scale,width,height}}>
         <div key={revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-brand={d.brand} data-theme="default" style={theme(d)}>
           <Home desktop={desktop}/>
         </div>
-      </div>
+        </div>
+      </div>}
     </div>
     <div className="home-info">
-      <span>{width} px · {Math.round(scale*100)}%</span>
+      <span>{width} × {height} px · {Math.round(scale*100)}%</span>
       <span className="home-error">{t('Some artwork is unavailable','Частина графіки недоступна')}</span>
       {linked && <button onClick={()=>{cache.clear();retry(i=>i+1)}}>{t('Retry','Повторити')}</button>}
       <button onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>

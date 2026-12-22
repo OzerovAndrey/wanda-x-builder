@@ -76,8 +76,8 @@ export function App() {
   const Current = basics.find(x => x.id === page)?.el ?? playgrounds.get(page);
   const entry = index.find(x => x.id === page);
   useEffect(() => { document.querySelector('.shell__main')?.scrollTo(0, 0); }, [page]);
-  if (page === 'home-mobile' || page === 'home-desktop') {
-    return <Builder full desktop={page === 'home-desktop'} />;
+  if (page === 'demo' || page === 'home-mobile' || page === 'home-desktop') {
+    return <Builder full />;
   }
   return (
     <div className="shell">

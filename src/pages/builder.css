@@ -36,8 +36,6 @@
 .home-stage{position:sticky;top:78px;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;height:max(460px,calc(100dvh - 190px));background:var(--ui-field);border-radius:20px;overflow:hidden}
 .home-viewport{min-width:0;overflow:auto;display:flex}
 .home-frame{position:relative;margin:auto;flex:none;outline:1px solid var(--ui-line);overflow:hidden}
-.home-frame.compact{height:780px;border-radius:36px;box-shadow:0 0 0 7px #14141a,0 0 0 9px #929399}
-.home-frame.wide{height:1080px}
 .home-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;color:var(--ui-ink-2);background:var(--ui-surface)}
 .home-info button{padding:3px 8px}
 .wx-home{height:100%;width:100%;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;font:14px/1.4 var(--font-family-default);color:var(--home-tt-primary);background:var(--home-layout-bg)}
@@ -63,8 +61,6 @@
 .studio-full .studio-head{margin:0;padding:8px 16px}
 .studio-full .studio-grid{display:block;position:relative;min-width:0}
 .studio-full .home-stage{position:absolute;inset:0;height:100%;border-radius:0}
-.studio-full .home-frame{height:100%;border-radius:0;box-shadow:none;container-type:size}
-.studio-full .home-frame .wx-home{--view-height:100cqh}
 .studio-full .studio-tools{position:absolute;z-index:10;right:8px;top:0;bottom:0;width:min(328px,calc(100% - 16px));overflow:auto;padding:8px;background:var(--ui-bg);border-radius:20px;box-shadow:0 8px 34px #0002}
 @media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}.studio:not(.studio-full) .home-stage{position:relative;top:auto}}
 @media(max-width:640px){.studio-head h1{font-size:20px}.studio-head>button{padding:10px}.studio-tools section{padding:12px}.studio-head .seg button{padding:7px}.studio-full .studio-head{padding:6px}}
@@ -109,3 +105,29 @@
 .seed label{flex:1;grid-template-columns:1fr 78px;align-items:center}
 .seed label input{text-align:right}
 @media(max-width:1000px){.studio:not(.studio-full) .studio-head>div:first-child{width:100%}.studio:not(.studio-full) .studio-head{justify-content:flex-start}}
+.studio:not(.studio-full) .home-stage{grid-template-rows:auto minmax(0,1fr) auto}
+.viewport-controls,.viewport-size{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.viewport-controls{padding:8px 12px;color:var(--ui-ink-2)}
+.viewport-controls button,.viewport-size input,.sized-preview>button{color:inherit;font:inherit;background:transparent;border:0;border-radius:8px;padding:6px}
+.viewport-controls button:hover,.viewport-controls button[aria-pressed=true],.viewport-size input{background:var(--ui-surface);color:var(--ui-ink)}
+.viewport-controls button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ui-line);font-weight:700}
+.viewport-size{margin-left:auto}
+.viewport-size input{width:48px;text-align:center}
+.sized-preview{position:relative;flex:none;margin:auto}
+.studio:not(.studio-full) .home-viewport{padding:20px;overflow:hidden}
+.studio:not(.studio-full) .sized-preview{margin:0}
+.axis{position:absolute;font-size:10px;color:var(--ui-ink-2);line-height:14px;pointer-events:none}
+.axis span{position:absolute;padding-inline-start:4px;border-inline-start:1px solid var(--ui-line)}
+.horizontal{bottom:100%;height:18px;width:100%;background:linear-gradient(90deg,var(--ui-line) 1px,transparent 1px) left bottom repeat-x}
+.vertical{right:100%;width:18px;height:100%;writing-mode:vertical-rl;background:linear-gradient(var(--ui-line) 1px,transparent 1px) right top repeat-y}
+.sized-preview>button{position:absolute;touch-action:none;user-select:none;padding:0;color:var(--ui-ink-2);font-size:16px}
+.sized-preview>button:hover,.sized-preview>button:active{background:var(--ui-primary-soft);color:var(--ui-strong)}
+.sized-preview .resize-w{left:100%;width:20px;height:100%;cursor:ew-resize}
+.sized-preview .resize-h{top:100%;height:20px;width:100%;cursor:ns-resize}
+.sized-preview .resize-both{left:100%;top:100%;width:20px;height:20px;cursor:nwse-resize}
+.home-frame{container-type:size}
+.home-frame .wx-home{--view-height:100cqh}
+.wx-home-mobile [data-part="TabBar"],.wx-home-mobile .wh37>.wh38,.wx-home-mobile .wh37>.wh81,.wx-home-mobile .wh295{width:100%;max-width:none}
+@container (width < 1100px){
+  .wx-home-desktop [data-part="Sidebar/Desktop"]{display:none}
+}
