@@ -18,12 +18,21 @@ export function readSize():Size{
 
 export function Dimensions({size,actual,change}:{size:Size;actual:Size;change:(s:Size)=>void}){
   const [draft,set]=useState<{key:string;text:string}>();
+  function resetView(){
+    set(undefined);
+    change({w:0,h:0});
+    const url=new URL(window.location.href);
+    for(const key of ['w','h','view'])url.searchParams.delete(key);
+    if(url.href!==window.location.href)window.history.replaceState(window.history.state,'',url);
+  }
   return <div className="viewport-controls">
     {[0,375,768,1024,1280,1440,1920].map(w=>
-      <button key={w} aria-pressed={size.w===w} onClick={()=>change(w?{...size,w}:{w:0,h:0})}>
+      <button key={w} aria-pressed={size.w===w && (!!w || !size.h)} onClick={w?()=>change({...size,w}):resetView}>
         {w||t('Full width','На всю ширину')}
       </button>)}
     <div className="viewport-size">
+      <button type="button" className="reset-view" onClick={resetView}
+        title={t('Reset width and height to the available space','Скинути ширину й висоту до доступного розміру')}>100% View</button>
       {(['w','h'] as const).map(key=><label key={key}>
         {key==='h' && '× '}
         <input aria-label={key==='w'?t('Width in pixels','Ширина в пікселях'):t('Height in pixels','Висота в пікселях')}

@@ -103,6 +103,8 @@
 .viewport-controls button:hover,.viewport-controls button[aria-pressed=true],.viewport-size input{background:var(--ui-surface);color:var(--ui-ink)}
 .viewport-controls button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ui-line);font-weight:700}
 .viewport-size{margin-left:auto}
+.viewport-size .reset-view{padding:6px 10px;margin-right:4px;background:var(--ui-primary-soft);color:var(--ui-strong);font-weight:600;cursor:pointer;white-space:nowrap}
+.viewport-size .reset-view:hover{background:var(--ui-primary-soft-2)}
 .viewport-size input{width:48px;text-align:center}
 .sized-preview{position:relative;flex:none;margin:auto}
 .studio:not(.studio-full) .home-viewport{padding:20px;overflow:hidden}
