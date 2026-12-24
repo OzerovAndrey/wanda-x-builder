@@ -55,3 +55,15 @@ await exportBatch('home',[...todo].map(id=>[id,id]));
 for(const source of ['images','icons'])await exportBatch(source,libraries[source]);
 await exportBatch('home',[...todo].map(id=>[id,id.split(';').at(-1)]));
 if(todo.size===ids.size)throw Error('No Home artwork available');
+
+// Keep Dynamic Icons separate from Home instance renders and their placeholders.
+const sidebar=JSON.parse(await readFile('src/figma/sidebar-icons.json','utf8'));
+const icons=[];
+for(const name of Object.values(sidebar))for(const brand of Object.keys(homes)){
+  const node=assets[name][brand];
+  if(!node || assets[name].src!=='icons')throw Error('Missing sidebar icon '+name+' '+brand);
+  const key='icons_'+node;
+  try{await access(path(key))}catch{todo.add(key);icons.push([key,node])}
+}
+await exportBatch('icons',icons);
+console.log('Missing sidebar icons:',icons.filter(([key])=>todo.has(key)).length);
