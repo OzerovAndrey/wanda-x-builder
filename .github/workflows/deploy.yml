@@ -22,6 +22,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v4
+        if: vars.PUBLISH_HOME_ART == 'true'
+        with:
+          path: src/home-art
+          key: home-png-v1-${{ hashFiles('src/figma/product-homes.json', 'scripts/export-home.mjs') }}
+      - name: Export approved Home artwork for Pages
+        if: vars.PUBLISH_HOME_ART == 'true'
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: node scripts/export-home.mjs
       - run: npm run build
       - uses: peaceiris/actions-gh-pages@v4
         with:
