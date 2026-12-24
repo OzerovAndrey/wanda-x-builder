@@ -278,3 +278,6 @@
 .wx-home [data-part="Widget"] [data-part="status"] { color:white; }
 .wx-home[data-brand="mb"] :is([data-part="Header/2xl"],[data-part="Header/2xs"],[data-part="Sidebar/Desktop"]) .home-glyph { color:white; }
 .wx-home [data-part="Widget"] .wx-btn__label { color:white; }
+.primary-ink {background:var(--ui-field);border-radius:12px}
+.primary-ink .studio-line {padding:0 8px 8px}
+.primary-ink button[aria-pressed=true] {font-weight:700;opacity:1}

@@ -2,7 +2,7 @@ import {readSize} from './Viewport';
 import { useState, useEffect } from 'react';
 import { type BrandId, type ThemeId } from '../lib/tokens';
 import { t } from '../lib/i18n';
-import { product, styles, type Design } from './product';
+import { product, styles, ink, contrast, type Design } from './product';
 import { HomePreview } from './HomePreview';
 import './builder.css';
 
@@ -40,6 +40,8 @@ export function Builder({full=false}:{full?:boolean}){
   const {active,projects,brand,theme}=workspace;
   const base=product(brand,theme);
   const d=projects[active]??base;
+  const primaryText=d.primaryText??ink(d.primary);
+  const ratio=contrast(primaryText,d.primary);
   const [status,report]=useState('');
   const [busy,wait]=useState(false);
   function save(value:Workspace){
@@ -128,8 +130,19 @@ export function Builder({full=false}:{full?:boolean}){
           <div className="studio-line"><h2>{t('Brand','Бренд')}</h2>
           <button disabled={active<0} onClick={()=>edit({...base,name:d.name})}>{t('Reset style','Скинути стиль')}</button></div>
           <label>{t('Product name','Назва продукту')}<input maxLength={14} value={d.name} placeholder={base.name} onChange={e=>edit({name:e.target.value})}/></label>
-          <div className="pairs">{(['primary','secondary','background','surface'] as const).map((k,i)=>
-            <Swatch key={k} label={['Primary','Secondary',t('Background','Фон'),t('Surface','Поверхня')][i]} value={d[k]} change={v=>edit({[k]:v})}/>)}</div>
+          <div className="pairs">
+            <Swatch label="Primary" value={d.primary} change={primary=>edit({primary})}/>
+            <div className="primary-ink">
+              <Swatch label={t('Button text','Текст кнопки')} value={primaryText} change={primaryText=>edit({primaryText})}/>
+              <div className="studio-line">
+                <span role="status">{ratio<4.5?t('Low contrast','Низький контраст'):t('Contrast','Контраст')} {ratio.toFixed(2)}:1</span>
+                <button aria-pressed={!d.primaryText} disabled={!d.primaryText} onClick={()=>edit({primaryText:undefined})}>
+                  {!d.primaryText && '✓ '}{t('Auto','Авто')}
+                </button>
+              </div>
+            </div>
+            {(['secondary','background','surface'] as const).map((k,i)=>
+            <Swatch key={k} label={['Secondary',t('Background','Фон'),t('Surface','Поверхня')][i]} value={d[k]} change={v=>edit({[k]:v})}/>)}</div>
         </section>
         <section>
           <h2>{t('Typography & shape','Шрифти й форма')}</h2>
