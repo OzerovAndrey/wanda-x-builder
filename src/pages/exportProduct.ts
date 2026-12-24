@@ -58,6 +58,9 @@ export async function makeProduct(d:Design) {
       put(4,prefix+'boxShadow.default',[{x:'0',y:'4',blur:'12',spread:'0',color:paint(d,color).shade,type:'dropShadow'}]);
     }
   }
+  if(d.primaryText)for(const state of ['default','hover','active']){
+    put(4,'btn.accent.color.'+state,d.primaryText);
+  }
   if(d.radius!==preset.radius)put(4,'thumb.general.borderRadius',String(d.radius));
   if(d.radius!==preset.radius)put(4,'banner.borderRadius',String(d.radius));
   if(d.secondary!==preset.secondary)put(4,'banner.start',mix(d.secondary,'#000000',.58));

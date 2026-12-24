@@ -197,6 +197,7 @@ function theme(d:Design,chrome=false){
       vars['--btn-accent-color-'+state]=fill.text;
       vars['--btn-accent-box-shadow-'+state]='0 4px 12px '+fill.shade;
     }
+    if(d.primaryText)vars['--btn-accent-color-'+state]=d.primaryText;
     if(d.secondary!==preset.secondary || d.surface!==preset.surface){
       vars['--btn-secondary-bg-'+state]=secondary;
       vars['--btn-secondary-color-'+state]=ink(secondary);
@@ -212,7 +213,6 @@ function theme(d:Design,chrome=false){
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-bg-start-default core-brand10-300',p.start);
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-bg-end-default core-brand10-600',p.end);
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-br-default',p.line);
-  if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-color-default',p.text);
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('tt-accent1 core-brand10-500 text-brand-primary navigator-item-bg-active',d.primary);
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('text-brand-secondary core-brand30-400 tabs-item-color-selected',d.secondary);
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
