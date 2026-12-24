@@ -26,7 +26,7 @@ jobs:
         if: vars.PUBLISH_HOME_ART == 'true'
         with:
           path: src/home-art
-          key: home-png-v1-${{ hashFiles('src/figma/product-homes.json', 'scripts/export-home.mjs') }}
+          key: home-png-v1-${{ hashFiles('src/figma/product-homes.json', 'scripts/export-home.mjs', 'src/figma/sidebar-icons.json', 'src/figma/home-artwork.json') }}
       - name: Export approved Home artwork for Pages
         if: vars.PUBLISH_HOME_ART == 'true'
         env:

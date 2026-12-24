@@ -8,6 +8,8 @@ import {Dimensions,Rulers,type Size} from './Viewport';
 import { createContext, useContext, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { FigmaError, getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
+import sidebar from '../figma/sidebar-icons.json';
+import {assets} from '../figma/home-artwork.json';
 import homes from '../figma/product-homes.json';
 import { ink, mix, paint, product, type Design } from './product';
 import '../figma/product-homes.css';
@@ -17,7 +19,7 @@ const LoadAll=createContext(false);
 const Region=createContext<{brand:Design['brand'];style:CSSProperties}|null>(null);
 const files=import.meta.glob<string>('../home-art/*.png',{eager:true,query:'?url&no-inline',import:'default'});
 const bundled=new Map(Object.entries(files).map(([path,url])=>[
-  'home/'+path.split('/').pop()!.slice(0,-4).replaceAll('_',':').replaceAll('-', ';'), url
+  path.split('/').pop()!.slice(0,-4).replace(/^(icons_)?/,prefix=>prefix?'icons/':'home/').replaceAll('_',':').replaceAll('-', ';'), url
 ]));
 let failure='';
 const cache = new Map<string,string>();
@@ -45,8 +47,8 @@ async function flush(){
     for(const id of ids){pending.get(id)?.forEach(f=>f(''));pending.delete(id)}
   }finally{fetching=false; if(pending.size)timer=window.setTimeout(flush,150)}
 }
-function Artwork({id:slot,css}:{id:string;css:string}){
-  const id='home/'+slot;
+function Artwork({id:slot,css,source='home'}:{id:string;css:string;source?:'home'|'icons'}){
+  const id=source+'/'+slot;
   const eager=useContext(LoadAll);
   const [requested,start]=useState(false);
   const [loaded,ready]=useState(false);
@@ -88,13 +90,15 @@ const menuIcons:Record<string,string>={
 };
 // The exported instances contain placeholder artwork. Bind controls by their
 // semantic parent so repeated instances of the same symbol can differ.
+const sidebarIcons=new WeakMap<Layer,keyof typeof assets>();
 const controlIcons=new WeakMap<Layer,string>();
 function bindControls(root:Layer){
   let tab=0;
-  function walk(node:Layer,scope='',icon=''){
+  function walk(node:Layer,scope='',icon='',asset?:keyof typeof assets){
     const [,name,children]=node;
     if(['Header/2xl','Header/2xs','Sidebar/Desktop','Heading','Header/Balance','Header/Welcome bonus'].includes(name))scope=name;
     if(name==='Sidebar/Item'||name==='Navigation/Item')icon=menuIcons[label(node)];
+    if(name==='Sidebar/Item')asset=sidebar[label(node) as keyof typeof sidebar] as keyof typeof assets;
     if(name==='TabBar/Item')icon=['home','game-casino','gift','football','menu'][tab++];
     if(name==='Heading')icon='star-filled';
     if(scope==='Header/Balance' && name==='Arrow')controlIcons.set(node,'chevron-down');
@@ -107,9 +111,10 @@ function bindControls(root:Layer){
     }
     if(icon && ['Icon','Icon Image','⬅️ Icon','Icon ➡️'].includes(name)){
       controlIcons.set(node,icon);
+      if(asset)sidebarIcons.set(node,asset);
       return;
     }
-    for(const child of children)if(Array.isArray(child))walk(child,scope,icon);
+    for(const child of children)if(Array.isArray(child))walk(child,scope,icon,asset);
   }
   walk(root);
 }
@@ -121,7 +126,14 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
   const [name,artId]=raw.split('@');
   const css='wh'+style+' ph'+rule;
   const glyph=controlIcons.get(layer);
-  if(glyph)return <span className={css+' home-glyph'} data-part={name}><Icon name={glyph} style={{width:'100%',height:'100%'}}/></span>;
+  if(glyph){
+    const asset=sidebarIcons.get(layer);
+    const node=asset && region ? assets[asset][region.brand] : undefined;
+    return <span className={css+' home-glyph'} data-part={name}>
+      {node && <Artwork key={node} source="icons" css="sidebar-art" id={node}/>}
+      <Icon name={glyph} style={{width:'100%',height:'100%'}}/>
+    </span>;
+  }
   if(!name && artId)return <Artwork css={css} id={artId}/>;
   const parts=children.filter((child):child is Layer=>Array.isArray(child));
   const inverse=region && ['Header/2xs','Header/2xl','Sidebar/Desktop','Footer/3xs','Footer/xl','TabBar'].includes(name);
