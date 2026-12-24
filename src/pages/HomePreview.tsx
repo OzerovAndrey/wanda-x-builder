@@ -90,9 +90,9 @@ const menuIcons:Record<string,string>={
 };
 // The exported instances contain placeholder artwork. Bind controls by their
 // semantic parent so repeated instances of the same symbol can differ.
-const sidebarIcons=new WeakMap<Layer,keyof typeof assets>();
+const sidebarIcons=new WeakMap<Layer,string>();
 const controlIcons=new WeakMap<Layer,string>();
-function bindControls(root:Layer){
+function bindControls(root:Layer,brand:Design['brand']){
   let tab=0;
   function walk(node:Layer,scope='',icon='',asset?:keyof typeof assets){
     const [,name,children]=node;
@@ -111,15 +111,15 @@ function bindControls(root:Layer){
     }
     if(icon && ['Icon','Icon Image','⬅️ Icon','Icon ➡️'].includes(name)){
       controlIcons.set(node,icon);
-      if(asset)sidebarIcons.set(node,asset);
+      if(asset)sidebarIcons.set(node,assets[asset][brand]);
       return;
     }
     for(const child of children)if(Array.isArray(child))walk(child,scope,icon,asset);
   }
   walk(root);
 }
-for(const layouts of Object.values(homes))for(const layout of Object.values(layouts))
-  bindControls(layout.tree as unknown as Layer);
+for(const [brand,layouts] of Object.entries(homes))for(const layout of Object.values(layouts))
+  bindControls(layout.tree as unknown as Layer,brand as Design['brand']);
 function Instance({layer,device}:{layer:Layer;device:Device}){
   const [style,raw,children,rule]=layer;
   const region=useContext(Region);
@@ -127,8 +127,7 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
   const css='wh'+style+' ph'+rule;
   const glyph=controlIcons.get(layer);
   if(glyph){
-    const asset=sidebarIcons.get(layer);
-    const node=asset && region ? assets[asset][region.brand] : undefined;
+    const node=sidebarIcons.get(layer);
     return <span className={css+' home-glyph'} data-part={name}>
       {node && <Artwork key={node} source="icons" css="sidebar-art" id={node}/>}
       <Icon name={glyph} style={{width:'100%',height:'100%'}}/>
