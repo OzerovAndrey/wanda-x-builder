@@ -5,7 +5,7 @@ import bindings from '../figma/home-bindings.json';
 import {createPortal} from 'react-dom';
 import {Dimensions,Rulers,type Size} from './Viewport';
 import { createContext, useContext, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { getToken, homeArtwork, setToken } from '../libraries/figma';
+import { FigmaError, getToken, homeArtwork, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
 import homes from '../figma/product-homes.json';
 import { ink, mix, paint, product, type Design } from './product';
@@ -14,6 +14,11 @@ import '../figma/product-homes.css';
 type Layer = [number,string,(string|Layer)[],number];
 const LoadAll=createContext(false);
 const Region=createContext<{brand:Design['brand'];style:CSSProperties}|null>(null);
+const files=import.meta.glob<string>('../home-art/*.png',{eager:true,query:'?url&no-inline',import:'default'});
+const bundled=new Map(Object.entries(files).map(([path,url])=>[
+  'home/'+path.split('/').pop()!.slice(0,-4).replaceAll('_',':').replaceAll('-', ';'), url
+]));
+let failure='';
 const cache = new Map<string,string>();
 const pending = new Map<string,Set<(url:string)=>void>>();
 let timer=0, fetching=false;
@@ -33,8 +38,9 @@ async function flush(){
       pending.get(id)?.forEach(f=>f(url||''));
       pending.delete(id);
     }
-  }catch{
+  }catch(error){
     if(token!==getToken())return;
+    failure=error instanceof FigmaError ? error.message : 'Figma';
     for(const id of ids){pending.get(id)?.forEach(f=>f(''));pending.delete(id)}
   }finally{fetching=false; if(pending.size)timer=window.setTimeout(flush,150)}
 }
@@ -43,7 +49,7 @@ function Artwork({id:slot,css}:{id:string;css:string}){
   const eager=useContext(LoadAll);
   const [requested,start]=useState(false);
   const [loaded,ready]=useState(false);
-  const [url,set]=useState(cache.get(id));
+  const [url,set]=useState(bundled.get(id) ?? cache.get(id));
   const el=useRef<HTMLSpanElement>(null);
   useEffect(()=>{
     if(url!==undefined || !el.current || !getToken())return;
@@ -62,7 +68,7 @@ function Artwork({id:slot,css}:{id:string;css:string}){
     if(eager)request();else obs.observe(el.current);
     return ()=>{obs.disconnect();pending.get(id)?.delete(set);if(!pending.get(id)?.size)pending.delete(id)};
   },[id,url,eager]);
-  return url?<img data-art={loaded?"loaded":"pending"} onLoad={()=>ready(true)} className={css} alt="" src={url} onError={()=>{cache.delete(id);set('')}}/>:
+  return url?<img data-art={loaded?"loaded":"pending"} onLoad={()=>ready(true)} className={css} alt="" src={url} onError={()=>{cache.delete(id);if(bundled.delete(id) && getToken())set(undefined);else set('')}}/>:
     <span data-art={url===''?"failed":requested?"pending":"idle"} ref={el} className={css+' wx-art-slot'} data-failed={url===''||undefined}/>;
 }
 
@@ -180,6 +186,21 @@ function theme(d:Design,chrome=false){
   return vars as CSSProperties;
 }
 export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;d:Design;size:Size;change:(s:Size)=>void;full:boolean}){
+  useEffect(()=>{
+    // Warm the other layouts after the active frame mounts.
+    const queue=[...bundled.values()];
+    let stopped=false;
+    async function warm(){
+      while(!stopped && queue.length){
+        const image=new Image();
+        image.fetchPriority='low';
+        image.src=queue.shift()!;
+        await image.decode().catch(()=>{});
+      }
+    }
+    const timer=setTimeout(()=>{for(let i=0;i<4;i++)void warm()},300);
+    return ()=>{stopped=true;clearTimeout(timer)};
+  },[]);
   const region=(d.brand==='mb'||d.brand==='sc') && d.theme==='default'
     ?{brand:d.brand,style:theme(d,true)}:null;
   const stage=useRef<HTMLDivElement>(null);
@@ -191,7 +212,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
   const scale=full||!room.w?1:Math.min(fitWidth,room.h/height);
   const [revision,retry]=useState(0);
 
-  const linked=!!getToken();
+  const linked=!!getToken() || bundled.size>0;
   const [audit,inspect]=useState(false);
   const [counts,count]=useState({total:0,active:0,loaded:0,failed:0});
   useEffect(()=>{
@@ -230,10 +251,10 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       </span>}
       {linked && !audit && <button type="button" onClick={()=>inspect(true)}>{t('Check all images','Перевірити всі зображення')}</button>}
       {linked && counts.failed>0 && <>
-        <span role="alert">{t('Unavailable','Недоступно')} · {counts.failed}</span>
-        <button onClick={()=>{retry(i=>i+1)}}>{t('Retry','Повторити')}</button>
+        <span role="alert">{t('Unavailable','Недоступно')} · {counts.failed} {failure}</span>
+        <button onClick={()=>{failure='';retry(i=>i+1)}}>{t('Retry','Повторити')}</button>
       </>}
-      <button type="button" aria-expanded={connect} onClick={()=>open(!connect)}>{linked?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
+      <button type="button" aria-expanded={connect} onClick={()=>open(!connect)}>{getToken()?'Figma':t('Connect Figma for artwork','Підключити графіку Figma')}</button>
     </div>;
   return <div className="home-stage">
     {full ? dock && createPortal(info,dock) : info}
@@ -269,7 +290,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       <small>{t('Saved in this browser for Builder and Libraries. Use a trusted device and keep your token private.','Токен зберігається в цьому браузері для білдера й бібліотек. Використовуйте довірений пристрій і нікому не передавайте токен.')}</small>
       <button className="lib-form__btn">{t('Save and connect','Зберегти й підключити')}</button>
       <button type="button" className="lib-form__btn" onClick={()=>open(false)}>{t('Cancel','Скасувати')}</button>
-      {linked && <button type="button" className="lib-form__btn" onClick={()=>{setToken('');cache.clear();inspect(false);open(false);retry(i=>i+1)}}>{t('Disconnect','Відʼєднати')}</button>}
+      {!!getToken() && <button type="button" className="lib-form__btn" onClick={()=>{setToken('');cache.clear();inspect(false);open(false);retry(i=>i+1)}}>{t('Disconnect','Відʼєднати')}</button>}
     </form>}
   </div>
 }
