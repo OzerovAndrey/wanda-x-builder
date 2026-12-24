@@ -1,3 +1,4 @@
+import { Icon } from '../icons';
 import {Button,type ButtonProps} from '../components/Button/Button';
 import {Divider} from '../components/Divider/Divider';
 import {Progress} from '../components/Progress/Progress';
@@ -77,11 +78,50 @@ type Device='mobile'|'desktop';
 function label(node:string|Layer):string{
   return typeof node==='string'?node:node[2].map(label).join('');
 }
+const menuIcons:Record<string,string>={
+  Lobby:'home',Favorites:'heart','Wheel of fortune':'wof','Strip game':'dice',
+  Promotions:'gift',Tournaments:'goblet',Lotteries:'lottery',Lootboxes:'lootbox',
+  'Events calendar':'calendar','Hall of Fame':'medal-01','VIP club':'crown',
+  Achievements:'medal-03','Referral Program':'users',Store:'lootbox',Betting:'football',
+  'Bet history':'history',Search:'search',Providers:'template',All:'game-casino',
+  New:'new-game',Top:'star',Slots:'777',Live:'chip'
+};
+// The exported instances contain placeholder artwork. Bind controls by their
+// semantic parent so repeated instances of the same symbol can differ.
+const controlIcons=new WeakMap<Layer,string>();
+function bindControls(root:Layer){
+  let tab=0;
+  function walk(node:Layer,scope='',icon=''){
+    const [,name,children]=node;
+    if(['Header/2xl','Header/2xs','Sidebar/Desktop','Heading','Header/Balance','Header/Welcome bonus'].includes(name))scope=name;
+    if(name==='Sidebar/Item'||name==='Navigation/Item')icon=menuIcons[label(node)];
+    if(name==='TabBar/Item')icon=['home','game-casino','gift','football','menu'][tab++];
+    if(name==='Heading')icon='star-filled';
+    if(scope==='Header/Balance' && name==='Arrow')controlIcons.set(node,'chevron-down');
+    if(name==='Button'){
+      const caption=label(node);
+      if(scope==='Sidebar/Desktop')icon=caption==='Support'?'support':caption==='EN'?'chevron-down':'menu';
+      if(scope==='Header/Balance')icon='plus';
+      if(scope.startsWith('Header/2'))icon=caption==='2'?'bell-on':node[0]===90 && children.some(x=>Array.isArray(x)&&x[0]===46)?'gift':'user-circle';
+      if(scope==='Heading')icon=node[0]===178?'chevron-left':'chevron-right';
+    }
+    if(icon && ['Icon','Icon Image','⬅️ Icon','Icon ➡️'].includes(name)){
+      controlIcons.set(node,icon);
+      return;
+    }
+    for(const child of children)if(Array.isArray(child))walk(child,scope,icon);
+  }
+  walk(root);
+}
+for(const layouts of Object.values(homes))for(const layout of Object.values(layouts))
+  bindControls(layout.tree as unknown as Layer);
 function Instance({layer,device}:{layer:Layer;device:Device}){
   const [style,raw,children,rule]=layer;
   const region=useContext(Region);
   const [name,artId]=raw.split('@');
   const css='wh'+style+' ph'+rule;
+  const glyph=controlIcons.get(layer);
+  if(glyph)return <span className={css+' home-glyph'} data-part={name}><Icon name={glyph} style={{width:'100%',height:'100%'}}/></span>;
   if(!name && artId)return <Artwork css={css} id={artId}/>;
   const parts=children.filter((child):child is Layer=>Array.isArray(child));
   const inverse=region && ['Header/2xs','Header/2xl','Sidebar/Desktop','Footer/3xs','Footer/xl','TabBar'].includes(name);
@@ -107,7 +147,7 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
     const badge=parts.find(x=>x[1]==='Badge/Counter');
     return <Button {...attrs} {...props} style={layout} iconOnly={!wrapped}
       startIcon={icon('⬅️ Icon')} endIcon={icon('Icon ➡️')} badge={badge?Number(label(badge)):undefined}
-      aria-label={wrapped?undefined:parts[0][1]}>
+      aria-label={wrapped?undefined:controlIcons.get(parts[0])||parts[0][1]}>
       {wrapped?label(parts[0]):<Instance layer={parts[0]} device={device}/>}
     </Button>;
   }
@@ -178,7 +218,7 @@ function theme(d:Design,chrome=false){
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-color-default',ink(mix(d.surface,d.secondary,.23)));
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-start',paint(d,d.secondary).start);
-  vars['--widget-ink']=ink(d.secondary);
+  vars['--widget-ink']=d.secondary===preset.secondary && d.gradient===preset.gradient ? 'white' : paint(d,d.secondary).text;
   if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-end',paint(d,d.secondary).end);
   if(d.radius!==preset.radius)apply('thumb-borderradius card-borderradius borderradius-lg lotterytournament-general-borderradius',d.radius+'px');
   if(d.pill!==preset.pill)apply('btn-borderradius-md btn-borderradius-sm btn-borderradius-lg',d.pill+'px');

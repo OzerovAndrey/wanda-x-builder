@@ -260,3 +260,21 @@
   .wx-home-desktop .wh96 {width:1138px}
   .wx-home-desktop [data-part="1 row"] > [data-part="Thumb/Default"] {width:136px}
 }
+
+.wx-home .home-glyph { display:inline-grid; place-items:center; color:inherit; }
+.wx-home :is([data-part^="Header/2"],[data-part="Sidebar/Desktop"],[data-part="TabBar"]) .home-glyph {
+  color:var(--home-tt-primary);
+}
+.wx-home [data-part="Widget"] {
+  --home-text-defaultinvert-heading:white;
+  --home-text-defaultinvert-secondary:#ffffffdb;
+  --home-text-bannercart-tertiary:#ffffffdb;
+  --progress-color:white;
+  --progress-track:#ffffff45;
+  --btn-secondary-color-default:white;
+  --btn-secondary-bg-default:#ffffff30;
+}
+.wx-home [data-part="Widget"] .wx-btn--secondary { color:white; background:#ffffff30; }
+.wx-home [data-part="Widget"] [data-part="status"] { color:white; }
+.wx-home[data-brand="mb"] :is([data-part="Header/2xl"],[data-part="Header/2xs"],[data-part="Sidebar/Desktop"]) .home-glyph { color:white; }
+.wx-home [data-part="Widget"] .wx-btn__label { color:white; }
