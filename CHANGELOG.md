@@ -1,5 +1,7 @@
 # Changelog
 
+- Components brings the catalog, Figma properties, variant tokens, and token source tracing into one view. The token-set browser lives in Components Overview.
+
 - Variant token details now lead directly into the source chain.
 
 - Tokens search matches component properties, shows Figma variant matrices, and traces each variant’s bindings back to their sources.

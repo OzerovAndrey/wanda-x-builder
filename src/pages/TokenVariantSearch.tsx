@@ -68,12 +68,15 @@ export function TokenVariantResults({ results, selected, select }: {
 }) {
   const [limit, setLimit] = useState(4);
   return <div className="tr-variant-results">
-    {results.slice(0, limit).map((match, position) => <details className="tr-variant-set" key={match.set.node} open={position === 0}>
-      <summary><strong>{match.set.title}</strong>{componentNames.get(match.component) !== match.set.title && <span>{componentNames.get(match.component)}</span>}
-        <small>{match.choices.length} {t('variants', 'варіантів')}</small></summary>
-      {match.component === 'button' ? <ButtonMatrix match={match} selected={selected} select={select} /> :
-        <TileGrid match={match} selected={selected} select={select} />}
-    </details>)}
+    {results.slice(0, limit).map((match, position) => {
+      const previews = match.component === 'button' ? <ButtonMatrix match={match} selected={selected} select={select} /> :
+        <TileGrid match={match} selected={selected} select={select} />;
+      return results.length === 1 ? <div key={match.set.node}>{previews}</div> : <details className="tr-variant-set" key={match.set.node} open={position === 0}>
+        <summary><strong>{match.set.title}</strong>{componentNames.get(match.component) !== match.set.title && <span>{componentNames.get(match.component)}</span>}
+          <small>{match.choices.length} {t('variants', 'варіантів')}</small></summary>
+        {previews}
+      </details>;
+    })}
     {results.length > limit && <button type="button" className="tr-action" onClick={() => setLimit(limit + 4)}>{t('Show more component sets', 'Показати ще набори компонентів')}</button>}
   </div>;
 }

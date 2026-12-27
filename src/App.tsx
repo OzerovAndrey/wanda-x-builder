@@ -1,9 +1,9 @@
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 import { Builder } from './pages/Builder';
 import {Inspector} from './figma/Inspector';
-import { playgrounds, index } from './lib/playgrounds';
+import { index } from './lib/playgrounds';
 import { Components } from './pages/Components';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
 import { setLang, t, type Lang } from './lib/i18n';
 import { Colors } from './pages/Colors';
@@ -12,13 +12,8 @@ import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { Navigation } from './Navigation';
 
-import { LivePage } from './pages/LivePage';
-
-
-const TokenRelations = lazy(() => import('./pages/TokenRelations').then(({ TokenRelations }) => ({ default: TokenRelations })));
-
 const basics = [
-  { id: 'components', label: () => t('Components Overview', 'Огляд компонентів'), el: Components },
+  { id: 'components', label: () => t('Components Overview', 'Огляд компонентів') },
   { id: 'colors', label: () => t('Colors', 'Кольори'), el: Colors },
   { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
   { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
@@ -36,17 +31,23 @@ const store = {
 
 // The shell restores the active sidebar item and resets the document on route changes.
 window.history.scrollRestoration = "manual";
-const readHash = () => window.location.hash.replace(/^#\/?/, '').replace(/^slider-and-banner$/, 'slider') || 'components';
+function readRoute() {
+  const [rawPage, params] = window.location.hash.replace(/^#\/?/, '').split('?', 2);
+  const query = new URLSearchParams(params);
+  const legacyTokens = rawPage === 'token-relations';
+  const page = (legacyTokens ? 'components' : rawPage.replace(/^slider-and-banner$/, 'slider')) || 'components';
+  return { page, variantQuery: query.get('props') ?? '', openTokens: legacyTokens || query.get('view') === 'tokens' };
+}
 
 export function App() {
-  const [page, setPage] = useState(readHash);
+  const [{ page, variantQuery, openTokens }, setRoute] = useState(readRoute);
   const [brand, setBrand] = useState<BrandId>(() => (store.get('wx-brand') as BrandId) || 'mb');
   const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
   const [lang, setLangState] = useState<Lang>(() => (store.get('wx-lang') as Lang) || 'en');
   const [ui, setUi] = useState<'light' | 'dark'>(() => (store.get('wx-ui') as 'light' | 'dark') || 'light');
 
   useEffect(() => {
-    const on = () => setPage(readHash());
+    const on = () => setRoute(readRoute());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -63,7 +64,7 @@ export function App() {
     store.set('wx-theme', theme);
   }, [brand, theme]);
 
-  const Current = basics.find(x => x.id === page)?.el ?? playgrounds.get(page);
+  const Current = basics.find(x => x.id === page)?.el;
   const entry = index.find(x => x.id === page);
   useEffect(() => { document.querySelector('.shell__main')?.scrollTo(0, 0); }, [page]);
   if (page === 'demo' || page === 'home-mobile' || page === 'home-desktop') {
@@ -113,15 +114,15 @@ export function App() {
             </button>
           </div>
         </header>
-        <main className="shell__content" key={entry || page === 'token-relations' ? page : `${brand}-${theme}-${lang}`}>
+        <main className="shell__content" key={entry ? `${page}:${variantQuery}` : page === 'components' ? 'components' : `${brand}-${theme}-${lang}`}>
           {page === 'libraries' ? <section className="libraries-page">
             <h1>{t('Libraries', 'Бібліотеки')}</h1>
             <LibraryPanel />
-          </section> : page === 'builder' ? <Builder/> : page === 'token-relations' ? (
-            <Suspense fallback={<p>{t('Loading tokens…', 'Завантаження токенів…')}</p>}>
-              <TokenRelations brand={brand} theme={theme} setBrand={setBrand} setTheme={setTheme} />
-            </Suspense>
-          ) : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
+          </section> : page === 'builder' ? <Builder/> : entry ? (
+            <Inspector entry={entry} brand={brand} theme={theme} variantQuery={variantQuery} />
+          ) : Current ? <Current/> : (
+            <Components brand={brand} theme={theme} setBrand={setBrand} setTheme={setTheme} openTokens={openTokens} />
+          )}
         </main>
       </div>
     </div>
