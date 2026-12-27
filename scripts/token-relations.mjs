@@ -47,6 +47,47 @@ export function writeTokenGraph(outDir, brand, theme, sources, dictionary, isRen
     }];
   }));
   writeFileSync(`${outDir}/relations-${brand}-${theme}.json`, JSON.stringify({ revision, graph }));
+  return secondaryPreviewCss(brand, theme, graph, raw);
+}
+
+// Keep draft Accent 2 edits on the same paths used by the exported token sets.
+// Relative colours apply the existing Tokens Studio HSL modifiers to the draft seed.
+function secondaryPreviewCss(brand, theme, graph, raw) {
+  return ['default', 'inverse'].map((seedTheme) => {
+    const seed = `${seedTheme}.accent2`;
+    const affected = new Set([seed]);
+    for (let previous = 0; previous !== affected.size;) {
+      previous = affected.size;
+      for (const [path, token] of Object.entries(graph)) {
+        if (token.refs.some((ref) => affected.has(ref))) affected.add(path);
+      }
+    }
+
+    function expression(path) {
+      if (path === seed) return 'var(--wx-secondary-seed)';
+      const token = graph[path];
+      const { node } = raw.get(path);
+      const value = node.$value ?? node.value;
+      if (typeof value !== 'string') throw Error(`Expected a colour expression for ${path}`);
+      const color = value.replace(/\{([^{}]+)\}/g, (_, ref) => {
+        if (!affected.has(ref)) return graph[ref]?.value ?? `{${ref}}`;
+        return graph[ref]?.css ? `var(--${graph[ref].css})` : expression(ref);
+      });
+      const modifier = token.modifier;
+      if (!modifier) return color;
+      const amount = Number(modifier.value);
+      if (!Number.isFinite(amount) || modifier.space !== 'hsl') throw Error(`Unsupported Accent 2 modifier for ${path}`);
+      switch (modifier.type) {
+        case 'darken': return `hsl(from ${color} h s calc(l * ${1 - amount}) / alpha)`;
+        case 'lighten': return `hsl(from ${color} h s calc(l + (100 - l) * ${amount}) / alpha)`;
+        case 'alpha': return `hsl(from ${color} h s l / ${amount})`;
+        default: throw Error(`Unsupported Accent 2 modifier for ${path}: ${modifier.type}`);
+      }
+    }
+
+    const lines = [...affected].filter((path) => graph[path]?.css).map((path) => `  --${graph[path].css}: ${expression(path)};`);
+    return `[data-brand="${brand}"][data-theme="${theme}"][data-secondary-source="${seedTheme}"] {\n${lines.join('\n')}\n}`;
+  }).join('\n');
 }
 
 export function writeTokenUsage(outDir) {

@@ -40,9 +40,9 @@ export async function makeProduct(d:Design) {
     if(d.background!==preset.background)put(a,'tt.primary',ink(bg));
     if(d.background!==preset.background)put(a,'tt.secondary',mix(ink(bg),bg,.3));
     if(d.primary!==preset.primary || d.gradient!==preset.gradient)put(a,'tt.onAccent1.strong',ink(d.primary));
-    if(d.secondary!==preset.secondary)put(a,'tt.onAccent2.strong',ink(d.secondary));
     for (const [variant,color] of [['accent',d.primary],['primary',d.secondary]]) {
-      if(color===(variant==='accent'?preset.primary:preset.secondary) && d.gradient===preset.gradient && d.shadow===preset.shadow && d.border===preset.border)continue;
+      const effectsChanged=d.gradient!==preset.gradient || d.shadow!==preset.shadow || d.border!==preset.border;
+      if((variant==='primary' || color===preset.primary) && !effectsChanged)continue;
       const prefix='btn.'+variant+'.';
       for(const state of ['default','hover','active']){
         const base=state==='default'?color:mix(color,state==='hover'?'#ffffff':'#000000',.09);
@@ -63,8 +63,6 @@ export async function makeProduct(d:Design) {
   }
   if(d.radius!==preset.radius)put(4,'thumb.general.borderRadius',String(d.radius));
   if(d.radius!==preset.radius)put(4,'banner.borderRadius',String(d.radius));
-  if(d.secondary!==preset.secondary)put(4,'banner.start',mix(d.secondary,'#000000',.58));
-  if(d.secondary!==preset.secondary)put(4,'banner.end',d.gradient?d.secondary:mix(d.secondary,'#000000',.58));
   if(d.surface!==preset.surface)put(4,'tabBar.fill','{header.bg}');
   if(d.border!==preset.border)put(4,'tabBar.border',d.border?'{br.primary}':'transparent');
   const theme=(name:string,group:string,indices:number[])=>({
