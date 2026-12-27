@@ -201,7 +201,7 @@
 .wx-home details summary::-webkit-details-marker{display:none}
 .wx-home details[open] summary{margin-bottom:8px}
 .wx-home details:not([open]) summary [data-part="Icon ➡️"]{rotate:180deg}
-.wx-home-desktop .wh137{--home-tt-primary:var(--widget-ink);--home-tt-secondary:var(--widget-ink);--progress-color:var(--widget-ink)}
+.wx-home-desktop .wh137{--widget-ink:white;--home-tt-primary:var(--widget-ink);--home-tt-secondary:var(--widget-ink);--progress-color:var(--widget-ink)}
 .wx-home-desktop .wh137 :is(.wh140,.wh143,.wh144,.wh147,.wh149){color:var(--widget-ink)}
 .wx-home-desktop .wh137 .wx-progress{--progress-track:color-mix(in srgb,var(--widget-ink) 18%,transparent);--progress-indicator-primary:var(--widget-ink)}
 

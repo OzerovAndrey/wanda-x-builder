@@ -16,7 +16,7 @@ import '../figma/product-homes.css';
 
 type Layer = [number,string,(string|Layer)[],number];
 const LoadAll=createContext(false);
-const Region=createContext<{brand:Design['brand'];style:CSSProperties}|null>(null);
+const Region=createContext<{brand:Design['brand'];secondarySource?:Design['theme'];style:CSSProperties}|null>(null);
 const files=import.meta.glob<string>('../home-art/*.png',{eager:true,query:'?url&no-inline',import:'default'});
 const bundled=new Map(Object.entries(files).map(([path,url])=>[
   path.split('/').pop()!.slice(0,-4).replace(/^(icons_)?/,prefix=>prefix?'icons/':'home/').replaceAll('_',':').replaceAll('-', ';'), url
@@ -137,7 +137,7 @@ function Instance({layer,device}:{layer:Layer;device:Device}){
   const parts=children.filter((child):child is Layer=>Array.isArray(child));
   const inverse=region && ['Header/2xs','Header/2xl','Sidebar/Desktop','Footer/3xs','Footer/xl','TabBar'].includes(name);
   const attrs={'data-part':name||undefined,'data-component':pages[name],
-    ...(inverse?{'data-brand':region.brand,'data-theme':'inverse',style:region.style}:{})};
+    ...(inverse?{'data-brand':region.brand,'data-theme':'inverse','data-secondary-source':region.secondarySource,style:region.style}:{})};
   if(name==='Logo'||name==='prize_global_open'||name==='welcome_bonus_bottom_chip'||name==='welcome_bonus_top_chip'){
     const logo=name==='Logo';
     return <div {...attrs} className={css}><Artwork css={logo?'brand-logo':'brand-composite'} id={artId}/></div>;
@@ -201,7 +201,6 @@ function theme(d:Design,chrome=false){
   if(d.pill!==preset.pill)for(const size of ['sm','md','lg'])vars['--btn-border-radius-'+size]=d.pill+'px';
   for(const state of ['default','hover','active']){
     const fill=paint(d,state==='default'?d.primary:mix(d.primary,state==='hover'?'#ffffff':'#000000',.09));
-    const secondary=mix(d.surface,d.secondary,state==='default'?.23:state==='hover'?.32:.4);
     if(d.primary!==preset.primary || d.gradient!==preset.gradient){
       vars['--btn-accent-bg-'+state]=fill.fill;
       vars['--btn-accent-br-'+state]=fill.line;
@@ -209,7 +208,8 @@ function theme(d:Design,chrome=false){
       vars['--btn-accent-box-shadow-'+state]='0 4px 12px '+fill.shade;
     }
     if(d.primaryText)vars['--btn-accent-color-'+state]=d.primaryText;
-    if(d.secondary!==preset.secondary || d.surface!==preset.surface){
+    if(d.surface!==preset.surface){
+      const secondary=mix(d.surface,preset.secondary,state==='default'?.23:state==='hover'?.32:.4);
       vars['--btn-secondary-bg-'+state]=secondary;
       vars['--btn-secondary-color-'+state]=ink(secondary);
     }
@@ -225,12 +225,7 @@ function theme(d:Design,chrome=false){
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-bg-end-default core-brand10-600',p.end);
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('btn-accent-br-default',p.line);
   if(d.primary!==preset.primary || d.gradient!==preset.gradient)apply('tt-accent1 core-brand10-500 text-brand-primary navigator-item-bg-active',d.primary);
-  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('text-brand-secondary core-brand30-400 tabs-item-color-selected',d.secondary);
-  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-bg-default tabs-item-navigation-bg-selected',mix(d.surface,d.secondary,.23));
-  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('btn-secondary-color-default',ink(mix(d.surface,d.secondary,.23)));
-  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-start',paint(d,d.secondary).start);
-  vars['--widget-ink']=d.secondary===preset.secondary && d.gradient===preset.gradient ? 'white' : paint(d,d.secondary).text;
-  if(d.secondary!==preset.secondary || d.gradient!==preset.gradient)apply('cstm-card-bg-gradientaccent-end',paint(d,d.secondary).end);
+  if(d.secondary!==preset.secondary)vars['--wx-secondary-seed']=d.secondary;
   if(d.radius!==preset.radius)apply('thumb-borderradius card-borderradius borderradius-lg lotterytournament-general-borderradius',d.radius+'px');
   if(d.pill!==preset.pill)apply('btn-borderradius-md btn-borderradius-sm btn-borderradius-lg',d.pill+'px');
 
@@ -252,8 +247,9 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
     const timer=setTimeout(()=>{for(let i=0;i<4;i++)void warm()},300);
     return ()=>{stopped=true;clearTimeout(timer)};
   },[]);
+  const secondarySource=d.secondary!==product(d.brand,d.theme).secondary ? d.theme : undefined;
   const region=(d.brand==='mb'||d.brand==='sc') && d.theme==='default'
-    ?{brand:d.brand,style:theme(d,true)}:null;
+    ?{brand:d.brand,secondarySource,style:theme(d,true)}:null;
   const stage=useRef<HTMLDivElement>(null);
   const [room,resize]=useState({w:0,h:0});
   const width=full?room.w:size.w||room.w;
@@ -314,7 +310,7 @@ export function HomePreview({d,size,change,full,dock}:{dock:HTMLDivElement|null;
       {!!room.w && <div className="sized-preview" style={{width:width*scale,height:height*scale}}>
         {!full && <Rulers w={width} h={height} scale={scale} change={change}/>}
         <div className="home-frame" style={{zoom:scale,width,height}}>
-        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-frame={homes[d.brand][desktop?'desktop':'mobile'].frame} data-brand={d.brand} data-theme={d.theme} style={theme(d)}>
+        <div key={d.brand+'-'+desktop+'-'+revision} className={'wx-home wx-home-'+(desktop?'desktop':'mobile')} data-border={d.border} data-shadow={d.shadow} data-frame={homes[d.brand][desktop?'desktop':'mobile'].frame} data-brand={d.brand} data-theme={d.theme} data-secondary-source={secondarySource} style={theme(d)}>
           <LoadAll.Provider value={audit}><Region.Provider value={region}><Home desktop={desktop} brand={d.brand}/></Region.Provider></LoadAll.Provider>
         </div>
         </div>

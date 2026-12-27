@@ -1,5 +1,7 @@
 # Changelog
 
+- Secondary now follows the Accent 2 token references in Home and the JSON export. Xon keeps its original card gradients.
+
 - Під «Типографікою» з’явилася інтерактивна карта зв’язків токенів із пошуком, джерелами значень і прив’язками до компонентів та лейаутів Home.
 
 - Меню Home використовує Dynamic — Icons 2.0 для кожного продукту зі статичним резервним варіантом.

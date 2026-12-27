@@ -62,7 +62,7 @@ for (const brand of BRANDS) {
     });
     const dict = await sd.getPlatformTokens('css');
     const tokens = dict.allTokens.filter(keep);
-    writeTokenGraph(outDir, brand, theme, source, dict, keep);
+    const secondaryCss = writeTokenGraph(outDir, brand, theme, source, dict, keep);
     const FALLBACK = ', system-ui, sans-serif';
     const lines = tokens.map((t) => {
       const type = t.$type ?? t.type;
@@ -85,6 +85,7 @@ for (const brand of BRANDS) {
       pill:parseFloat(values['btn-border-radius-lg'])
     };
     cssChunks.push(`[data-brand="${brand}"][data-theme="${theme}"] {\n${lines.join('\n')}\n}`);
+    cssChunks.push(`@supports (color: hsl(from red h s l)) {\n${secondaryCss}\n}`);
     if (brand === 'mb' && theme === 'default') {
       for (const t of tokens) {
         const group = t.path[0];
