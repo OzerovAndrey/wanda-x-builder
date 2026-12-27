@@ -3,7 +3,7 @@ import { Builder } from './pages/Builder';
 import {Inspector} from './figma/Inspector';
 import { playgrounds, index } from './lib/playgrounds';
 import { Components } from './pages/Components';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BRANDS, type BrandId, type ThemeId } from './lib/tokens';
 import { setLang, t, type Lang } from './lib/i18n';
 import { Colors } from './pages/Colors';
@@ -15,12 +15,15 @@ import { Navigation } from './Navigation';
 import { LivePage } from './pages/LivePage';
 
 
+const TokenRelations = lazy(() => import('./pages/TokenRelations').then(({ TokenRelations }) => ({ default: TokenRelations })));
+
 const basics = [
   { id: 'components', label: () => t('Components Overview', 'Огляд компонентів'), el: Components },
   { id: 'colors', label: () => t('Colors', 'Кольори'), el: Colors },
   { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
   { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
   { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
+  { id: 'token-relations', label: () => t('Token relationships', 'Зв’язки токенів'), el: TokenRelations },
 ];
 
 const store = {
@@ -111,11 +114,11 @@ export function App() {
             </button>
           </div>
         </header>
-        <main className="shell__content" key={entry ? page : `${brand}-${theme}-${lang}`}>
+        <main className="shell__content" key={entry || page === 'token-relations' ? page : `${brand}-${theme}-${lang}`}>
           {page === 'libraries' ? <section className="libraries-page">
             <h1>{t('Libraries', 'Бібліотеки')}</h1>
             <LibraryPanel />
-          </section> : page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
+          </section> : page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current brand={brand} theme={theme}/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Suspense fallback={<p>{t('Loading…', 'Завантаження…')}</p>}><Current brand={brand} theme={theme} /></Suspense> : <Components/>}
         </main>
       </div>
     </div>
