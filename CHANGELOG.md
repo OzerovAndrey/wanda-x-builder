@@ -1,5 +1,7 @@
 # Changelog
 
+- Components can check WandaX for component changes and compare GitLab or local token exports with the bundled snapshot.
+
 - Components brings the catalog, Figma properties, variant tokens, and token source tracing into one view. The token-set browser lives in Components Overview.
 
 - Variant token details now lead directly into the source chain.

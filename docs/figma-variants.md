@@ -30,3 +30,9 @@ node scripts/check-figma.mjs
 ```
 
 4. Звірити прев’ю, теми і посилання з оригіналами. Figma й робочий GitLab використовуються лише для читання.
+
+## Check for updates in Builder
+
+The **Check for updates** button in Components runs read-only checks from the browser. Figma uses the connection saved in Libraries or a temporary `file_content:read` token. The report compares component IDs, variant properties, dimensions and supported paints with the bundled catalog. The first complete scan also records browser-local fingerprints for detecting other Figma layer changes on subsequent scans.
+
+Tokens are compared by set and token path against GitLab `ys/design/wanda-x` on `main`. If GitLab asks for credentials, use a project-scoped token with `read_api`. If the browser cannot reach GitLab, select a local export folder containing `$metadata.json`, `$themes.json` and the sets listed in `$metadata.json`. The dialog does not persist the credentials entered for the check or upload local export files.
