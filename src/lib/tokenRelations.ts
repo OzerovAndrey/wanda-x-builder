@@ -72,7 +72,7 @@ export function indexRelations(snapshot: TokenSnapshot, brand: BrandId) {
       for (const { token, properties } of bindings) addUse(names.get(token), { kind: 'layout', device, layout, title, properties });
     }
   }
-  return { tokens, downstream, uses };
+  return { tokens, downstream, uses, names, figmaNames };
 }
 
 /** Visit each reachable token once while keeping its nearest distance from the selection. */

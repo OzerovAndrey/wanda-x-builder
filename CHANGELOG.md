@@ -1,5 +1,7 @@
 # Changelog
 
+- Tokens search matches component properties, shows Figma variant matrices, and traces each variant’s bindings back to their sources.
+
 - Tokens now has its own navigation item, the full imported token set hierarchy, and multi-level dependency and usage traces.
 
 - Secondary now follows the Accent 2 token references in Home and the JSON export. Xon keeps its original card gradients.

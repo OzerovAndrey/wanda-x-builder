@@ -100,27 +100,37 @@ export function writeTokenUsage(outDir) {
       for (const stop of paint) collectPaint(stop, names);
     }
   }
+  const variantBindings = {};
   const components = Object.fromEntries(Object.entries(catalog).map(([id, sets]) => [id, sets.map((set) => {
     const counts = new Map();
-    for (const { root } of set.options) {
-      const paints = { fill: new Set(), stroke: new Set() };
+    for (const { id: variantId, root } of set.options) {
+      const paints = { fill: new Set(), text: new Set(), icon: new Set(), stroke: new Set() };
       const seen = new Set();
       function visit(index) {
         if (seen.has(index)) return;
         seen.add(index);
         const layer = layers[index];
         const [fill, stroke, , , opacity] = layers[layer[4]];
-        if (!opacity || layer[9] === '📐 Sizer') return;
-        collectPaint(fill, paints.fill);
+        if (!opacity || layer[9] === '📐 Sizer' || (layer[5] !== null && !layer[3])) return;
+        collectPaint(fill, paints[layer[5] !== null ? 'text' : layer[6] !== null ? 'icon' : 'fill']);
         collectPaint(stroke, paints.stroke);
         layer[7].forEach(visit);
       }
       visit(root);
-      for (const name of new Set([...paints.fill, ...paints.stroke])) {
+      const bindings = new Map();
+      for (const [role, names] of Object.entries(paints)) {
+        for (const token of names) {
+          const roles = bindings.get(token) ?? [];
+          roles.push(role);
+          bindings.set(token, roles);
+        }
+      }
+      variantBindings[variantId] = Object.fromEntries(bindings);
+      for (const [name, roles] of bindings) {
         const entry = counts.get(name) ?? { variants: 0, fill: false, stroke: false };
         entry.variants++;
-        entry.fill ||= paints.fill.has(name);
-        entry.stroke ||= paints.stroke.has(name);
+        entry.fill ||= roles.some((role) => role !== 'stroke');
+        entry.stroke ||= roles.includes('stroke');
         counts.set(name, entry);
       }
     }
@@ -164,4 +174,5 @@ export function writeTokenUsage(outDir) {
     })
   ]));
   writeFileSync(`${outDir}/token-usage.json`, JSON.stringify({ sets, components, styles, layouts }));
+  writeFileSync(`${outDir}/variant-bindings.json`, JSON.stringify(variantBindings));
 }

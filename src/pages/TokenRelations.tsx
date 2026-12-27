@@ -3,6 +3,8 @@ import { t } from '../lib/i18n';
 import { index } from '../lib/playgrounds';
 import { indexRelations, loadTokenSnapshot, setOrder, traceLevels, type RelationToken, type TokenEntry, type TokenSnapshot, type UsageEntry } from '../lib/tokenRelations';
 import { BRANDS, type BrandId, type ThemeId } from '../lib/tokens';
+import { buttonVariantStyles, searchVariants, variantPaints, type PaintRole, type VariantSelection } from '../lib/variantSearch';
+import { TokenVariantResults } from './TokenVariantSearch';
 import './token-relations.css';
 
 const componentNames = new Map(index.map(({ id, name }) => [id, name]));
@@ -60,25 +62,27 @@ function TokenSets({ active, select }: { active: string; select: (set: string) =
   </aside>;
 }
 
-function TokenCatalog({ entries, source, path, search, all, setSearch, setAll, select }: {
+function TokenCatalog({ entries, source, path, search, all, setSearch, setAll, select, resultSwitch, variantResults }: {
   entries: TokenEntry[]; source: string; path: string; search: string; all: boolean;
   setSearch: (query: string) => void; setAll: (all: boolean) => void; select: (path: string) => void;
+  resultSwitch: ReactNode; variantResults: ReactNode;
 }) {
   const filtering = Boolean(search.trim());
   const types = [...groupBy(entries, ([, token]) => token.type)].sort(([left], [right]) => (typeIndex.get(left) ?? typeOrder.length) - (typeIndex.get(right) ?? typeOrder.length));
   return <div className="tr-panel tr-catalog">
-    <div className="tr-catalog-title"><h2>{all ? t('Active sets', 'Активні набори') : source}</h2><span>{entries.length} {t('tokens', 'токенів')}</span></div>
+    <div className="tr-catalog-title"><h2>{variantResults ? t('Search by properties', 'Пошук за властивостями') : all ? t('Active sets', 'Активні набори') : source}</h2><span>{!variantResults && `${entries.length} ${t('tokens', 'токенів')}`}</span></div>
     <div className="tr-filters">
-      <input type="search" value={search} aria-label={t('Find a token', 'Знайти токен')} placeholder={t('Search by name or value', 'Пошук за назвою або значенням')}
+      <input type="search" value={search} aria-label={t('Find a token', 'Знайти токен')} placeholder={t('Search tokens or component properties, e.g. btn accent', 'Назва токена або властивості компонента, напр. btn accent')}
         onChange={(event) => setSearch(event.target.value)} />
-      <label><input type="checkbox" checked={all} onChange={(event) => setAll(event.target.checked)} />{t('All active sets', 'Усі активні набори')}</label>
+      {!variantResults && <label><input type="checkbox" checked={all} onChange={(event) => setAll(event.target.checked)} />{t('All active sets', 'Усі активні набори')}</label>}
     </div>
-    <div className="tr-library" key={`${source}:${all}:${filtering}`}>
-      {types.map(([type, items], position) => <details className="tr-type" key={type} open={filtering || position === 0}>
+    {resultSwitch}
+    <div className="tr-library" key={`${source}:${all}:${filtering}:${Boolean(variantResults)}`}>
+      {variantResults ?? <>{types.map(([type, items], position) => <details className="tr-type" key={type} open={filtering || position === 0}>
         <summary><strong>{typeLabel(type)}</strong><span>{items.length}</span></summary>
         <TokenTree entries={items} depth={0} path={path} filtering={filtering} select={select} />
       </details>)}
-      {!entries.length && <p className="tr-note">{t('No matching tokens.', 'Токени за запитом не знайдено.')}</p>}
+      {!entries.length && <p className="tr-note">{t('No matching tokens.', 'Токени за запитом не знайдено.')}</p>}</>}
     </div>
   </div>;
 }
@@ -143,9 +147,9 @@ function TokenLink({ path, graph, select }: { path: string; graph: TokenSnapshot
   return <button type="button" className="tr-link" onClick={() => select(path)}><Swatch token={token} />{path}</button>;
 }
 
-function Chain({ path, graph, related, uses, impact, direction, select }: {
+function Chain({ path, graph, related, uses, impact, direction, select, expanded = false }: {
   path: string; graph: TokenSnapshot['graph']; related: string[][]; uses: Map<string, UsageEntry[]>;
-  impact?: Map<string, string[]>; direction: 'upstream' | 'downstream'; select: (path: string) => void;
+  impact?: Map<string, string[]>; direction: 'upstream' | 'downstream'; select: (path: string) => void; expanded?: boolean;
 }) {
   const upstream = direction === 'upstream';
   const connected = new Set([path, ...related.flat()]);
@@ -159,7 +163,7 @@ function Chain({ path, graph, related, uses, impact, direction, select }: {
       }
     }
   }
-  const [expandAll, setExpandAll] = useState(false);
+  const [expandAll, setExpandAll] = useState(expanded);
   const count = connected.size - 1;
   const title = upstream ? t('Sources', 'Джерела') : t('Downstream chain', 'Ланцюжок використання');
   return <section id={`tr-${direction}`} tabIndex={-1} className="tr-panel tr-chain" aria-label={title}>
@@ -211,6 +215,77 @@ function Guide({ children }: { children: ReactNode }) {
   </details>;
 }
 
+const paintLabels: Record<PaintRole, [string, string]> = {
+  fill: ['Fill', 'Заливка'], stroke: ['Stroke', 'Обводка'], text: ['Text', 'Текст'], icon: ['Icon', 'Іконка'],
+};
+
+function bindingsFor(variant: VariantSelection, relations: ReturnType<typeof indexRelations>) {
+  const entries = new Map<string, { path: string; paints: PaintRole[]; properties: string[] }>();
+  for (const [name, paints] of variantPaints(variant.choice.id)) {
+    const path = relations.figmaNames.get(name) ?? name;
+    entries.set(path, { path, paints, properties: [] });
+  }
+  if (variant.component === 'button') {
+    for (const [name, properties] of buttonVariantStyles(variant.choice)) {
+      const path = relations.names.get(name);
+      if (!path) continue;
+      const entry = entries.get(path) ?? { path, paints: [], properties: [] };
+      entry.properties = [...properties];
+      entries.set(path, entry);
+    }
+  }
+  return [...entries.values()];
+}
+
+function linearSources(path: string, graph: TokenSnapshot['graph']) {
+  const trail = [];
+  const seen = new Set<string>();
+  while (graph[path] && !seen.has(path)) {
+    seen.add(path);
+    trail.push(path);
+    const refs = graph[path].refs;
+    if (refs.length !== 1) break;
+    path = refs[0];
+  }
+  return trail;
+}
+
+function VariantDetails({ variant, bindings, data, path, select }: {
+  variant: VariantSelection; bindings: ReturnType<typeof bindingsFor>; data: TokenSnapshot;
+  path: string; select: (path: string) => void;
+}) {
+  const trail = linearSources(path, data.graph);
+  return <section id="tr-selected-variant" tabIndex={-1} className="tr-panel tr-variant-detail" aria-label={t('Selected variant tokens', 'Токени вибраного варіанта')}>
+    <div className="tr-catalog-title">
+      <h2>{variant.set.title} · {t('Variant tokens', 'Токени варіанта')}</h2>
+      <div className="tr-variant-links">
+        <button type="button" className="tr-action" onClick={() => jumpTo('tr-token-sets')}>{t('Variants ↑', 'До варіантів ↑')}</button>
+        {data.graph[path] && <button type="button" className="tr-action" onClick={() => jumpTo('tr-upstream')}>{t('View sources ↓', 'До джерел ↓')}</button>}
+        <a href={`${figmaLibrary}?node-id=${variant.choice.id.replaceAll(':', '-')}`} target="_blank" rel="noreferrer">Figma ↗</a>
+      </div>
+    </div>
+    <dl className="tr-variant-properties">{Object.entries(variant.choice.props).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+    {bindings.length ? <ul className="tr-variant-tokens">{bindings.map((binding) => {
+      const token = data.graph[binding.path];
+      const roles = [
+        ...binding.paints.map((role) => `${t(...paintLabels[role])} · Figma`),
+        ...(binding.properties.length ? [`${binding.properties.join(', ')} · Builder`] : []),
+      ].join(' / ');
+      const label = <span><strong>{binding.path}</strong><small>{roles}</small><small>{token?.value ?? t('Unavailable in snapshot', 'Відсутній у знімку')}</small></span>;
+      return <li key={binding.path}>{token ? <button type="button" className="tr-cell" aria-pressed={binding.path === path} onClick={() => select(binding.path)}>
+        <Swatch token={token} />{label}
+      </button> : <span className="tr-cell">{label}</span>}</li>;
+    })}</ul> : <p className="tr-note">{t('No indexed bindings for this variant.', 'Для цього варіанта прив’язок в індексі немає.')}</p>}
+    {trail.length > 1 && <ol className="tr-variant-path" aria-label={t('Value source path', 'Шлях до джерела значення')}>
+      {trail.map((step, i) => <li key={step}>
+        {i > 0 && <span className="tr-arrow" aria-hidden>→</span>}
+        <TokenLink path={step} graph={data.graph} select={select} />
+        <small>{data.graph[step].source}</small>
+      </li>)}
+    </ol>}
+  </section>;
+}
+
 export function TokenRelations({ brand, theme, setBrand, setTheme }: {
   brand: BrandId; theme: ThemeId; setBrand: (brand: BrandId) => void; setTheme: (theme: ThemeId) => void;
 }) {
@@ -218,6 +293,9 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
   const [loaded, setLoaded] = useState<{ mode: string; data: TokenSnapshot | null }>();
   const [setChoice, setSetChoice] = useState('core');
   const [query, setQuery] = useState('');
+  const [resultView, setResultView] = useState<'variants' | 'tokens'>('variants');
+  const [variant, setVariant] = useState<VariantSelection>();
+  const shouldFocusVariant = useRef(false);
   const [all, setAll] = useState(false);
   const [selection, setSelection] = useState('');
   const focusNode = useRef<HTMLElement>(null);
@@ -236,13 +314,25 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
   const data = loaded?.mode === mode ? loaded.data : undefined;
   const relations = useMemo(() => data && indexRelations(data, brand), [data, brand]);
   const filter = query.trim().toLowerCase();
-  const entries = useMemo(() => relations?.tokens.filter(([path, token]) => (all || token.source === source) &&
-    (!filter || path.toLowerCase().includes(filter) || token.css?.includes(filter) || token.value?.toLowerCase().includes(filter))) ?? [], [relations, all, source, filter]);
+  const results = useMemo(() => searchVariants(filter), [filter]);
+  const showVariants = results.length > 0 && resultView === 'variants';
+  const activeVariant = showVariants ? variant : undefined;
+  const entries = useMemo(() => {
+    const words = filter.split(/\s+/);
+    return relations?.tokens.filter(([path, token]) => {
+      if (!all && token.source !== source) return false;
+      const name = path.toLowerCase();
+      return !filter || name.includes(filter) || token.css?.includes(filter) || token.value?.toLowerCase().includes(filter) ||
+        (words.length > 1 && words.every((word) => name.split('.').includes(word)));
+    }) ?? [];
+  }, [relations, all, source, filter]);
 
   const preferredCoreToken = source.endsWith('/core') ? `${theme}.accent2` : '';
   const firstInSet = relations?.tokens.find(([, token]) => token.source === source)?.[0];
   const path = data && (data.graph[selection] ? selection : data.graph[preferredCoreToken] ? preferredCoreToken : firstInSet);
   const token = path ? data?.graph[path] : undefined;
+  const variantTokens = useMemo(() => activeVariant && relations ? bindingsFor(activeVariant, relations) : [], [activeVariant, relations]);
+  const showGraph = !showVariants || Boolean(activeVariant && variantTokens.some(({ path }) => data?.graph[path]));
   const downstream = useMemo(() => path && relations ? traceLevels(path, (id) => relations.downstream.get(id) ?? []) : [], [path, relations]);
   const upstream = useMemo(() => path && data ? traceLevels(path, (id) => data.graph[id]?.refs ?? []) : [], [path, data]);
 
@@ -266,6 +356,31 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
     }
   }, [path]);
 
+  useEffect(() => {
+    if (shouldFocusVariant.current && activeVariant) {
+      shouldFocusVariant.current = false;
+      jumpTo('tr-selected-variant');
+    }
+  }, [activeVariant]);
+
+  function changeSearch(value: string) {
+    setQuery(value);
+    setResultView('variants');
+    setVariant(undefined);
+  }
+
+  function selectVariant(next: VariantSelection) {
+    if (!relations || !data) return;
+    if (next.choice.id === activeVariant?.choice.id) {
+      jumpTo('tr-selected-variant');
+      return;
+    }
+    const first = bindingsFor(next, relations).find(({ path }) => data.graph[path]);
+    shouldFocusVariant.current = true;
+    setVariant(next);
+    setSelection(first?.path ?? '');
+  }
+
   function selectSet(set: string) {
     const [group, kind] = set.split('/');
     const product = BRANDS.find(({ id }) => id === group);
@@ -273,7 +388,7 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
     else if (group === 'default' || group === 'inverse') setTheme(group);
     setSetChoice(kind);
     setSelection('');
-    setQuery('');
+    changeSearch('');
     setAll(false);
   }
 
@@ -294,10 +409,18 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
     <Guide>{data?.revision && <p className="tr-note">{t('GitLab snapshot', 'Знімок GitLab')} · <a href={`https://git.slygods.com/ys/design/wanda-x/-/commit/${data.revision}`}>{data.revision}</a></p>}</Guide>
     <div id="tr-token-sets" tabIndex={-1} className="tr-browser">
       <TokenSets active={source} select={selectSet} />
-      {data ? <TokenCatalog entries={entries} source={source} path={path || ''} search={query} all={all} setSearch={setQuery} setAll={setAll} select={selectToken} /> :
+      {data ? <TokenCatalog entries={entries} source={source} path={path || ''} search={query} all={all} setSearch={changeSearch} setAll={setAll} select={selectToken}
+        resultSwitch={results.length > 0 && <div className="tr-search-mode" role="group" aria-label={t('Search results', 'Результати пошуку')}>
+          <button type="button" className="tr-action" aria-pressed={showVariants} onClick={() => setResultView('variants')}>
+            {t('Component variants', 'Варіанти компонентів')} · {results.reduce((sum, result) => sum + result.choices.length, 0)}
+          </button>
+          <button type="button" className="tr-action" aria-pressed={!showVariants} onClick={() => { setResultView('tokens'); setAll(true); }}>{t('Tokens', 'Токени')}</button>
+        </div>}
+        variantResults={showVariants ? <TokenVariantResults key={filter} results={results} selected={activeVariant?.choice.id} select={selectVariant} /> : null} /> :
         <div className="tr-panel"><p role="status">{data === null ? t('The token index could not load. Reload the page to retry.', 'Не вдалося завантажити індекс токенів. Оновіть сторінку, щоб повторити спробу.') : t('Loading tokens…', 'Завантаження токенів…')}</p></div>}
     </div>
-    {path && token && relations && data && <>
+    {activeVariant && data && <VariantDetails variant={activeVariant} bindings={variantTokens} data={data} path={path || ''} select={selectToken} />}
+    {showGraph && path && token && relations && data && <>
       <section ref={focusNode} tabIndex={-1} className="tr-panel tr-focus" aria-label={t('Selected token', 'Вибраний токен')}>
         <div className="tr-focus-main"><div className="tr-focus-token"><Swatch token={token} /><div>
           <span className="tr-note">{token.source} · {typeLabel(token.type)}{token.deprecated && ` · ${t('Deprecated', 'Застарілий')}`}</span>
@@ -306,6 +429,7 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
           <div className="tr-direct"><h3>{t('Usage of this token', 'Використання токена')}</h3><Usage entries={relations.uses.get(path) ?? []} downstream={impact.get(path)} /></div>
         </div>
         <div className="tr-jumps">
+          {activeVariant && <button type="button" className="tr-action" onClick={() => jumpTo('tr-selected-variant')}>{t('Variant tokens ↑', 'До токенів варіанта ↑')}</button>}
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-token-sets')}>{t('Browse sets ↑', 'До наборів ↑')}</button>
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-downstream')}>{t('Downstream ↓', 'Ланцюжок ↓')} · {downstream.flat().length}</button>
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-upstream')}>{t('Sources', 'Джерела')} · {upstream.flat().length}</button>
@@ -314,8 +438,9 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
           <pre>{JSON.stringify({ value: token.definition, ...(token.modifier && { modifier: token.modifier }) }, null, 2)}</pre>
         </details>
       </section>
+      {activeVariant && <Chain key={`${mode}:${path}:variant-in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectToken} expanded />}
       <Chain key={`${mode}:${path}:out`} path={path} graph={data.graph} related={downstream} uses={relations.uses} impact={impact} direction="downstream" select={selectToken} />
-      <Chain key={`${mode}:${path}:in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectToken} />
+      {!activeVariant && <Chain key={`${mode}:${path}:in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectToken} />}
     </>}
   </article>;
 }
