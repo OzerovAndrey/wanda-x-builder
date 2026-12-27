@@ -1,11 +1,16 @@
-import { useState, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { box, catalog, Scene, texts, type Choice, type SetData } from './Scene';
 import type { Entry } from '../components/Live/model';
 import { t } from '../lib/i18n';
 import { Canvas } from '../pages/parts';
 import { hints } from '../pages/Components';
 import { groups } from '../lib/groups';
+import { searchVariants } from '../lib/variantSearch';
+import { TokenVariantResults } from '../pages/TokenVariantSearch';
+import type { BrandId, ThemeId } from '../lib/tokens';
 import './inspector.css';
+
+const ComponentTokens = lazy(() => import('../pages/TokenRelations').then(({ ComponentTokens }) => ({ default: ComponentTokens })));
 
 const link = (id: string) =>
   'https://www.figma.com/design/3MbdWPLOGBjBj92Y3EnPYN/WandaX?node-id=' + id.replace(':', '-');
@@ -16,19 +21,31 @@ function axes(set: SetData) {
     values: Array.from(new Set(set.options.map((o) => o.props[key]).filter(Boolean))),
   }));
 }
-function match(set: SetData, current: Choice, key: string, value: string) {
-  const score = (c: Choice) => Object.keys(current.props).filter((k) => current.props[k] === c.props[k]).length;
-  return set.options.filter((c) => c.props[key] === value).sort((a, b) => score(b) - score(a))[0];
+function closestChoice(options: Choice[], current: Choice) {
+  const score = (choice: Choice) => Object.entries(current.props).filter(([key, value]) => choice.props[key] === value).length;
+  return options.slice().sort((a, b) => score(b) - score(a))[0];
 }
-export function Inspector({ entry, children }: { entry: Entry; children: ReactNode }) {
+
+function match(set: SetData, current: Choice, key: string, value: string) {
+  return closestChoice(set.options.filter((choice) => choice.props[key] === value), current);
+}
+export function Inspector({ entry, brand, theme, variantQuery }: { entry: Entry; brand: BrandId; theme: ThemeId; variantQuery: string }) {
   const sets = catalog[entry.id];
-  const [demo, mode] = useState(false);
-  const [number, pick] = useState(0);
+  const matching = useMemo(() => searchVariants(variantQuery).filter(({ component }) => component === entry.id), [variantQuery, entry.id]);
+  const first = matching[0];
+  const [number, pick] = useState(() => first ? sets.indexOf(first.set) : 0);
   const set = sets[number];
-  const [selected, select] = useState<Choice>(set.options[set.initial]);
+  const [selected, select] = useState<Choice>(() => {
+    const initial = set.options[set.initial];
+    return first ? closestChoice(first.choices, initial) : initial;
+  });
+  const variant = useMemo(() => ({ component: entry.id, set, choice: selected }), [entry.id, set, selected]);
   const [changes, edit] = useState<Record<number, string>>({});
   const [actual, zoom] = useState(false);
-  const [more, expand] = useState(false);
+  const [variantsOpen, setVariantsOpen] = useState(false);
+  const properties = useRef<HTMLElement>(null);
+  const variants = matching.length ? matching : sets.map((set) => ({ component: entry.id, set, choices: set.options }));
+  const variantCount = variants.reduce((sum, { choices }) => sum + choices.length, 0);
   const group = groups.find((g) => g.items.includes(entry))!;
   const [, , w, h] = box(selected.root);
   const controls = axes(set);
@@ -42,19 +59,8 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
     select(item);
     edit({});
     zoom(false);
-    if (i !== number) expand(false);
   };
   const reset = () => apply(set.options[set.initial]);
-  const examples =
-    sets.length > 1
-      ? sets.map((s, i) => ({ s, i, choice: s.options[s.initial], title: s.title }))
-      : set.options.map((choice) => ({
-          s: set,
-          i: 0,
-          choice,
-          title: Object.values(choice.props).join(' · ') || set.title,
-        }));
-  const titles = controls.map((c) => c.key);
   const action =
     controls.find((c) => ['Checked', 'Active', 'Highlighted', 'Selected', 'Expanded'].includes(c.key) && c.values.length === 2) ||
     controls.find((c) => c.key === 'State' && c.values.includes('Opened') && c.values.includes('Closed'));
@@ -80,31 +86,7 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
           Object.entries(selected.props).every(([k, v]) => k === 'State' || o.props[k] === v),
       )) ||
     selected;
-  const lead = (
-    <div className="fig-modes">
-      {[t('Figma variants', 'Варіанти Figma'), t('Interactive demo', 'Інтерактивне демо')].map((label, i) => (
-        <button key={i} aria-pressed={demo === Boolean(i)} onClick={() => mode(Boolean(i))}>
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-  if (demo)
-    return (
-      <>
-        {lead}
-        <p className="fig-note">
-          {t(
-            'Demo controls may differ from the original Figma variants.',
-            'Налаштування демо можуть відрізнятися від варіантів у Figma.',
-          )}
-        </p>
-        {children}
-      </>
-    );
-  return (
-    <>
-      {lead}
+  return <div className="component-inspector">
       <div className="page-head">
         <div>
           <a href="#components" className="crumbs">
@@ -139,7 +121,8 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
               <Scene set={set} item={preview} changes={changes} actual={actual} />
             </div>
           </Canvas>
-          <div className="play__controls">
+          <aside className="play__controls" ref={properties} tabIndex={-1} aria-label={t('Properties', 'Властивості')}>
+            <h2>{t('Properties', 'Властивості')}</h2>
             {sets.length > 1 && (
               <label>
                 <span>{t('Set', 'Набір')}</span>
@@ -211,68 +194,20 @@ export function Inspector({ entry, children }: { entry: Entry; children: ReactNo
             <button className="info-btn" onClick={reset}>
               {t('Reset properties', 'Скинути властивості')}
             </button>
-          </div>
+          </aside>
         </div>
-        <p className="fig-note">
-          {t(
-            'Figma layers with the selected brand tokens. Image slots use placeholders. Text edits stay within the original bounds.',
-            'Шари Figma з токенами вибраного бренду. Для зображень використано заповнювачі. Текст змінюється в межах вихідного шару.',
-          )}
-        </p>
       </section>
-      {examples.length > 1 && (
-        <section className="demo-section">
-          <h2>{sets.length > 1 ? t('Component sets', 'Набори компонентів') : t('Variants', 'Варіанти')}</h2>
-          <div className="fig-examples">
-            {examples.slice(0, more ? undefined : 8).map(({ s, i, choice, title }) => (
-              <button
-                type="button"
-                className="fig-example"
-                key={choice.id}
-                onClick={() => {
-                  apply(choice, i);
-                  document.querySelector('.shell__main')?.scrollTo(0, 0);
-                }}
-              >
-                <Canvas className="fig-small">
-                  <Scene set={s} item={choice} compact />
-                </Canvas>
-                <span>{title}</span>
-              </button>
-            ))}
-          </div>
-          {examples.length > 8 && (
-            <button className="info-btn" onClick={() => expand(!more)}>
-              {more ? t('Show less', 'Згорнути') : t('Show all', 'Показати всі')}
-            </button>
-          )}
-        </section>
-      )}
-      {titles.length > 0 && (
-        <section className="demo-section">
-          <h2>{t('Properties', 'Властивості')}</h2>
-          <div className="catalog-table">
-            <table className="ttable">
-              <thead>
-                <tr>
-                  <th>{t('Property', 'Властивість')}</th>
-                  <th>{t('Values', 'Значення')}</th>
-                  <th>{t('Default', 'Типово')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {controls.map(({ key, values }) => (
-                  <tr key={key}>
-                    <td>{key}</td>
-                    <td>{values.join(' · ')}</td>
-                    <td>{set.options[set.initial].props[key]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-    </>
-  );
+      <Suspense fallback={<p>{t('Loading tokens...', 'Завантаження токенів...')}</p>}>
+        <ComponentTokens variant={variant} brand={brand} theme={theme} />
+      </Suspense>
+      {variantCount > 1 && <details className="fig-variant-picker" open={variantsOpen} onToggle={(event) => setVariantsOpen(event.currentTarget.open)}>
+        <summary>{matching.length ? t('Matching variants', 'Знайдені варіанти') : t('Variants', 'Варіанти')} · {variantCount}</summary>
+        {variantsOpen && <TokenVariantResults results={variants} selected={selected.id} select={({ set, choice }) => {
+          apply(choice, sets.indexOf(set));
+          setVariantsOpen(false);
+          properties.current?.focus({ preventScroll: true });
+          document.querySelector('.shell__main')?.scrollTo(0, 0);
+        }} />}
+      </details>}
+    </div>;
 }

@@ -7,7 +7,7 @@
 ## Де працювати
 
 - Новий компонент: перевір опис у `docs/components/`, Figma та доступні токени. Реалізація живе в `src/components/<Name>/`, пісочниця в `src/pages/<Name>Page.tsx`.
-- Порядок сторінок Figma задає `src/lib/groups.ts`. Спеціалізовані пісочниці підключаються у `src/lib/playgrounds.ts`, решта використовує `src/pages/LivePage.tsx` і `src/components/Live/`. Збірка включає всі активні групи токенів.
+- Порядок сторінок Figma задає `src/lib/groups.ts`. Перегляд Components використовує `src/figma/Inspector.tsx` для прев’ю й властивостей та `src/pages/TokenRelations.tsx` для токенів вибраного варіанта. Збірка включає всі активні групи токенів.
 - Каталог: назви й описи беруться з `docs/components/README.md`, таблиці з файлів компонентів. Після змін Markdown запусти `npm run catalog`. Категорії в `src/lib/groups.ts`, англійські підписи в `src/pages/Components.tsx`.
 - Оболонка: `src/App.tsx`, `src/app.css`, `src/lib/i18n.ts`. Ресурси: `docs/libraries.md` та `docs/icons.md`.
 - Перед PR перевір обидві мови, чотири бренди, обидві теми, клавіатуру й відповідність макету. Онови `CHANGELOG.md`.

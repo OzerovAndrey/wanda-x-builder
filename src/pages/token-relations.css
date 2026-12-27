@@ -97,3 +97,8 @@
   .tr-guide dl { grid-template-columns: minmax(0, 1fr); }
 }
 .tr-prefix .tr-prefix { margin-inline-start: 8px; border-inline-start: 1px solid var(--ui-line); }
+
+.tr-sets-browser { margin-top: 16px; }
+.tr-disclosure > .tr-chain { border: 0; padding: 12px 0 0; }
+.tr-disclosure > .tr-usage-cell { margin-top: 8px; }
+.tr-variant-step[data-current='true'] .tr-link { border-color: var(--ui-primary); }
