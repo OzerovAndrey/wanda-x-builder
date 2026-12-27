@@ -23,7 +23,6 @@ const basics = [
   { id: 'shape', label: () => t('Radius, shadow, spacing', 'Радіуси, тіні, відступи'), el: Shape },
   { id: 'icons', label: () => t('Icons', 'Іконки'), el: Icons },
   { id: 'typography', label: () => t('Typography', 'Типографіка'), el: Typography },
-  { id: 'token-relations', label: () => t('Token relationships', 'Зв’язки токенів'), el: TokenRelations },
 ];
 
 const store = {
@@ -118,7 +117,11 @@ export function App() {
           {page === 'libraries' ? <section className="libraries-page">
             <h1>{t('Libraries', 'Бібліотеки')}</h1>
             <LibraryPanel />
-          </section> : page === 'builder' ? <Builder/> : entry ? <Inspector entry={entry}>{Current ? <Current brand={brand} theme={theme}/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Suspense fallback={<p>{t('Loading…', 'Завантаження…')}</p>}><Current brand={brand} theme={theme} /></Suspense> : <Components/>}
+          </section> : page === 'builder' ? <Builder/> : page === 'token-relations' ? (
+            <Suspense fallback={<p>{t('Loading tokens…', 'Завантаження токенів…')}</p>}>
+              <TokenRelations brand={brand} theme={theme} setBrand={setBrand} setTheme={setTheme} />
+            </Suspense>
+          ) : entry ? <Inspector entry={entry}>{Current ? <Current/> : <LivePage entry={entry}/>}</Inspector> : Current ? <Current/> : <Components/>}
         </main>
       </div>
     </div>

@@ -4,12 +4,12 @@ import { groups } from './lib/groups';
 import { t } from './lib/i18n';
 import './navigation.css';
 
-type Panel = 'foundations' | 'components' | 'libraries';
+type Panel = 'foundations' | 'components' | 'libraries' | 'token-relations';
 type Item = { id: string; label: () => string };
 
 export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
   const foundations = basics.slice(1);
-  const panel = page === 'builder' || page === 'libraries' ? page
+  const panel = page === 'builder' || page === 'libraries' || page === 'token-relations' ? page
     : foundations.some(b => b.id === page) ? 'foundations' : 'components';
   const hasMenu = panel === 'foundations' || panel === 'components';
   const [mobile, setMobile] = useState(false);
@@ -27,6 +27,7 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
     ['foundations', 'diamond', t('Foundations', 'Основи')],
     ['components', 'plus-filled', t('Components', 'Компоненти')],
     ['libraries', 'bookmark', t('Libraries', 'Бібліотеки')],
+    ['token-relations', '', t('Tokens', 'Токени')],
   ];
   const toggle = (v: boolean) => {
     fold(v);
@@ -125,7 +126,12 @@ export function Navigation({ page, basics }: { page: string; basics: Item[] }) {
               onClick={() => select(key)}
             >
               <span>
-                <Icon name={icon} size={21} />
+                {key === 'token-relations' ? (
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                    <path d="M8.5 11 15 7.5M8.5 13 15 16.5" />
+                    <circle cx="5.5" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" />
+                  </svg>
+                ) : <Icon name={icon} size={21} />}
               </span>
               {label}
             </button>

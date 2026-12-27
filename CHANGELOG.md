@@ -1,5 +1,7 @@
 # Changelog
 
+- Tokens now has its own navigation item, the full imported token set hierarchy, and multi-level dependency and usage traces.
+
 - Secondary now follows the Accent 2 token references in Home and the JSON export. Xon keeps its original card gradients.
 
 - Під «Типографікою» з’явилася інтерактивна карта зв’язків токенів із пошуком, джерелами значень і прив’язками до компонентів та лейаутів Home.

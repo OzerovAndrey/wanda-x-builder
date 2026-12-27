@@ -1,5 +1,5 @@
 // Build the relationship index from the same sources used to render Builder.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const sourceDoc = readFileSync('tokens/SOURCE.md', 'utf8');
@@ -41,7 +41,8 @@ export function writeTokenGraph(outDir, brand, theme, sources, dictionary, isRen
       type: node.$type ?? node.type ?? token?.$type ?? token?.type ?? '',
       value: typeof output === 'string' || typeof output === 'number' ? String(output) : null,
       refs: [...refs],
-      ...(rendered && { css: token.name }),
+      definition: value,
+      ...(rendered ? { css: token.name } : token && { bindingName: token.name }),
       ...(modifier && { modifier }),
       ...(node.$deprecated && { deprecated: true }),
     }];
@@ -91,6 +92,7 @@ function secondaryPreviewCss(brand, theme, graph, raw) {
 }
 
 export function writeTokenUsage(outDir) {
+  const { tokenSetOrder: sets } = readJson('tokens/$metadata.json');
   const { catalog, layers } = readJson('src/figma/catalog.json');
   function collectPaint(paint, names) {
     if (typeof paint === 'string' && paint !== 'image') names.add(paint);
@@ -99,21 +101,40 @@ export function writeTokenUsage(outDir) {
     }
   }
   const components = Object.fromEntries(Object.entries(catalog).map(([id, sets]) => [id, sets.map((set) => {
-    const names = new Set();
-    const seen = new Set();
-    function visit(index) {
-      if (seen.has(index)) return;
-      seen.add(index);
-      const layer = layers[index];
-      const [fill, stroke, , , opacity] = layers[layer[4]];
-      if (!opacity || layer[9] === '📐 Sizer') return;
-      collectPaint(fill, names);
-      collectPaint(stroke, names);
-      layer[7].forEach(visit);
+    const counts = new Map();
+    for (const { root } of set.options) {
+      const paints = { fill: new Set(), stroke: new Set() };
+      const seen = new Set();
+      function visit(index) {
+        if (seen.has(index)) return;
+        seen.add(index);
+        const layer = layers[index];
+        const [fill, stroke, , , opacity] = layers[layer[4]];
+        if (!opacity || layer[9] === '📐 Sizer') return;
+        collectPaint(fill, paints.fill);
+        collectPaint(stroke, paints.stroke);
+        layer[7].forEach(visit);
+      }
+      visit(root);
+      for (const name of new Set([...paints.fill, ...paints.stroke])) {
+        const entry = counts.get(name) ?? { variants: 0, fill: false, stroke: false };
+        entry.variants++;
+        entry.fill ||= paints.fill.has(name);
+        entry.stroke ||= paints.stroke.has(name);
+        counts.set(name, entry);
+      }
     }
-    set.options.forEach(({ root }) => visit(root));
-    return { title: set.title, tokens: [...names].sort() };
+    return { title: set.title, node: set.node, bindings: [...counts].map(([token, paint]) => ({ token, ...paint })) };
   })]));
+
+  const styles = Object.fromEntries(['Button', 'Divider', 'Image', 'Progress'].map((name) => {
+    const dir = `src/components/${name}`;
+    const vars = new Set();
+    for (const file of readdirSync(dir).filter((file) => /\.(css|tsx)$/.test(file))) {
+      for (const [, token] of readFileSync(`${dir}/${file}`, 'utf8').matchAll(/var\(--([\w-]+)/g)) vars.add(token);
+    }
+    return [name.toLowerCase(), [...vars].sort()];
+  }));
 
   const homes = readJson('src/figma/product-homes.json');
   const bindings = readJson('src/figma/home-bindings.json');
@@ -125,16 +146,22 @@ export function writeTokenUsage(outDir) {
       function visit([, rawName, children, rule], parent = 'Layout') {
         const name = rawName.split('@')[0];
         const part = Object.hasOwn(bindings.pages, name) ? name : parent;
-        if (!parts.has(part)) parts.set(part, new Set());
-        for (const [, key] of (rules.get(rule) ?? '').matchAll(/var\(--home-([\w-]+)/g)) {
-          const token = bindings.tokens[key];
-          if (token) parts.get(part).add(token);
+        const title = name && name !== part ? `${part} / ${name}` : part;
+        for (const [, property, value] of (rules.get(rule) ?? '').matchAll(/(?:^|;)([\w-]+):([^;]+)/g)) {
+          for (const [, key] of value.matchAll(/var\(--home-([\w-]+)/g)) {
+            const token = bindings.tokens[key];
+            if (!token) continue;
+            if (!parts.has(title)) parts.set(title, new Map());
+            const names = parts.get(title);
+            if (!names.has(token)) names.set(token, new Set());
+            names.get(token).add(property);
+          }
         }
         for (const child of children) if (Array.isArray(child)) visit(child, part);
       }
       visit(tree);
-      return { device, layout: tree[1], parts: [...parts].map(([title, tokens]) => ({ title, tokens: [...tokens].sort() })) };
+      return { device, layout: tree[1], parts: [...parts].map(([title, tokens]) => ({ title, bindings: [...tokens].map(([token, properties]) => ({ token, properties: [...properties].sort() })) })) };
     })
   ]));
-  writeFileSync(`${outDir}/token-usage.json`, JSON.stringify({ components, layouts }));
+  writeFileSync(`${outDir}/token-usage.json`, JSON.stringify({ sets, components, styles, layouts }));
 }
