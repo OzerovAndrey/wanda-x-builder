@@ -11,6 +11,7 @@ import { Typography } from './pages/Typography';
 import { Shape } from './pages/Shape';
 import { Icons } from './pages/Icons';
 import { Navigation } from './Navigation';
+import { DesignUpdates } from './pages/DesignUpdates';
 
 const basics = [
   { id: 'components', label: () => t('Components Overview', 'Огляд компонентів') },
@@ -90,6 +91,7 @@ export function App() {
             ))}
           </div>
           </>}
+          {(page === 'components' || entry) && <DesignUpdates />}
           <div className="shell__tools">
             <button
               className="tool-btn"
