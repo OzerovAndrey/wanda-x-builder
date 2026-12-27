@@ -393,6 +393,10 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
   }
 
   function selectToken(next: string) {
+    if (activeVariant) {
+      setSelection(next);
+      return;
+    }
     if (next === path) {
       focusNode.current?.focus({ preventScroll: true });
       focusNode.current?.scrollIntoView({ block: 'start' });
@@ -400,6 +404,11 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
     }
     shouldFocus.current = true;
     setSelection(next);
+  }
+
+  function selectChainToken(next: string) {
+    selectToken(next);
+    if (activeVariant) jumpTo('tr-selected-variant');
   }
 
   return <article className="tr">
@@ -421,7 +430,7 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
     </div>
     {activeVariant && data && <VariantDetails variant={activeVariant} bindings={variantTokens} data={data} path={path || ''} select={selectToken} />}
     {showGraph && path && token && relations && data && <>
-      <section ref={focusNode} tabIndex={-1} className="tr-panel tr-focus" aria-label={t('Selected token', 'Вибраний токен')}>
+      {!activeVariant && <section ref={focusNode} tabIndex={-1} className="tr-panel tr-focus" aria-label={t('Selected token', 'Вибраний токен')}>
         <div className="tr-focus-main"><div className="tr-focus-token"><Swatch token={token} /><div>
           <span className="tr-note">{token.source} · {typeLabel(token.type)}{token.deprecated && ` · ${t('Deprecated', 'Застарілий')}`}</span>
           <h2>{path}</h2><span className="tr-value">{token.value ?? t('Value unavailable', 'Значення недоступне')}</span>
@@ -429,7 +438,6 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
           <div className="tr-direct"><h3>{t('Usage of this token', 'Використання токена')}</h3><Usage entries={relations.uses.get(path) ?? []} downstream={impact.get(path)} /></div>
         </div>
         <div className="tr-jumps">
-          {activeVariant && <button type="button" className="tr-action" onClick={() => jumpTo('tr-selected-variant')}>{t('Variant tokens ↑', 'До токенів варіанта ↑')}</button>}
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-token-sets')}>{t('Browse sets ↑', 'До наборів ↑')}</button>
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-downstream')}>{t('Downstream ↓', 'Ланцюжок ↓')} · {downstream.flat().length}</button>
           <button type="button" className="tr-action" onClick={() => jumpTo('tr-upstream')}>{t('Sources', 'Джерела')} · {upstream.flat().length}</button>
@@ -437,9 +445,9 @@ export function TokenRelations({ brand, theme, setBrand, setTheme }: {
         <details className="tr-definition" key={path}><summary>{t('Source definition', 'Визначення в джерелі')}</summary>
           <pre>{JSON.stringify({ value: token.definition, ...(token.modifier && { modifier: token.modifier }) }, null, 2)}</pre>
         </details>
-      </section>
-      {activeVariant && <Chain key={`${mode}:${path}:variant-in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectToken} expanded />}
-      <Chain key={`${mode}:${path}:out`} path={path} graph={data.graph} related={downstream} uses={relations.uses} impact={impact} direction="downstream" select={selectToken} />
+      </section>}
+      {activeVariant && <Chain key={`${mode}:${path}:variant-in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectChainToken} expanded />}
+      <Chain key={`${mode}:${path}:out`} path={path} graph={data.graph} related={downstream} uses={relations.uses} impact={impact} direction="downstream" select={selectChainToken} />
       {!activeVariant && <Chain key={`${mode}:${path}:in`} path={path} graph={data.graph} related={upstream} uses={relations.uses} direction="upstream" select={selectToken} />}
     </>}
   </article>;

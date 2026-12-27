@@ -1,5 +1,7 @@
 # Changelog
 
+- Variant token details now lead directly into the source chain.
+
 - Tokens search matches component properties, shows Figma variant matrices, and traces each variant’s bindings back to their sources.
 
 - Tokens now has its own navigation item, the full imported token set hierarchy, and multi-level dependency and usage traces.
