@@ -27,3 +27,6 @@
 .design-check__groups a { color: var(--ui-primary); }
 .design-check form > button { justify-self: start; }
 @media (max-width: 550px) { .design-check__sources { grid-template-columns: minmax(0,1fr); } }
+
+.design-check__progress { display: grid; gap: 8px; }
+.design-check__progress progress { width: 100%; height: 8px; accent-color: var(--ui-primary); }

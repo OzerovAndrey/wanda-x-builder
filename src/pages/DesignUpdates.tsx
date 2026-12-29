@@ -4,10 +4,10 @@ import { t } from '../lib/i18n';
 import { Icon } from '../icons';
 import { catalogBaseline, readBindings, saveBindings, saveCatalog } from '../lib/catalogStorage';
 import type { CatalogSnapshot } from '../figma/catalogSync';
-import type { Change, Report } from '../lib/designUpdates';
+import type { Change, Report, SyncProgress } from '../lib/designUpdates';
 import './design-updates.css';
 
-type State = { status: 'checking' } | { status: 'done'; report: Report } | { status: 'error'; code: string; httpStatus?: number };
+type State = { status: 'checking'; progress?: SyncProgress } | { status: 'done'; report: Report } | { status: 'error'; code: string; httpStatus?: number };
 const kinds: Change['type'][] = ['added', 'updated', 'removed'];
 
 function kindLabel(kind: Change['type']) {
@@ -34,8 +34,33 @@ function issue(code: string, figma: boolean, httpStatus?: number) {
     : t('Could not reach GitLab from this browser. Check the VPN or choose a local export.', 'Не вдалося підключитися до GitLab із цього браузера. Перевірте VPN або виберіть локальний експорт.');
 }
 
+const progressLabels: Record<SyncProgress['stage'], () => string> = {
+  connect: () => t('Connecting to Figma…', 'Підключення до Figma…'),
+  discover: () => t('Finding components…', 'Шукаємо компоненти…'),
+  variables: () => t('Reading token bindings…', 'Зчитуємо прив’язки токенів…'),
+  components: () => t('Downloading components…', 'Завантажуємо компоненти…'),
+  save: () => t('Applying changes in Builder…', 'Застосовуємо зміни в Builder…'),
+};
+function skippedReason(reason: string) {
+  switch (reason) {
+    case 'Unresolved color variable': return t('Figma color variable could not be resolved.', 'Не вдалося визначити змінну кольору Figma.');
+    case 'Missing variants': return t('Figma returned no variants.', 'Figma не повернула варіанти.');
+    case 'Missing layer geometry':
+    case 'Missing vector paths':
+    case 'Empty component': return t('Figma returned incomplete preview geometry.', 'Figma повернула неповну геометрію прев’ю.');
+    default: return t('Figma did not return this component.', 'Figma не повернула цей компонент.');
+  }
+}
 function SourceReport({ state, figma, openComponent }: { state: State; figma: boolean; openComponent?: () => void }) {
-  if (state.status === 'checking') return <p role="status">{t('Checking…', 'Перевіряємо…')}</p>;
+  if (state.status === 'checking') {
+    if (!figma) return <p role="status">{t('Checking…', 'Перевіряємо…')}</p>;
+    const { stage, done, total } = state.progress ?? { stage: 'connect' };
+    const label = progressLabels[stage]();
+    return <div className="design-check__progress">
+      <p role="status">{label}{total ? ` ${done} / ${total}` : ''}</p>
+      <progress aria-label={label} max={total || 1} value={total ? done : undefined} />
+    </div>;
+  }
   if (state.status === 'error') return <p role="status">{issue(state.code, figma, state.httpStatus)}</p>;
   const { report } = state;
   return <div className="design-check__report" aria-live="polite">
@@ -44,8 +69,15 @@ function SourceReport({ state, figma, openComponent }: { state: State; figma: bo
     {report.local ? <p>{t('Local export', 'Локальний експорт')} · {report.baseline}</p> : !figma && report.revision &&
       <p>GitLab <code>{report.revision}</code> · Builder <code>{report.baseline}</code></p>}
     {report.discoveryIncomplete && <p>{t('Discovery of new components was incomplete.', 'Пошук нових компонентів завершився не повністю.')}</p>}
-    {report.skipped ? <p>{t('Could not sync', 'Не вдалося синхронізувати')} · {report.skipped}</p> : null}
-    {report.changes.length === 0 ? <p className="design-check__empty">{t('No changes found.', 'Змін не знайдено.')}</p> :
+    {report.skipped ? <details className="design-check__groups">
+      <summary>{t('Could not sync', 'Не вдалося синхронізувати')} · {report.skipped}</summary>
+      <ul>{report.skippedComponents?.map(({ node, name, reason }) => <li key={node}>
+        <strong>{name}</strong><small>{skippedReason(reason)}</small>
+      </li>)}</ul>
+    </details> : null}
+    {report.changes.length === 0 ? <p className="design-check__empty">{report.skipped || report.discoveryIncomplete
+      ? t('No changes applied.', 'Змін не застосовано.')
+      : t('No changes found.', 'Змін не знайдено.')}</p> :
       <div className="design-check__groups">{kinds.map((kind) => {
         const changes = report.changes.filter((change) => change.type === kind);
         if (!changes.length) return null;
@@ -107,7 +139,9 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
         (async (): Promise<Report> => {
           const bindings = importedBindings ?? await readBindings().catch(() => undefined);
           next.signal.throwIfAborted();
-          const result = await syncFigmaCatalog(token, next.signal, snapshot, bindings);
+          const result = await syncFigmaCatalog(token, next.signal, snapshot, bindings, (progress) => {
+            if (!next.signal.aborted) setFigma({ status: 'checking', progress });
+          });
           next.signal.throwIfAborted();
           const saved = { ...result.snapshot, baseline: await catalogBaseline() };
           if (saved.changes.length) {
@@ -116,7 +150,7 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
             onSync(saved);
           }
           return { checked: result.checked, skipped: result.skipped, discoveryIncomplete: result.discoveryIncomplete,
-            synced: saved.changes.length > 0, changes: saved.changes, missingBindings: !!result.issues['Unresolved color variable'] };
+            synced: saved.changes.length > 0, changes: saved.changes, missingBindings: !!result.issues['Unresolved color variable'], skippedComponents: result.skippedComponents };
         })().then(reveal(setFigma), reject(setFigma)),
         checkGitlabTokens(gitlabToken.trim(), next.signal).then(reveal(setCurrentGitlab), reject(setCurrentGitlab)),
       ]);
@@ -209,8 +243,8 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
             </label>
           </section>
         </div>
-        <button type="submit" className="design-check-button">
-          {t('Sync again', 'Синхронізувати ще раз')}
+        <button type="submit" className="design-check-button" disabled={figma.status === 'checking'}>
+          {figma.status === 'checking' ? t('Syncing…', 'Синхронізуємо…') : t('Sync again', 'Синхронізувати ще раз')}
         </button>
       </form>
     </dialog>

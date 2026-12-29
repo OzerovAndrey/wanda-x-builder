@@ -11,7 +11,9 @@ const tokenSnapshot = sourceDoc.match(/`([a-f\d]{7,40})` \(main/)?.[1] ?? '';
 const importedSets = import.meta.glob<unknown>(['../../tokens/**/*.json', '!../../tokens/$metadata.json', '!../../tokens/$themes.json'], { import: 'default' });
 
 export type Change = { type: 'added' | 'updated' | 'removed'; name: string; detail?: string; url?: string; page?: string; node?: string };
-export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean; synced?: boolean; missingBindings?: boolean };
+export type SyncProgress = { stage: 'connect' | 'discover' | 'variables' | 'components' | 'save'; done?: number; total?: number };
+export type SkippedComponent = { name: string; node: string; reason: string };
+export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean; synced?: boolean; missingBindings?: boolean; skippedComponents?: SkippedComponent[] };
 export class CheckError extends Error {
   constructor(public code: 'auth' | 'network' | 'rate' | 'data' | 'timeout' | 'http' | 'storage', public status?: number) { super(code); }
 }
@@ -53,11 +55,12 @@ function componentNodes(root: FigmaNode) {
   return result;
 }
 
-export async function syncFigmaCatalog(token: string, signal: AbortSignal, active?: CatalogSnapshot, bindings?: Record<string, string>) {
+export async function syncFigmaCatalog(token: string, signal: AbortSignal, active?: CatalogSnapshot, bindings?: Record<string, string>, onProgress?: (progress: SyncProgress) => void) {
   if (!token) throw new CheckError('auth');
   const headers = { 'X-Figma-Token': token };
   const base = active ?? packed as Catalog;
   const known = new Map(Object.entries(base.catalog).flatMap(([page, sets]) => sets.map((set) => [set.node, { page, set }] as const)));
+  onProgress?.({ stage: 'connect' });
   const file = await json<FigmaFile>(`${figmaApi}?depth=1`, headers, signal);
   if (!file.version || !Array.isArray(file.document?.children)) throw new CheckError('data');
   const candidates = new Map<string, CatalogEntry>();
@@ -86,6 +89,7 @@ export async function syncFigmaCatalog(token: string, signal: AbortSignal, activ
   let discoveryIncomplete = false;
   let rateLimited = false;
   const pageIds = [...designPages.keys()];
+  onProgress?.({ stage: 'discover', done: 0, total: pageIds.length });
   for (let start = 0; start < pageIds.length; start += 24) {
     const ids = pageIds.slice(start, start + 24);
     try {
@@ -110,11 +114,13 @@ export async function syncFigmaCatalog(token: string, signal: AbortSignal, activ
       discoveryIncomplete = true;
       if (error instanceof CheckError && error.code === 'rate') { rateLimited = true; break; }
     }
+    onProgress?.({ stage: 'discover', done: Math.min(start + 24, pageIds.length), total: pageIds.length });
   }
 
   type Variables = { meta?: { variables?: Record<string, { id: string; name: string; subscribed_id?: string }> } };
   const variables: Record<string, string> = { ...bindings };
   if (!rateLimited) {
+    onProgress?.({ stage: 'variables' });
     try {
       const live = await json<Variables>(`${figmaApi}/variables/local`, headers, signal);
       for (const variable of Object.values(live.meta?.variables ?? {})) {
@@ -152,7 +158,13 @@ export async function syncFigmaCatalog(token: string, signal: AbortSignal, activ
       }
     }
   }
-  for (let start = 0; !rateLimited && start < ids.length; start += 12) await load(ids.slice(start, start + 12));
+  onProgress?.({ stage: 'components', done: 0, total: ids.length });
+  for (let start = 0; !rateLimited && start < ids.length; start += 12) {
+    await load(ids.slice(start, start + 12));
+    onProgress?.({ stage: 'components', done: Math.min(start + 12, ids.length), total: ids.length });
+  }
+
+  onProgress?.({ stage: 'save' });
 
   const result = packCatalog(base, units, variables, removed);
   const { catalog, layers, changes, skipped } = result;
@@ -160,7 +172,11 @@ export async function syncFigmaCatalog(token: string, signal: AbortSignal, activ
     catalog, layers, changes, revision: file.version,
     entries: [...entries.values()].filter(({ id }) => catalog[id]?.length),
   };
-  return { snapshot, checked: units.length - skipped, skipped: unchecked.size + skipped, discoveryIncomplete, issues: result.issues };
+  const skippedComponents = [
+    ...result.skippedComponents,
+    ...Array.from(unchecked, (node) => ({ node, name: known.get(node)?.set.title ?? candidates.get(node)?.name ?? node, reason: 'Source unavailable' })),
+  ];
+  return { snapshot, checked: units.length - skipped, skipped: skippedComponents.length, discoveryIncomplete, issues: result.issues, skippedComponents };
 }
 
 type Metadata = { tokenSetOrder: string[] };
