@@ -5,7 +5,7 @@ import { Icon } from '../icons';
 import type { Change, Report } from '../lib/designUpdates';
 import './design-updates.css';
 
-type State = { status: 'checking' } | { status: 'done'; report: Report } | { status: 'error'; code: string };
+type State = { status: 'checking' } | { status: 'done'; report: Report } | { status: 'error'; code: string; httpStatus?: number };
 const kinds: Change['type'][] = ['added', 'updated', 'removed'];
 
 function kindLabel(kind: Change['type']) {
@@ -14,7 +14,12 @@ function kindLabel(kind: Change['type']) {
   return t('Removed', 'Видалені');
 }
 
-function issue(code: string, figma: boolean) {
+function issue(code: string, figma: boolean, httpStatus?: number) {
+  const name = figma ? 'Figma' : 'GitLab';
+  if (code === 'http') return `${name} ${t('returned an error', 'повернув помилку')} HTTP ${httpStatus}.`;
+  if (code === 'timeout') return figma
+    ? t('Figma did not respond in time. Try again.', 'Фігма не відповіла вчасно. Спробуйте ще раз.')
+    : t('GitLab did not respond in time. Check the VPN or compare a local export.', 'GitLab не відповів вчасно. Перевірте VPN або звірте локальний експорт.');
   if (code === 'auth') return figma
     ? t('A Figma token with access to WandaX and file_content:read is required.', 'Потрібен токен Figma з доступом до WandaX і правом file_content:read.')
     : t('Use a GitLab access token with read_api for ys/design/wanda-x.', 'Потрібен токен GitLab із правом read_api для ys/design/wanda-x.');
@@ -26,12 +31,13 @@ function issue(code: string, figma: boolean) {
 
 function SourceReport({ state, figma }: { state: State; figma: boolean }) {
   if (state.status === 'checking') return <p role="status">{t('Checking…', 'Перевіряємо…')}</p>;
-  if (state.status === 'error') return <p role="status">{issue(state.code, figma)}</p>;
+  if (state.status === 'error') return <p role="status">{issue(state.code, figma, state.httpStatus)}</p>;
   const { report } = state;
   return <div className="design-check__report" aria-live="polite">
     {report.checked !== undefined && <p>{t('Components checked', 'Перевірено компонентів')} · {report.checked}</p>}
     {report.local ? <p>{t('Local export', 'Локальний експорт')} · {report.baseline}</p> : !figma && report.revision &&
       <p>GitLab <code>{report.revision}</code> · Builder <code>{report.baseline}</code></p>}
+    {report.discoveryIncomplete && <p>{t('Discovery of new components was incomplete.', 'Пошук нових компонентів завершився не повністю.')}</p>}
     {report.skipped ? <p>{t('Could not fully check', 'Не вдалося повністю перевірити')} · {report.skipped}</p> : null}
     {report.changes.length === 0 ? <p className="design-check__empty">{t('No changes found in the checked data.', 'У перевірених даних змін не знайдено.')}</p> :
       <div className="design-check__groups">{kinds.map((kind) => {
@@ -69,8 +75,8 @@ export function DesignUpdates() {
     const reveal = (set: (state: State) => void) => (report: Report) => {
       if (!next.signal.aborted) set({ status: 'done', report });
     };
-    const reject = (set: (state: State) => void) => (error: { code?: string }) => {
-      if (!next.signal.aborted) set({ status: 'error', code: error.code ?? 'network' });
+    const reject = (set: (state: State) => void) => (error: { code?: string; status?: number }) => {
+      if (!next.signal.aborted) set({ status: 'error', code: error.code ?? 'network', httpStatus: error.status });
     };
     try {
       const { checkFigmaUpdates, checkGitlabTokens } = await import('../lib/designUpdates');
@@ -120,7 +126,7 @@ export function DesignUpdates() {
           <section aria-label="Figma">
             <h3>{t('Figma components', 'Компоненти Figma')}</h3>
             <SourceReport state={figma} figma />
-            {figma.status === 'error' && figma.code === 'auth' && <label>
+            {figma.status === 'error' && figma.code !== 'rate' && <label>
               Figma · <code>file_content:read</code>
               <input type="password" autoComplete="off" value={figmaToken} onChange={(event) => setFigmaToken(event.target.value)} />
             </label>}
@@ -142,7 +148,7 @@ export function DesignUpdates() {
             </label>
           </section>
         </div>
-        <button type="submit" className="design-check-button" disabled={figma.status === 'checking' || gitlab.status === 'checking'}>
+        <button type="submit" className="design-check-button">
           {t('Check again', 'Перевірити ще раз')}
         </button>
       </form>

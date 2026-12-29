@@ -10,24 +10,26 @@ const tokenSnapshot = sourceDoc.match(/`([a-f\d]{7,40})` \(main/)?.[1] ?? '';
 const importedSets = import.meta.glob<unknown>(['../../tokens/**/*.json', '!../../tokens/$metadata.json'], { import: 'default' });
 
 export type Change = { type: 'added' | 'updated' | 'removed'; name: string; detail?: string; url?: string };
-export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; local?: boolean };
+export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean };
 export class CheckError extends Error {
-  constructor(public code: 'auth' | 'network' | 'rate' | 'data') { super(code); }
+  constructor(public code: 'auth' | 'network' | 'rate' | 'data' | 'timeout' | 'http', public status?: number) { super(code); }
 }
 
 async function json<T>(url: string, headers: HeadersInit, signal: AbortSignal): Promise<T> {
-  let response: Response;
+  const timeout = AbortSignal.timeout(35_000);
   try {
-    response = await fetch(url, { headers, signal: AbortSignal.any([signal, AbortSignal.timeout(25_000)]),
+    const response = await fetch(url, { headers, signal: AbortSignal.any([signal, timeout]),
       cache: 'no-store', redirect: 'error', credentials: 'omit' });
-  } catch {
+    if ([401, 403, 404].includes(response.status)) throw new CheckError('auth', response.status);
+    if (response.status === 429) throw new CheckError('rate', response.status);
+    if (!response.ok) throw new CheckError('http', response.status);
+    return await response.json() as T;
+  } catch (error) {
+    if (error instanceof CheckError) throw error;
+    if (timeout.aborted && !signal.aborted) throw new CheckError('timeout');
+    if (error instanceof SyntaxError) throw new CheckError('data');
     throw new CheckError('network');
   }
-  if ([401, 403, 404].includes(response.status)) throw new CheckError('auth');
-  if (response.status === 429) throw new CheckError('rate');
-  if (!response.ok) throw new CheckError('network');
-  try { return await response.json() as T; }
-  catch { throw new CheckError('data'); }
 }
 
 type Color = { r: number; g: number; b: number };
@@ -96,38 +98,67 @@ function differsFromPacked(index: number, node: FigmaNode): boolean {
 export async function checkFigmaUpdates(token: string, signal: AbortSignal): Promise<Report> {
   if (!token) throw new CheckError('auth');
   const headers = { 'X-Figma-Token': token };
-  const file = await json<FigmaFile>(`${figmaApi}?depth=5`, headers, signal);
+  // Keep the first request small. Product layouts make a deep document-wide scan expensive.
+  const file = await json<FigmaFile>(`${figmaApi}?depth=1`, headers, signal);
   if (!file.version || !Array.isArray(file.document?.children)) throw new CheckError('data');
   const candidates = new Map<string, FigmaNode>();
+  const designPages: string[] = [];
+  const pageNames = new Set([...Object.keys(catalog), ...[...known.values()].map(({ title }) => title.split('/')[0])].map(delimiter));
   let librarySection = false;
+  const addCandidates = (page: FigmaNode, designPage: boolean) => {
+    for (const [id, node] of componentNodes(page)) {
+      if (known.has(id) || (designPage && !node.name.startsWith('.') && !/\bEXAMPLE\b/i.test(node.name))) candidates.set(id, node);
+    }
+  };
   for (const page of file.document.children) {
     const label = delimiter(page.name);
     if (['ATOMS', 'MOLECULES', 'ORGANISMS'].includes(label)) librarySection = true;
     if (label === 'PAGES') librarySection = false;
-    const nodes = componentNodes(page);
-    const designPage = librarySection || [...nodes.keys()].some((id) => known.has(id));
-    for (const [id, node] of nodes) {
-      if (known.has(id) || (designPage && !node.name.startsWith('.') && !/\bEXAMPLE\b/i.test(node.name))) candidates.set(id, node);
+    const designPage = librarySection || pageNames.has(label) || [...componentNodes(page).keys()].some((id) => known.has(id));
+    if (designPage && page.id) designPages.push(page.id);
+    addCandidates(page, designPage);
+  }
+
+  type Nodes = Record<string, { document: FigmaNode } | null>;
+  const readNodes = async (ids: string[], depth?: number): Promise<Nodes> => {
+    const query = new URLSearchParams({ ids: ids.join(','), version: file.version });
+    if (depth !== undefined) query.set('depth', String(depth));
+    const result = await json<{ nodes: Nodes }>(`${figmaApi}/nodes?${query}`, headers, signal);
+    if (!result.nodes || !ids.some((id) => Object.hasOwn(result.nodes, id))) throw new CheckError('data');
+    return result.nodes;
+  };
+  const recoverable = (error: unknown) => !signal.aborted && error instanceof CheckError && ['network', 'timeout', 'http', 'rate'].includes(error.code);
+  let discoveryIncomplete = false;
+  let rateLimited = false;
+  for (let start = 0; start < designPages.length; start += 24) {
+    try {
+      const pages = await readNodes(designPages.slice(start, start + 24), 3);
+      for (const node of Object.values(pages)) if (node?.document) addCandidates(node.document, true);
+    } catch (error) {
+      if (!recoverable(error)) throw error;
+      discoveryIncomplete = true;
+      rateLimited = error instanceof CheckError && error.code === 'rate';
+      break;
     }
   }
-  // Get the actual subtrees for deep sets, including variants and paints below the outline cut-off.
+
   const ids = [...new Set([...known.keys(), ...candidates.keys()])];
-  const unchecked = new Set<string>();
-  for (let start = 0; start < ids.length; start += 150) {
-    const batch = ids.slice(start, start + 150);
-    const query = new URLSearchParams({ ids: batch.join(','), version: file.version });
+  const unchecked = new Set(ids);
+  // Small sets of IDs bound memory and allow a partial report if a request is too large.
+  for (let start = 0; !rateLimited && start < ids.length; start += 28) {
+    const batch = ids.slice(start, start + 28);
     try {
-      const result = await json<{ nodes: Record<string, { document: FigmaNode } | null> }>(`${figmaApi}/nodes?${query}`, headers, signal);
-      if (!result.nodes || batch.some((id) => !Object.hasOwn(result.nodes, id))) throw new CheckError('data');
+      const nodes = await readNodes(batch);
       for (const id of batch) {
-        const node = result.nodes[id]?.document;
+        if (!Object.hasOwn(nodes, id)) continue;
+        unchecked.delete(id);
+        const node = nodes[id]?.document;
         if (node) candidates.set(id, node);
         else candidates.delete(id);
       }
     } catch (error) {
-      if (signal.aborted || !(error instanceof CheckError) || !['rate', 'network'].includes(error.code)) throw error;
-      for (const id of ids.slice(start)) unchecked.add(id);
-      break;
+      if (!recoverable(error)) throw error;
+      if (error instanceof CheckError && error.code === 'rate') break;
     }
   }
   const baseline = await digest(packed);
@@ -160,10 +191,10 @@ export async function checkFigmaUpdates(token: string, signal: AbortSignal): Pro
   }
   for (const [id, set] of known) if (!unchecked.has(id) && !candidates.has(id)) changes.push({ type: 'removed', name: set.title });
   // Preserve the first successful scan for this Builder catalog as the visual comparison baseline.
-  if (!Object.keys(previous).length && !unchecked.size) {
+  if (!Object.keys(previous).length && !unchecked.size && !discoveryIncomplete) {
     try { localStorage.setItem(checkpointKey, JSON.stringify({ baseline, components: current })); } catch { /* Storage is optional. */ }
   }
-  return { revision: file.version, checked: Object.keys(current).length, skipped: unchecked.size, changes };
+  return { revision: file.version, checked: Object.keys(current).length, skipped: unchecked.size, discoveryIncomplete, changes };
 }
 
 type Metadata = { tokenSetOrder: string[] };
