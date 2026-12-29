@@ -2,17 +2,42 @@ name: Probe Figma update API
 on:
   push:
     branches: [diagnose/figma-update-api]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
-      - name: Check HTTP status and size
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run Builder scan against Figma
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
         run: |
-          for depth in 1 5; do
-            printf 'Depth %s\n' "$depth"
-            curl -sS --max-time 45 -o /dev/null -w 'HTTP %{http_code}, %{size_download} bytes, %{time_total}s\n' -H "X-Figma-Token: $FIGMA_TOKEN" -H 'Origin: https://ozerovandrey.github.io' "https://api.figma.com/v1/files/3MbdWPLOGBjBj92Y3EnPYN?depth=$depth" || true
-          done
+          node --input-type=module <<'JS'
+          import { createServer } from 'vite';
+          const server = await createServer({ server: { middlewareMode: true } });
+          const fetchSource = globalThis.fetch;
+          globalThis.fetch = async (url, options) => {
+            const parsed = new URL(url);
+            const response = await fetchSource(url, options);
+            if (parsed.hostname === 'api.figma.com') {
+              console.log('Figma response', response.status, 'depth', parsed.searchParams.get('depth'), 'ids', parsed.searchParams.get('ids')?.split(',').length);
+              if (!response.ok) console.log('Figma status message', (await response.clone().json()).err);
+            }
+            return response;
+          };
+          try {
+            const { checkFigmaUpdates } = await server.ssrLoadModule('/src/lib/designUpdates.ts');
+            const { checked, skipped, discoveryIncomplete, changes } = await checkFigmaUpdates(process.env.FIGMA_TOKEN, AbortSignal.timeout(240000));
+            console.log('Scan coverage', JSON.stringify({ checked, skipped, discoveryIncomplete, changes: changes.length }));
+            if (!checked || skipped || discoveryIncomplete) process.exitCode = 1;
+          } finally {
+            await server.close();
+          }
+          JS
