@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getToken } from '../libraries/figma';
+import { getToken, setToken } from '../libraries/figma';
 import { t } from '../lib/i18n';
 import { Icon } from '../icons';
 import type { Change, Report } from '../lib/designUpdates';
@@ -68,6 +68,7 @@ export function DesignUpdates() {
   async function run() {
     check.current?.abort();
     localCheck.current++;
+    const enteredFigmaToken = figmaToken.trim();
     const next = new AbortController();
     check.current = next;
     setFigma({ status: 'checking' });
@@ -84,7 +85,14 @@ export function DesignUpdates() {
       const localId = localCheck.current;
       const setCurrentGitlab = (state: State) => { if (localId === localCheck.current) setGitlab(state); };
       await Promise.all([
-        checkFigmaUpdates(figmaToken.trim() || getToken(), next.signal).then(reveal(setFigma), reject(setFigma)),
+        checkFigmaUpdates(enteredFigmaToken || getToken(), next.signal).then((report) => {
+          if (next.signal.aborted) return;
+          if (enteredFigmaToken) {
+            setToken(enteredFigmaToken);
+            setFigmaToken('');
+          }
+          setFigma({ status: 'done', report });
+        }, reject(setFigma)),
         checkGitlabTokens(gitlabToken.trim(), next.signal).then(reveal(setCurrentGitlab), reject(setCurrentGitlab)),
       ]);
     } catch {
