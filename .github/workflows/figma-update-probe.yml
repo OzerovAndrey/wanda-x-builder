@@ -1,0 +1,18 @@
+name: Probe Figma update API
+on:
+  push:
+    branches: [diagnose/figma-update-api]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check HTTP status and size
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: |
+          for depth in 1 5; do
+            printf 'Depth %s\n' "$depth"
+            curl -sS --max-time 45 -o /dev/null -w 'HTTP %{http_code}, %{size_download} bytes, %{time_total}s\n' -H "X-Figma-Token: $FIGMA_TOKEN" -H 'Origin: https://ozerovandrey.github.io' "https://api.figma.com/v1/files/3MbdWPLOGBjBj92Y3EnPYN?depth=$depth" || true
+          done
