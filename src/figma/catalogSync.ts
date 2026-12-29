@@ -49,6 +49,7 @@ export function packCatalog(base: Catalog, units: Input[], variables: Record<str
   const catalog = Object.fromEntries(Object.entries(base.catalog).map(([id, sets]) => [id, sets.filter((set) => !removed.has(set.node))]));
   const changes: CatalogChange[] = [];
   const issues: Record<string, number> = {};
+  const skippedComponents: { name: string; node: string; reason: string }[] = [];
   const intern = (value: unknown) => {
     const key = JSON.stringify(value);
     const existing = lookup.get(key);
@@ -135,7 +136,8 @@ export function packCatalog(base: Catalog, units: Input[], variables: Record<str
       for (const value of layers.splice(start)) lookup.delete(JSON.stringify(value));
       if (!(error instanceof Error) || !['Unresolved color variable', 'Missing layer geometry', 'Missing vector paths', 'Missing variants', 'Empty component'].includes(error.message)) throw error;
       issues[error.message] = (issues[error.message] ?? 0) + 1;
+      skippedComponents.push({ name: previous?.title ?? node.name, node: node.id, reason: error.message });
     }
   }
-  return { catalog, layers, changes, issues, skipped: Object.values(issues).reduce((a, b) => a + b, 0) };
+  return { catalog, layers, changes, issues, skippedComponents, skipped: skippedComponents.length };
 }
