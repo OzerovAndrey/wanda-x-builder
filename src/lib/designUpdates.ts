@@ -13,7 +13,7 @@ const importedSets = import.meta.glob<unknown>(['../../tokens/**/*.json', '!../.
 export type Change = { type: 'added' | 'updated' | 'removed'; name: string; detail?: string; url?: string; page?: string; node?: string };
 export type SyncProgress = { stage: 'connect' | 'discover' | 'variables' | 'components' | 'save'; done?: number; total?: number };
 export type SkippedComponent = { name: string; node: string; reason: string };
-export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean; synced?: boolean; missingBindings?: boolean; skippedComponents?: SkippedComponent[] };
+export type Report = { revision?: string; baseline?: string; changes: Change[]; skipped?: number; discoveryIncomplete?: boolean; local?: boolean; missingBindings?: boolean; skippedComponents?: SkippedComponent[] };
 export class CheckError extends Error {
   constructor(public code: 'auth' | 'network' | 'rate' | 'data' | 'timeout' | 'http' | 'storage', public status?: number) { super(code); }
 }
