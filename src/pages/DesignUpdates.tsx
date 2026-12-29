@@ -64,8 +64,7 @@ function SourceReport({ state, figma, openComponent }: { state: State; figma: bo
   if (state.status === 'error') return <p role="status">{issue(state.code, figma, state.httpStatus)}</p>;
   const { report } = state;
   return <div className="design-check__report" aria-live="polite">
-    {report.synced && <p>{t('Catalog synced in this browser.', 'Каталог синхронізовано в цьому браузері.')}</p>}
-    {report.checked !== undefined && <p>{t('Components checked', 'Перевірено компонентів')} · {report.checked}</p>}
+    {figma && report.changes.length > 0 && <p>{t('Applied changes', 'Застосовано змін')} · {report.changes.length}</p>}
     {report.local ? <p>{t('Local export', 'Локальний експорт')} · {report.baseline}</p> : !figma && report.revision &&
       <p>GitLab <code>{report.revision}</code> · Builder <code>{report.baseline}</code></p>}
     {report.discoveryIncomplete && <p>{t('Discovery of new components was incomplete.', 'Пошук нових компонентів завершився не повністю.')}</p>}
@@ -97,66 +96,70 @@ function SourceReport({ state, figma, openComponent }: { state: State; figma: bo
 export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot; onSync: (snapshot: CatalogSnapshot) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const check = useRef<AbortController>(null);
+  const tokenCheck = useRef<AbortController>(null);
   const localCheck = useRef(0);
   const [figmaToken, setFigmaToken] = useState('');
-  const [figmaTokenStorage, setFigmaTokenStorage] = useState<'saved' | 'unavailable' | null>(null);
+  const [figmaStorageBlocked, setFigmaStorageBlocked] = useState(false);
   const [bindingError, setBindingError] = useState(false);
   const [gitlabToken, setGitlabToken] = useState('');
   const [figma, setFigma] = useState<State>({ status: 'checking' });
-  const [gitlab, setGitlab] = useState<State>({ status: 'checking' });
+  const [gitlab, setGitlab] = useState<State>();
 
-  useEffect(() => () => { check.current?.abort(); localCheck.current++; }, []);
+  useEffect(() => () => { check.current?.abort(); tokenCheck.current?.abort(); localCheck.current++; }, []);
 
   async function run(importedBindings?: Record<string, string>) {
     setBindingError(false);
     check.current?.abort();
-    localCheck.current++;
     const enteredFigmaToken = figmaToken.trim();
     const token = enteredFigmaToken || getToken();
     if (enteredFigmaToken) {
       const saved = setToken(enteredFigmaToken);
-      setFigmaTokenStorage(saved ? 'saved' : 'unavailable');
+      setFigmaStorageBlocked(!saved);
       if (saved) setFigmaToken('');
-    } else {
-      setFigmaTokenStorage(token ? 'saved' : null);
     }
     const next = new AbortController();
     check.current = next;
     setFigma({ status: 'checking' });
-    setGitlab({ status: 'checking' });
-    const reveal = (set: (state: State) => void) => (report: Report) => {
-      if (!next.signal.aborted) set({ status: 'done', report });
-    };
-    const reject = (set: (state: State) => void) => (error: { code?: string; status?: number }) => {
-      if (!next.signal.aborted) set({ status: 'error', code: error.code ?? 'network', httpStatus: error.status });
-    };
     try {
-      const { syncFigmaCatalog, checkGitlabTokens, CheckError } = await import('../lib/designUpdates');
-      if (next.signal.aborted) return;
-      const localId = localCheck.current;
-      const setCurrentGitlab = (state: State) => { if (localId === localCheck.current) setGitlab(state); };
-      await Promise.all([
-        (async (): Promise<Report> => {
-          const bindings = importedBindings ?? await readBindings().catch(() => undefined);
-          next.signal.throwIfAborted();
-          const result = await syncFigmaCatalog(token, next.signal, snapshot, bindings, (progress) => {
-            if (!next.signal.aborted) setFigma({ status: 'checking', progress });
-          });
-          next.signal.throwIfAborted();
-          const saved = { ...result.snapshot, baseline: await catalogBaseline() };
-          if (saved.changes.length) {
-            try { await saveCatalog(saved, next.signal); }
-            catch { throw new CheckError('storage'); }
-            onSync(saved);
-          }
-          return { checked: result.checked, skipped: result.skipped, discoveryIncomplete: result.discoveryIncomplete,
-            synced: saved.changes.length > 0, changes: saved.changes, missingBindings: !!result.issues['Unresolved color variable'], skippedComponents: result.skippedComponents };
-        })().then(reveal(setFigma), reject(setFigma)),
-        checkGitlabTokens(gitlabToken.trim(), next.signal).then(reveal(setCurrentGitlab), reject(setCurrentGitlab)),
-      ]);
-    } catch {
-      reject(setFigma)({ code: 'data' });
-      reject(setGitlab)({ code: 'data' });
+      const { syncFigmaCatalog, CheckError } = await import('../lib/designUpdates');
+      const bindings = importedBindings ?? await readBindings().catch(() => undefined);
+      next.signal.throwIfAborted();
+      const result = await syncFigmaCatalog(token, next.signal, snapshot, bindings, (progress) => {
+        if (!next.signal.aborted) setFigma({ status: 'checking', progress });
+      });
+      next.signal.throwIfAborted();
+      if (result.snapshot.changes.length) {
+        const saved = { ...result.snapshot, baseline: await catalogBaseline() };
+        try { await saveCatalog(saved, next.signal); }
+        catch { throw new CheckError('storage'); }
+        onSync(saved);
+      }
+      if (!next.signal.aborted) setFigma({ status: 'done', report: {
+        skipped: result.skipped, discoveryIncomplete: result.discoveryIncomplete,
+        changes: result.snapshot.changes, missingBindings: !!result.issues['Unresolved color variable'],
+        skippedComponents: result.skippedComponents,
+      } });
+    } catch (error) {
+      if (!next.signal.aborted) {
+        const issue = error as { code?: string; status?: number };
+        setFigma({ status: 'error', code: issue.code ?? 'network', httpStatus: issue.status });
+      }
+    }
+  }
+
+  async function compareGitlab() {
+    tokenCheck.current?.abort();
+    const next = new AbortController();
+    tokenCheck.current = next;
+    const id = ++localCheck.current;
+    setGitlab({ status: 'checking' });
+    try {
+      const { checkGitlabTokens } = await import('../lib/designUpdates');
+      const report = await checkGitlabTokens(gitlabToken.trim(), next.signal);
+      if (id === localCheck.current) setGitlab({ status: 'done', report });
+    } catch (error) {
+      const issue = error as { code?: string; status?: number };
+      if (id === localCheck.current) setGitlab({ status: 'error', code: issue.code ?? 'network', httpStatus: issue.status });
     }
   }
 
@@ -174,6 +177,7 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
   }
 
   async function compareLocal(files: File[]) {
+    tokenCheck.current?.abort();
     const id = ++localCheck.current;
     setGitlab({ status: 'checking' });
     try {
@@ -191,48 +195,56 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
     </button>
     <dialog ref={dialog} className="design-check" aria-labelledby="design-check-title" onClose={() => {
       check.current?.abort();
+      tokenCheck.current?.abort();
       localCheck.current++;
+      setGitlab(undefined);
+      setFigmaStorageBlocked(false);
       setFigmaToken('');
       setGitlabToken('');
     }}>
-      <form onSubmit={(event) => { event.preventDefault(); void run(); }}>
+      <form onSubmit={(event) => { event.preventDefault(); if (figma.status !== 'checking') void run(); }}>
         <header className="design-check__head">
           <h2 id="design-check-title">{t('Design system sync', 'Синхронізація з системою')}</h2>
           <button className="tool-btn" type="button" aria-label={t('Close', 'Закрити')} onClick={() => dialog.current?.close()}>
             <Icon name="close" size={18} />
           </button>
         </header>
-        <div className="design-check__sources">
-          <section aria-label="Figma">
-            <h3>{t('Figma components', 'Компоненти Figma')}</h3>
-            {figmaTokenStorage && <p role="status">{figmaTokenStorage === 'saved'
-              ? t('Figma token saved in this browser.', 'Токен Figma збережено в цьому браузері.')
-              : t('This browser blocked saving the Figma token.', 'Браузер заблокував збереження токена Figma.')}</p>}
-            <SourceReport state={figma} figma openComponent={() => dialog.current?.close()} />
-            <details open={figma.status === 'done' && figma.report.missingBindings}>
-              <summary>{t('Figma variable map', 'Карта змінних Figma')}</summary>
-              <label className="design-check__file">
-                {t('Import once if your Figma token cannot read variable names.', 'Імпортуйте один раз, якщо токен Figma не має доступу до назв змінних.')}
-                <input type="file" accept=".json,application/json" onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  if (file) void importBindings(file);
-                  event.target.value = '';
+        <section className="design-check__source" aria-label="Figma">
+          <SourceReport state={figma} figma openComponent={() => dialog.current?.close()} />
+          {figmaStorageBlocked && <p role="status">{t('This browser blocked saving the Figma token.', 'Браузер заблокував збереження токена Figma.')}</p>}
+          {figma.status === 'done' && figma.report.missingBindings && <label className="design-check__file">
+            {t('Import the Figma variable map to sync the skipped token bindings.', 'Імпортуйте карту змінних Figma, щоб синхронізувати пропущені прив’язки токенів.')}
+            <input type="file" accept=".json,application/json" onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void importBindings(file);
+              event.target.value = '';
+            }} />
+          </label>}
+          {bindingError && <p role="status">{t('Could not read or save the variable map.', 'Не вдалося прочитати або зберегти карту змінних.')}</p>}
+          {figma.status === 'error' && figma.code === 'auth' && <label>
+            {t('Figma access token', 'Токен Figma')}
+            <input type="password" autoComplete="off" value={figmaToken} onChange={(event) => setFigmaToken(event.target.value)} />
+          </label>}
+        </section>
+        {figma.status !== 'checking' && <button type="submit" className="design-check-button">
+          {figma.status === 'error' && figma.code === 'auth'
+            ? t('Connect and sync', 'Підключити й синхронізувати')
+            : t('Sync again', 'Синхронізувати ще раз')}
+        </button>}
+        <details className="design-check__gitlab">
+          <summary>{t('GitLab tokens', 'Токени GitLab')}</summary>
+          <section className="design-check__source" aria-label="GitLab">
+            {gitlab && <SourceReport state={gitlab} figma={false} />}
+            {gitlab?.status === 'error' && gitlab.code !== 'rate' && <label>
+              {t('GitLab access token', 'Токен GitLab')}
+              <input type="password" autoComplete="off" value={gitlabToken} onChange={(event) => setGitlabToken(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') { event.preventDefault(); void compareGitlab(); }
                 }} />
-              </label>
-            </details>
-            {bindingError && <p role="status">{t('Could not read or save the variable map.', 'Не вдалося прочитати або зберегти карту змінних.')}</p>}
-            {((figma.status === 'error' && figma.code !== 'rate') || (figma.status === 'done' && figma.report.missingBindings)) && <label>
-              Figma · <code>file_content:read</code>
-              <input type="password" autoComplete="off" value={figmaToken} onChange={(event) => setFigmaToken(event.target.value)} />
             </label>}
-          </section>
-          <section aria-label="GitLab">
-            <h3>{t('GitLab tokens', 'Токени GitLab')}</h3>
-            <SourceReport state={gitlab} figma={false} />
-            {gitlab.status === 'error' && <label>
-              GitLab · <code>read_api</code>
-              <input type="password" autoComplete="off" value={gitlabToken} onChange={(event) => setGitlabToken(event.target.value)} />
-            </label>}
+            <button type="button" className="design-check-button" disabled={gitlab?.status === 'checking'} onClick={() => void compareGitlab()}>
+              {t('Compare GitLab tokens', 'Звірити токени GitLab')}
+            </button>
             <label className="design-check__file">
               {t('Compare a local token export', 'Звірити локальний експорт токенів')}
               <input type="file" webkitdirectory="" onChange={(event) => {
@@ -242,10 +254,7 @@ export function DesignUpdates({ snapshot, onSync }: { snapshot?: CatalogSnapshot
               }} />
             </label>
           </section>
-        </div>
-        <button type="submit" className="design-check-button" disabled={figma.status === 'checking'}>
-          {figma.status === 'checking' ? t('Syncing…', 'Синхронізуємо…') : t('Sync again', 'Синхронізувати ще раз')}
-        </button>
+        </details>
       </form>
     </dialog>
   </>;
