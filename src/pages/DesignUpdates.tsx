@@ -21,7 +21,9 @@ function issue(code: string, figma: boolean, httpStatus?: number) {
     ? t('Figma did not respond in time. Try again.', 'Фігма не відповіла вчасно. Спробуйте ще раз.')
     : t('GitLab did not respond in time. Check the VPN or compare a local export.', 'GitLab не відповів вчасно. Перевірте VPN або звірте локальний експорт.');
   if (code === 'auth') return figma
-    ? t('A Figma token with access to WandaX and file_content:read is required.', 'Потрібен токен Figma з доступом до WandaX і правом file_content:read.')
+    ? httpStatus
+      ? t('Figma rejected this token. Enter a token with access to WandaX and file_content:read.', 'Figma відхилила токен. Введіть токен із доступом до WandaX і правом file_content:read.')
+      : t('A Figma token with access to WandaX and file_content:read is required.', 'Потрібен токен Figma з доступом до WandaX і правом file_content:read.')
     : t('Use a GitLab access token with read_api for ys/design/wanda-x.', 'Потрібен токен GitLab із правом read_api для ys/design/wanda-x.');
   if (code === 'rate') return t('The source is rate limiting requests. Try again later.', 'Джерело обмежило кількість запитів. Спробуйте пізніше.');
   if (code === 'data') return t('The source returned an incomplete or invalid export.', 'Джерело повернуло неповний або некоректний експорт.');
@@ -59,6 +61,7 @@ export function DesignUpdates() {
   const check = useRef<AbortController>(null);
   const localCheck = useRef(0);
   const [figmaToken, setFigmaToken] = useState('');
+  const [figmaTokenStorage, setFigmaTokenStorage] = useState<'saved' | 'unavailable' | null>(null);
   const [gitlabToken, setGitlabToken] = useState('');
   const [figma, setFigma] = useState<State>({ status: 'checking' });
   const [gitlab, setGitlab] = useState<State>({ status: 'checking' });
@@ -69,6 +72,14 @@ export function DesignUpdates() {
     check.current?.abort();
     localCheck.current++;
     const enteredFigmaToken = figmaToken.trim();
+    const token = enteredFigmaToken || getToken();
+    if (enteredFigmaToken) {
+      const saved = setToken(enteredFigmaToken);
+      setFigmaTokenStorage(saved ? 'saved' : 'unavailable');
+      if (saved) setFigmaToken('');
+    } else {
+      setFigmaTokenStorage(token ? 'saved' : null);
+    }
     const next = new AbortController();
     check.current = next;
     setFigma({ status: 'checking' });
@@ -85,14 +96,7 @@ export function DesignUpdates() {
       const localId = localCheck.current;
       const setCurrentGitlab = (state: State) => { if (localId === localCheck.current) setGitlab(state); };
       await Promise.all([
-        checkFigmaUpdates(enteredFigmaToken || getToken(), next.signal).then((report) => {
-          if (next.signal.aborted) return;
-          if (enteredFigmaToken) {
-            setToken(enteredFigmaToken);
-            setFigmaToken('');
-          }
-          setFigma({ status: 'done', report });
-        }, reject(setFigma)),
+        checkFigmaUpdates(token, next.signal).then(reveal(setFigma), reject(setFigma)),
         checkGitlabTokens(gitlabToken.trim(), next.signal).then(reveal(setCurrentGitlab), reject(setCurrentGitlab)),
       ]);
     } catch {
@@ -133,6 +137,9 @@ export function DesignUpdates() {
         <div className="design-check__sources">
           <section aria-label="Figma">
             <h3>{t('Figma components', 'Компоненти Figma')}</h3>
+            {figmaTokenStorage && <p role="status">{figmaTokenStorage === 'saved'
+              ? t('Figma token saved in this browser.', 'Токен Figma збережено в цьому браузері.')
+              : t('This browser blocked saving the Figma token.', 'Браузер заблокував збереження токена Figma.')}</p>}
             <SourceReport state={figma} figma />
             {figma.status === 'error' && figma.code !== 'rate' && <label>
               Figma · <code>file_content:read</code>

@@ -40,8 +40,9 @@ const read = <T,>(k: string, d: T): T => {
 const write = (k: string, v: unknown) => {
   try {
     localStorage.setItem(k, JSON.stringify(v));
+    return true;
   } catch {
-    /* quota or private mode: works for this session only */
+    return false;
   }
 };
 
