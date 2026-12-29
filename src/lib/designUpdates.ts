@@ -1,5 +1,5 @@
-import { box, catalog } from '../figma/Scene';
 import packed from '../figma/catalog.json';
+import { packCatalog, type Catalog, type CatalogEntry, type CatalogSnapshot, type FigmaNode } from '../figma/catalogSync';
 import sourceDoc from '../../tokens/SOURCE.md?raw';
 import baselineMetadata from '../../tokens/$metadata.json';
 
@@ -9,10 +9,10 @@ const gitlabApi = `https://git.slygods.com/api/v4/projects/${encodeURIComponent(
 const tokenSnapshot = sourceDoc.match(/`([a-f\d]{7,40})` \(main/)?.[1] ?? '';
 const importedSets = import.meta.glob<unknown>(['../../tokens/**/*.json', '!../../tokens/$metadata.json'], { import: 'default' });
 
-export type Change = { type: 'added' | 'updated' | 'removed'; name: string; detail?: string; url?: string };
-export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean };
+export type Change = { type: 'added' | 'updated' | 'removed'; name: string; detail?: string; url?: string; page?: string; node?: string };
+export type Report = { revision?: string; baseline?: string; changes: Change[]; checked?: number; skipped?: number; discoveryIncomplete?: boolean; local?: boolean; synced?: boolean };
 export class CheckError extends Error {
-  constructor(public code: 'auth' | 'network' | 'rate' | 'data' | 'timeout' | 'http', public status?: number) { super(code); }
+  constructor(public code: 'auth' | 'network' | 'rate' | 'data' | 'timeout' | 'http' | 'storage', public status?: number) { super(code); }
 }
 
 async function json<T>(url: string, headers: HeadersInit, signal: AbortSignal): Promise<T> {
@@ -32,32 +32,14 @@ async function json<T>(url: string, headers: HeadersInit, signal: AbortSignal): 
   }
 }
 
-type Color = { r: number; g: number; b: number };
-type Paint = { visible?: boolean; type: string; color?: Color; opacity?: number; boundVariables?: { color?: unknown } };
-type FigmaNode = { id: string; name: string; type: string; children?: FigmaNode[]; visible?: boolean;
-  absoluteBoundingBox?: { width: number; height: number }; rotation?: number; cornerRadius?: number;
-  fills?: Paint[]; strokes?: Paint[]; effects?: unknown[]; style?: unknown; characters?: string;
-  boundVariables?: unknown; componentPropertyDefinitions?: unknown; componentProperties?: unknown;
-};
 type FigmaFile = { version: string; document: FigmaNode };
-const known = new Map(Object.values(catalog).flatMap((sets) => sets.map((set) => [set.node, set])));
-const checkpointKey = `wx-design-check:${designFile}`;
-const delimiter = (name: string) => name.replace(/[^a-z]/gi, '').toUpperCase();
-const parseProps = (name: string) => Object.fromEntries(name.split(',').flatMap((piece) => {
-  const boundary = piece.indexOf('=');
-  return boundary > 0 ? [[piece.slice(0, boundary).trim(), piece.slice(boundary + 1).trim()]] : [];
-}));
+const delimiter = (name: string) => name.replace(/[^a-z0-9]/gi, '').toUpperCase();
+const groups = ['ATOMS', 'MOLECULES', 'ORGANISMS'];
+const ignored = new Set(['79220:4707', '79075:3926', '79075:3526', '79215:294208', '79215:4246', '79056:3444', '79056:3449']);
 const canonical = (value: unknown) => JSON.stringify(value, (_, item) => {
   if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
   return Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]]));
 });
-
-// Track only fields that describe a component, without canvas position or unrelated file metadata.
-function figmaSignature(node: FigmaNode): unknown {
-  return [node.id, node.name, node.type, node.visible, node.absoluteBoundingBox?.width, node.absoluteBoundingBox?.height,
-    node.cornerRadius, node.rotation, node.fills, node.strokes, node.effects, node.style, node.characters,
-    node.boundVariables, node.componentProperties, node.componentPropertyDefinitions, node.children?.map(figmaSignature)];
-}
 
 function componentNodes(root: FigmaNode) {
   const result = new Map<string, FigmaNode>();
@@ -70,131 +52,114 @@ function componentNodes(root: FigmaNode) {
   return result;
 }
 
-async function digest(value: unknown) {
-  const serialized = new TextEncoder().encode(canonical(value));
-  const hash = await crypto.subtle.digest('SHA-256', serialized);
-  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
-}
-
-function differsFromPacked(index: number, node: FigmaNode): boolean {
-  const [, , , , style, , , children] = box(index);
-  const [fill, stroke, , radius, opacity] = packed.layers[style] as [unknown, unknown, unknown, unknown, number];
-  function changedPaint(old: unknown, live?: Paint) {
-    if (!Array.isArray(old) || old.length !== 4 || typeof old[0] !== 'number' || live?.visible === false) return false;
-    if (!live) return false;
-    if (live.type !== 'SOLID' || live.boundVariables?.color) return true;
-    if (!live.color) return false;
-    const values = [live.color.r, live.color.g, live.color.b, live.opacity ?? 1];
-    return values.some((value, channel) => Math.abs(value * 255 - old[channel]) > 1);
-  }
-  if (changedPaint(fill, node.fills?.[0]) || changedPaint(stroke, node.strokes?.[0])) return true;
-  if (typeof radius === 'number' && typeof node.cornerRadius === 'number' && Math.abs(radius - node.cornerRadius) > 1) return true;
-  if (node.visible === false || opacity === 0 || ['VECTOR', 'BOOLEAN_OPERATION', 'STAR', 'POLYGON', 'LINE'].includes(node.type)) return false;
-  const visible = node.children?.filter((child) => child.visible !== false);
-  if (!visible) return false;
-  return visible.length !== children.length || children.some((child, position) => differsFromPacked(child, visible[position]));
-}
-
-export async function checkFigmaUpdates(token: string, signal: AbortSignal): Promise<Report> {
+export async function syncFigmaCatalog(token: string, signal: AbortSignal, active?: CatalogSnapshot) {
   if (!token) throw new CheckError('auth');
   const headers = { 'X-Figma-Token': token };
-  // Keep the first request small. Product layouts make a deep document-wide scan expensive.
+  const base = active ?? packed as Catalog;
+  const known = new Map(Object.entries(base.catalog).flatMap(([page, sets]) => sets.map((set) => [set.node, { page, set }] as const)));
   const file = await json<FigmaFile>(`${figmaApi}?depth=1`, headers, signal);
   if (!file.version || !Array.isArray(file.document?.children)) throw new CheckError('data');
-  const candidates = new Map<string, FigmaNode>();
-  const designPages: string[] = [];
-  const pageNames = new Set([...Object.keys(catalog), ...[...known.values()].map(({ title }) => title.split('/')[0])].map(delimiter));
-  let librarySection = false;
-  const addCandidates = (page: FigmaNode, designPage: boolean) => {
-    for (const [id, node] of componentNodes(page)) {
-      if (known.has(id) || (designPage && !node.name.startsWith('.') && !/\bEXAMPLE\b/i.test(node.name))) candidates.set(id, node);
-    }
-  };
+  const candidates = new Map<string, CatalogEntry>();
+  const entries = new Map((active?.entries ?? []).map((entry) => [entry.id, entry]));
+  const names = new Map(Object.entries(base.catalog).flatMap(([id, sets]) =>
+    [id, ...sets.map(({ title }) => title.split('/')[0])].map((name) => [delimiter(name), id] as const)));
+  const designPages = new Map<string, number>();
+  let group = -1;
   for (const page of file.document.children) {
     const label = delimiter(page.name);
-    if (['ATOMS', 'MOLECULES', 'ORGANISMS'].includes(label)) librarySection = true;
-    if (label === 'PAGES') librarySection = false;
-    const designPage = librarySection || pageNames.has(label) || [...componentNodes(page).keys()].some((id) => known.has(id));
-    if (designPage && page.id) designPages.push(page.id);
-    addCandidates(page, designPage);
+    const section = groups.indexOf(label);
+    if (section !== -1) { group = section; continue; }
+    if (label === 'PAGES') group = -1;
+    if (group !== -1 || names.has(label)) designPages.set(page.id, Math.max(group, 0));
   }
-
   type Nodes = Record<string, { document: FigmaNode } | null>;
   const readNodes = async (ids: string[], depth?: number): Promise<Nodes> => {
     const query = new URLSearchParams({ ids: ids.join(','), version: file.version });
     if (depth !== undefined) query.set('depth', String(depth));
+    else query.set('geometry', 'paths');
     const result = await json<{ nodes: Nodes }>(`${figmaApi}/nodes?${query}`, headers, signal);
     if (!result.nodes || !ids.some((id) => Object.hasOwn(result.nodes, id))) throw new CheckError('data');
     return result.nodes;
   };
-  const recoverable = (error: unknown) => !signal.aborted && error instanceof CheckError && ['network', 'timeout', 'http', 'rate'].includes(error.code);
+  const recoverable = (error: unknown) => !signal.aborted && error instanceof CheckError && ['network', 'timeout', 'http', 'rate', 'data'].includes(error.code);
   let discoveryIncomplete = false;
   let rateLimited = false;
-  for (let start = 0; start < designPages.length; start += 24) {
+  const pageIds = [...designPages.keys()];
+  for (let start = 0; start < pageIds.length; start += 24) {
+    const ids = pageIds.slice(start, start + 24);
     try {
-      const pages = await readNodes(designPages.slice(start, start + 24), 3);
-      for (const node of Object.values(pages)) if (node?.document) addCandidates(node.document, true);
+      const pages = await readNodes(ids, 3);
+      for (const id of ids) {
+        const node = pages[id]?.document;
+        if (!node) { discoveryIncomplete = true; continue; }
+        for (const component of componentNodes(node).values()) {
+          if (ignored.has(component.id) || component.name.startsWith('.') || /\bEXAMPLE\b/i.test(component.name)) continue;
+          const name = component.name.split('/')[0].trim();
+          const family = known.get(component.id)?.page ?? names.get(delimiter(name)) ?? names.get(delimiter(node.name));
+          const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          if (!family && (!slug || ['components', 'colors', 'shape', 'icons', 'typography', 'libraries', 'builder', 'demo', 'home-mobile', 'home-desktop', 'token-relations'].includes(slug))) continue;
+          const key = family ?? slug;
+          const entry = entries.get(key) ?? { id: key, name, group: designPages.get(id)! };
+          if (!Object.hasOwn(base.catalog, key)) entries.set(key, entry);
+          candidates.set(component.id, entry);
+        }
+      }
     } catch (error) {
       if (!recoverable(error)) throw error;
       discoveryIncomplete = true;
-      rateLimited = error instanceof CheckError && error.code === 'rate';
-      break;
+      if (error instanceof CheckError && error.code === 'rate') { rateLimited = true; break; }
     }
   }
 
+  type Variables = { meta?: { variables?: Record<string, { id: string; name: string; subscribed_id?: string }> } };
+  const variables: Record<string, string> = {};
+  if (!rateLimited) {
+    try {
+      const live = await json<Variables>(`${figmaApi}/variables/local`, headers, signal);
+      for (const variable of Object.values(live.meta?.variables ?? {})) {
+        variables[variable.id] = variable.name;
+        if (variable.subscribed_id) variables[variable.subscribed_id] = variable.name;
+      }
+    } catch (error) {
+      if (signal.aborted || !(error instanceof CheckError)) throw error;
+    }
+  }
   const ids = [...new Set([...known.keys(), ...candidates.keys()])];
   const unchecked = new Set(ids);
-  // Small sets of IDs bound memory and allow a partial report if a request is too large.
-  for (let start = 0; !rateLimited && start < ids.length; start += 28) {
-    const batch = ids.slice(start, start + 28);
+  const removed = new Set<string>();
+  const units: { node: FigmaNode; page: string; previous?: Catalog['catalog'][string][number] }[] = [];
+  async function load(batch: string[]) {
     try {
       const nodes = await readNodes(batch);
       for (const id of batch) {
         if (!Object.hasOwn(nodes, id)) continue;
-        unchecked.delete(id);
+        const previous = known.get(id);
+        const page = previous?.page ?? candidates.get(id)?.id;
         const node = nodes[id]?.document;
-        if (node) candidates.set(id, node);
-        else candidates.delete(id);
+        if (node && page && ['COMPONENT', 'COMPONENT_SET'].includes(node.type)) units.push({ node, page, previous: previous?.set });
+        else if (node || !previous || discoveryIncomplete) continue;
+        else removed.add(id);
+        unchecked.delete(id);
       }
     } catch (error) {
       if (!recoverable(error)) throw error;
-      if (error instanceof CheckError && error.code === 'rate') break;
+      if (error instanceof CheckError && error.code === 'rate') rateLimited = true;
+      else if (error instanceof CheckError && [400, 413].includes(error.status ?? 0) && batch.length > 1) {
+        const middle = Math.ceil(batch.length / 2);
+        await load(batch.slice(0, middle));
+        if (!rateLimited) await load(batch.slice(middle));
+      }
     }
   }
-  const baseline = await digest(packed);
-  let previous: Record<string, string> = {};
-  try {
-    const saved = JSON.parse(localStorage.getItem(checkpointKey) ?? '{}');
-    if (saved.baseline === baseline) previous = saved.components ?? {};
-  } catch { /* Storage is optional. */ }
-  const current: Record<string, string> = {};
-  const changes: Change[] = [];
-  for (const [id, node] of candidates) {
-    if (!unchecked.has(id)) current[id] = await digest(figmaSignature(node));
-    const set = known.get(id);
-    const url = `https://www.figma.com/design/${designFile}/WandaX?node-id=${id.replaceAll(':', '-')}`;
-    if (!set) {
-      changes.push({ type: 'added', name: node.name, url });
-      continue;
-    }
-    if (unchecked.has(id)) continue;
-    const variants = node.type === 'COMPONENT_SET' ? (node.children ?? []).filter((child) => child.type === 'COMPONENT') : [node];
-    const byId = new Map(variants.map((variant) => [variant.id, variant]));
-    const changedInBuilder = (node.name !== set.title && node.type === 'COMPONENT_SET') || variants.length !== set.options.length || set.options.some((option) => {
-      const live = byId.get(option.id);
-      if (!live || (node.type === 'COMPONENT_SET' && canonical(parseProps(live.name)) !== canonical(option.props))) return true;
-      const [, , width, height] = box(option.root);
-      const bounds = live.absoluteBoundingBox;
-      return (bounds && !live.rotation && (Math.abs(bounds.width - width) > 1 || Math.abs(bounds.height - height) > 1)) || differsFromPacked(option.root, live);
-    });
-    if (changedInBuilder || (previous[id] && previous[id] !== current[id])) changes.push({ type: 'updated', name: node.name, url });
-  }
-  for (const [id, set] of known) if (!unchecked.has(id) && !candidates.has(id)) changes.push({ type: 'removed', name: set.title });
-  // Preserve the first successful scan for this Builder catalog as the visual comparison baseline.
-  if (!Object.keys(previous).length && !unchecked.size && !discoveryIncomplete) {
-    try { localStorage.setItem(checkpointKey, JSON.stringify({ baseline, components: current })); } catch { /* Storage is optional. */ }
-  }
-  return { revision: file.version, checked: Object.keys(current).length, skipped: unchecked.size, discoveryIncomplete, changes };
+  for (let start = 0; !rateLimited && start < ids.length; start += 12) await load(ids.slice(start, start + 12));
+
+  const result = packCatalog(base, units, variables, removed);
+  const { catalog, layers, changes, skipped } = result;
+  const snapshot = {
+    catalog, layers, changes, revision: file.version,
+    entries: [...entries.values()].filter(({ id }) => catalog[id]?.length),
+  };
+  return { snapshot, checked: units.length - skipped, skipped: unchecked.size + skipped, discoveryIncomplete, issues: result.issues };
 }
 
 type Metadata = { tokenSetOrder: string[] };
