@@ -227,7 +227,8 @@ export function Composite({ id, part, values: v, change }: Props) {
         </div>
       );
     case 'table': {
-      const set = catalog.table.find(s => s.title === part)!;
+      const set = catalog.table?.find(s => s.title === part);
+      if (!set) return null;
       const score = (o: typeof set.options[number]) =>
         Object.entries(o.props).filter(([k, value]) => v[k] === value).length;
       const item = set.options.reduce((a,b) => score(b) > score(a) ? b : a);

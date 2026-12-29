@@ -219,7 +219,7 @@ const paintLabels: Record<PaintRole, [string, string]> = {
 
 function bindingsFor(variant: VariantSelection, relations: ReturnType<typeof indexRelations>) {
   const entries = new Map<string, { path: string; paints: PaintRole[]; properties: string[] }>();
-  for (const [name, paints] of variantPaints(variant.choice.id)) {
+  for (const [name, paints] of variantPaints(variant.choice)) {
     const path = relations.figmaNames.get(name) ?? name;
     entries.set(path, { path, paints, properties: [] });
   }

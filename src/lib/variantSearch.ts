@@ -1,5 +1,4 @@
-import { catalog, type Choice, type SetData } from '../figma/Scene';
-import bindings from '../generated/variant-bindings.json';
+import { catalog, scenePaints, type Choice, type SetData } from '../figma/Scene';
 import buttonCss from '../components/Button/Button.css?inline';
 import { index } from './playgrounds';
 
@@ -7,23 +6,27 @@ export type VariantSet = { component: string; set: SetData; choices: Choice[] };
 export type VariantSelection = { component: string; set: SetData; choice: Choice };
 export type PaintRole = 'fill' | 'stroke' | 'text' | 'icon';
 
-const paintByVariant = bindings as Record<string, Record<string, PaintRole[]>>;
 const words = (text: string) => text.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-const names = new Map(index.map(({ id, name }) => [id, name]));
-const searchIndex = Object.entries(catalog).flatMap(([component, sets]) => sets.map((set) => {
-  const family = new Set(words(`${component} ${names.get(component) ?? ''} ${set.title} ${component === 'button' ? 'btn' : ''}`));
-  return {
-    component, set, family,
-    choices: set.options.map((choice) => ({
-      choice,
-      keys: new Set([...family, ...Object.entries(choice.props).flatMap(([key, value]) => words(`${key} ${value}`))]),
-    })),
-  };
-}));
+let searchCatalog: typeof catalog | undefined;
+let searchIndex: ReturnType<typeof buildSearch>;
+function buildSearch() {
+  const names = new Map(index.map(({ id, name }) => [id, name]));
+  return Object.entries(catalog).flatMap(([component, sets]) => sets.map((set) => {
+    const family = new Set(words(`${component} ${names.get(component) ?? ''} ${set.title} ${component === 'button' ? 'btn' : ''}`));
+    return {
+      component, set, family,
+      choices: set.options.map((choice) => ({
+        choice,
+        keys: new Set([...family, ...Object.entries(choice.props).flatMap(([key, value]) => words(`${key} ${value}`))]),
+      })),
+    };
+  }));
+}
 
 export function searchVariants(query: string): VariantSet[] {
   const terms = words(query);
   if (!terms.length) return [];
+  if (searchCatalog !== catalog) { searchIndex = buildSearch(); searchCatalog = catalog; }
   return searchIndex.flatMap(({ component, set, family, choices }) => {
     const matches = choices.filter(({ keys }) => terms.every((term) => keys.has(term)));
     return matches.length ? [{ component, set, choices: matches.map(({ choice }) => choice),
@@ -31,8 +34,8 @@ export function searchVariants(query: string): VariantSet[] {
   }).sort((a, b) => b.score - a.score);
 }
 
-export function variantPaints(id: string) {
-  return Object.entries(paintByVariant[id] ?? {});
+export function variantPaints(choice: Choice) {
+  return scenePaints(choice.root);
 }
 
 let buttonRules: CSSStyleRule[] | undefined;
@@ -45,6 +48,7 @@ export function buttonVariantStyles(choice: Choice) {
     buttonRules = Array.from(sheet.cssRules).filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule);
   }
   const { Variant, Size, State, 'Only Icon': iconOnly } = choice.props;
+  if (!Variant || !Size || !State) return new Map<string, Set<string>>();
   const button = document.createElement('button');
   button.className = `wx-btn wx-btn--${Variant.toLowerCase()} wx-btn--${Size}${iconOnly === 'True' ? ' wx-btn--icon-only' : ''}`;
   button.dataset.state = State.toLowerCase();

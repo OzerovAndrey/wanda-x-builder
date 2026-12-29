@@ -29,11 +29,11 @@ function closestChoice(options: Choice[], current: Choice) {
 function match(set: SetData, current: Choice, key: string, value: string) {
   return closestChoice(set.options.filter((choice) => choice.props[key] === value), current);
 }
-export function Inspector({ entry, brand, theme, variantQuery }: { entry: Entry; brand: BrandId; theme: ThemeId; variantQuery: string }) {
+export function Inspector({ entry, brand, theme, variantQuery, selectedSet }: { entry: Entry; brand: BrandId; theme: ThemeId; variantQuery: string; selectedSet: string }) {
   const sets = catalog[entry.id];
   const matching = useMemo(() => searchVariants(variantQuery).filter(({ component }) => component === entry.id), [variantQuery, entry.id]);
   const first = matching[0];
-  const [number, pick] = useState(() => first ? sets.indexOf(first.set) : 0);
+  const [number, pick] = useState(() => first ? sets.indexOf(first.set) : Math.max(0, sets.findIndex((set) => set.node === selectedSet)));
   const set = sets[number];
   const [selected, select] = useState<Choice>(() => {
     const initial = set.options[set.initial];
@@ -93,7 +93,7 @@ export function Inspector({ entry, brand, theme, variantQuery }: { entry: Entry;
             {t('Components', 'Компоненти')} · {t(group.en, group.uk)}
           </a>
           <h1>{entry.name}</h1>
-          <p className="component-intro">{t(hints[entry.id], entry.summary)}</p>
+          {entry.summary && <p className="component-intro">{t(hints[entry.id] || entry.name, entry.summary)}</p>}
         </div>
       </div>
       <section className="sec">

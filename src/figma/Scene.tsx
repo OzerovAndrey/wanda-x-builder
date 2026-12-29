@@ -1,6 +1,7 @@
 import { Image, imageProps } from '../components/Image/Image';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import raw from './catalog.json';
+import type { Catalog } from './catalogSync';
 import { Progress } from '../components/Progress/Progress';
 export type Choice = { id: string; root: number; props: Record<string, string> };
 export type SetData = { title: string; node: string; initial: number; options: Choice[] };
@@ -21,7 +22,10 @@ type Layer = [
 ];
 type Style = [Paint, Paint, number, number | number[], number, number, number];
 type Label = [string, number, number, number, string, string, string];
-const { catalog, layers } = raw as unknown as { catalog: Record<string, SetData[]>; layers: unknown[] };
+let { catalog, layers } = raw as Catalog;
+export function setSceneCatalog(snapshot: Catalog) {
+  ({ catalog, layers } = snapshot);
+}
 export { catalog };
 export const box = (i: number) => layers[i] as Layer;
 const aliases: Record<string, string> = {
@@ -108,6 +112,32 @@ export function texts(root: number, out = new Map<number, string>()) {
   l[7].forEach((i) => texts(i, out));
   return out;
 }
+export function scenePaints(root: number) {
+  type Role = 'fill' | 'stroke' | 'text' | 'icon';
+  const tokens = new Map<string, Set<Role>>();
+  const seen = new Set<number>();
+  function collect(paint: Paint, role: Role) {
+    if (typeof paint === 'string' && paint !== 'image') {
+      const roles = tokens.get(paint) ?? new Set<Role>();
+      roles.add(role);
+      tokens.set(paint, roles);
+    }
+    if (Array.isArray(paint) && typeof paint[0] !== 'number') (paint as Paint[]).forEach((stop) => collect(stop, role));
+  }
+  function visit(index: number) {
+    if (seen.has(index)) return;
+    seen.add(index);
+    const [, , , height, style, text, paths, children, , name] = box(index);
+    const [fill, stroke, , , opacity] = layers[style] as Style;
+    if (!opacity || name === '📐 Sizer' || (text !== null && !height)) return;
+    collect(fill, text !== null ? 'text' : paths !== null ? 'icon' : 'fill');
+    collect(stroke, 'stroke');
+    children.forEach(visit);
+  }
+  visit(root);
+  return Array.from(tokens, ([name, roles]): [string, Role[]] => [name, [...roles]]);
+}
+
 type Edits = Record<number, string>;
 function LayerView({ index, changes, brand }: { index: number; changes: Edits; brand: string }) {
   const [x, y, w, h, style, txt, paths, children, angle, name, mode, fx] = box(index);
