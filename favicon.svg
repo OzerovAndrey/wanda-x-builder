@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64" spreadMethod="reflect">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#cfd0ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-64 -64" to="64 64" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0d0d12"/>
+  <path d="M46 16 L18 48" stroke="url(#sheen)" stroke-width="11"/>
+  <path d="M17 15 L47 49" stroke="#0d0d12" stroke-width="19"/>
+  <path d="M17 15 L47 49" stroke="url(#sheen)" stroke-width="11"/>
+</svg>
