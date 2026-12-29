@@ -6,7 +6,7 @@
 
 ## Обмеження
 
-- Дані оновлюються під час експорту. На сайті немає ключів доступу до Figma.
+- Початкові дані оновлюються під час експорту. Після підключення Figma каталог також можна синхронізувати в браузері.
 - Картинки замінені заповнювачами. Компонент Image використовує наявний заповнювач. Електронні адреси й довгі номери з прикладів замінені під час пакування.
 - Зафіксовано геометрію видимих шарів, без автоматичного перерахунку Auto Layout при редагуванні тексту. Приховані слоти й довільна заміна вкладених компонентів не експортуються. У вкладці демо окремі властивості та поведінка змодельовані вручну.
 - Для фарб використано першу заливку та обведення. Маски, змішані стилі тексту, градієнти й ефекти можуть відрізнятися. Відповідники застарілих кольорів у Scene.tsx є наближенням. Локальні режими Default та Inverse враховуються окремо від теми сторінки.
@@ -31,8 +31,10 @@ node scripts/check-figma.mjs
 
 4. Звірити прев’ю, теми і посилання з оригіналами. Figma й робочий GitLab використовуються лише для читання.
 
-## Check for updates in Builder
+## Синхронізація в Builder
 
-The **Check for updates** button in Components runs read-only checks from the browser. Figma uses the connection saved in Libraries or a temporary `file_content:read` token. The report compares component IDs, variant properties, dimensions and supported paints with the bundled catalog. The first complete scan also records browser-local fingerprints for detecting other Figma layer changes on subsequent scans.
+**Синхронізація з системою** читає компоненти WandaX, застосовує підтримувані зміни до каталогу цього браузера й зберігає їх між перезавантаженнями. Звіт перелічує застосовані зміни. Посилання відкривають відповідні набори в Builder. Якщо певний набір неможливо імпортувати, зберігається його остання доступна версія.
 
-Tokens are compared by set and token path against GitLab `ys/design/wanda-x` on `main`. If GitLab asks for credentials, use a project-scoped token with `read_api`. If the browser cannot reach GitLab, select a local export folder containing `$metadata.json`, `$themes.json` and the sets listed in `$metadata.json`. The dialog does not persist the credentials entered for the check or upload local export files.
+Builder використовує підключення Figma з Бібліотек або токен із доступом до WandaX. Для автоматичного читання назв змінних Figma потрібне право `file_variables:read` та доступ до Variables REST API. Якщо API змінних недоступне, у розділі **Карта змінних Figma** імпортуйте локальний JSON-об’єкт з ідентифікаторами Figma та назвами змінних. Builder зберігає карту в цьому браузері та використовує її під час наступних запусків.
+
+Праворуч доступна звірка токенів із GitLab `ys/design/wanda-x`. Якщо GitLab недоступний, можна порівняти локальну папку експорту з файлами `$metadata.json`, `$themes.json` і наборами токенів.

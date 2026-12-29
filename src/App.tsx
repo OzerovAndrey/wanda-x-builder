@@ -1,6 +1,10 @@
 import { LibraryPanel } from './components/LibraryPanel/LibraryPanel';
 import { Builder } from './pages/Builder';
-import {Inspector} from './figma/Inspector';
+import { Inspector } from './figma/Inspector';
+import { setSceneCatalog } from './figma/Scene';
+import type { CatalogSnapshot } from './figma/catalogSync';
+import { setCatalogGroups } from './lib/groups';
+import { readCatalog } from './lib/catalogStorage';
 import { index } from './lib/playgrounds';
 import { Components } from './pages/Components';
 import { useEffect, useState } from 'react';
@@ -37,11 +41,24 @@ function readRoute() {
   const query = new URLSearchParams(params);
   const legacyTokens = rawPage === 'token-relations';
   const page = (legacyTokens ? 'components' : rawPage.replace(/^slider-and-banner$/, 'slider')) || 'components';
-  return { page, variantQuery: query.get('props') ?? '', openTokens: legacyTokens || query.get('view') === 'tokens' };
+  return { page, variantQuery: query.get('props') ?? '', selectedSet: query.get('set') ?? '', openTokens: legacyTokens || query.get('view') === 'tokens' };
 }
 
 export function App() {
-  const [{ page, variantQuery, openTokens }, setRoute] = useState(readRoute);
+  const [{ page, variantQuery, selectedSet, openTokens }, setRoute] = useState(readRoute);
+  const [{ snapshot, renderVersion }, setCatalogState] = useState<{ snapshot?: CatalogSnapshot; renderVersion: number }>({ renderVersion: 0 });
+  function applySnapshot(next: CatalogSnapshot) {
+    setSceneCatalog(next);
+    setCatalogGroups(next);
+    setCatalogState(({ renderVersion }) => ({ snapshot: next, renderVersion: renderVersion + 1 }));
+  }
+  useEffect(() => {
+    let mounted = true;
+    void readCatalog().then((saved) => {
+      if (mounted && saved) applySnapshot(saved);
+    }).catch(() => { /* The bundled catalog is available without browser storage. */ });
+    return () => { mounted = false; };
+  }, []);
   const [brand, setBrand] = useState<BrandId>(() => (store.get('wx-brand') as BrandId) || 'mb');
   const [theme, setTheme] = useState<ThemeId>(() => (store.get('wx-theme') as ThemeId) || 'default');
   const [lang, setLangState] = useState<Lang>(() => (store.get('wx-lang') as Lang) || 'en');
@@ -91,7 +108,7 @@ export function App() {
             ))}
           </div>
           </>}
-          {(page === 'components' || entry) && <DesignUpdates />}
+          {(page === 'components' || entry) && <DesignUpdates snapshot={snapshot} onSync={applySnapshot} />}
           <div className="shell__tools">
             <button
               className="tool-btn"
@@ -116,12 +133,12 @@ export function App() {
             </button>
           </div>
         </header>
-        <main className="shell__content" key={entry ? `${page}:${variantQuery}` : page === 'components' ? 'components' : `${brand}-${theme}-${lang}`}>
+        <main className="shell__content" key={entry || page === 'components' ? `${page}:${variantQuery}:${selectedSet}:${renderVersion}` : `${brand}-${theme}-${lang}`}>
           {page === 'libraries' ? <section className="libraries-page">
             <h1>{t('Libraries', 'Бібліотеки')}</h1>
             <LibraryPanel />
           </section> : page === 'builder' ? <Builder/> : entry ? (
-            <Inspector entry={entry} brand={brand} theme={theme} variantQuery={variantQuery} />
+            <Inspector entry={entry} brand={brand} theme={theme} variantQuery={variantQuery} selectedSet={selectedSet} />
           ) : Current ? <Current/> : (
             <Components brand={brand} theme={theme} setBrand={setBrand} setTheme={setTheme} openTokens={openTokens} />
           )}

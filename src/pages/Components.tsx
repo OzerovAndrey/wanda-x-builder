@@ -44,6 +44,7 @@ export function Components({ brand, theme, setBrand, setTheme, openTokens }: {
     return () => cancelAnimationFrame(frame);
   }, [openTokens]);
   const sections = groups.map(({en, uk, items: all}) => {
+    if (!all.length) return { id: en, title: t(en, uk), count: 0, children: null };
     const items = all
       .filter(x => [en, uk, x.id, x.name, hints[x.id], x.summary].join(' ').toLowerCase().includes(term) || matchedVariants.has(x.id));
     return {

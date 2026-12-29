@@ -1,4 +1,5 @@
 import { index } from './playgrounds';
+import type { CatalogSnapshot } from '../figma/catalogSync';
 
 // Page order in WandaX, excluding product screens and separators.
 const definitions = [
@@ -27,3 +28,17 @@ export const groups = definitions.map(([en, uk, ids]) => ({
   }),
 }));
 if (byId.size) throw Error('Ungrouped components: ' + [...byId.keys()].join(', '));
+
+const originalIndex = index.slice();
+export function setCatalogGroups(snapshot: CatalogSnapshot) {
+  const originalNames = new Map(originalIndex.map((item) => [item.id, item]));
+  const added = snapshot.entries.filter(({ id }) => !originalNames.has(id))
+    .map(({ id, name, group }) => ({ group, item: { id, name, summary: '', sets: [] } }));
+  for (const [group, [, , ids]] of definitions.entries()) {
+    groups[group].items = [
+      ...ids.split(' ').filter((id) => snapshot.catalog[id]?.length).map((id) => originalNames.get(id)!),
+      ...added.filter((entry) => entry.group === group).map(({ item }) => item),
+    ];
+  }
+  index.splice(0, index.length, ...groups.flatMap(({ items }) => items));
+}
