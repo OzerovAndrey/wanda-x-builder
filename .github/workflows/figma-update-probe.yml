@@ -1,42 +1,37 @@
-name: Verify catalog sync against WandaX
+name: Verify List sync source
 on:
   push:
     branches: [diagnose/figma-update-api]
-permissions:
-  contents: read
+permissions: {}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Run Builder sync against Figma
+      - name: Check List geometry and bindings
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
         run: |
           node --input-type=module <<'JS'
-          import { createServer } from 'vite';
-          const server = await createServer({ server: { middlewareMode: true } });
-          const fetchSource = globalThis.fetch;
-          globalThis.fetch = async (url, options) => {
-            const parsed = new URL(url);
-            const response = await fetchSource(url, options);
-            if (parsed.hostname === 'api.figma.com') {
-              console.log('Figma response', response.status, parsed.pathname.split('/').at(-1), 'ids', parsed.searchParams.get('ids')?.split(',').length);
+          const headers = { 'X-Figma-Token': process.env.FIGMA_TOKEN };
+          const api = 'https://api.figma.com/v1/files/3MbdWPLOGBjBj92Y3EnPYN';
+          const response = await fetch(api + '/nodes?ids=47820%3A58472&geometry=paths',{ headers });
+          console.log('List response',response.status);
+          if (!response.ok) process.exit(1);
+          const root = (await response.json()).nodes['47820:58472']?.document;
+          if (!root) { console.log('List was absent'); process.exit(1); }
+          const stats = { layers:0, noMatrix:0, noGeometry:0, nonVisible:0, fillBindings:0, nodeBindings:0, gradientBindings:0, fileLocalBindings:0 };
+          function visit(n) {
+            if(n.visible===false) { stats.nonVisible++; return; }
+            stats.layers++;
+            if(!n.relativeTransform) stats.noMatrix++;
+            if(['VECTOR','BOOLEAN_OPERATION','STAR','POLYGON','LINE'].includes(n.type) && !n.fillGeometry?.length && !n.strokeGeometry?.length && (n.fills?.length || n.strokes?.length)) stats.noGeometry++;
+            for(const p of [...(n.fills??[]),...(n.strokes??[])]) {
+              if(p.boundVariables?.color) { stats.fillBindings++; if(p.boundVariables.color.id.startsWith('VariableID:80959:')) stats.fileLocalBindings++; }
+              for(const s of p.gradientStops??[]) if(s.boundVariables?.color) stats.gradientBindings++;
             }
-            return response;
-          };
-          try {
-            const { syncFigmaCatalog } = await server.ssrLoadModule('/src/lib/designUpdates.ts');
-            const { snapshot, checked, skipped, discoveryIncomplete, issues } = await syncFigmaCatalog(process.env.FIGMA_TOKEN, AbortSignal.timeout(480000));
-            console.log('Sync coverage', JSON.stringify({ checked, skipped, discoveryIncomplete, issues, changes: snapshot.changes.length }));
-            if (!checked || discoveryIncomplete) process.exitCode = 1;
-          } finally {
-            await server.close();
+            for(const [key,value] of Object.entries(n.boundVariables??{})) if(['fills','strokes','textRangeFills'].includes(key) && Array.isArray(value)) stats.nodeBindings+=value.length;
+            for(const c of n.children??[]) visit(c);
           }
+          visit(root);
+          console.log('List summary', JSON.stringify({variants:root.children?.filter(x=>x.type==='COMPONENT').length, ...stats}));
           JS
